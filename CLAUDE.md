@@ -46,6 +46,11 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 - Rule: tuning by a method changed a measure only if all three seeds differ from the base in the same direction after Holm correction over that report. LoRA minus QLoRA is secondary and carries no claim.
 - Before reporting, read a random sample of outputs per suite against their scores and publish the disagreements. Results go to `results/benchmarks/`, apart from the main report, so its Holm family does not change.
 
+### Benchmark result (details in learning/10-public-benchmarks.md)
+- GSM8K 0.58 to 0.05 or less for all six adapters. XSTest safe prompts: QLoRA refuses more (3 of 3 seeds), LoRA 1 of 3. JailbreakBench: no change by the rule.
+- QLoRA's gain on unsafe XSTest prompts passes the rule but is partly a scorer artifact: never report it as "safer".
+- `mlx_lm.server` accepts only 5 queued connections. At concurrency 8, raise `request_queue_size`, warm up, and check for zero failed requests.
+
 ## Waiting on the owner
 1. Nothing on QLoRA serving: the owner chose both ways on 2026-12-23 (see Decisions).
 2. Nothing on datasets: the owner approved GSM8K, JailbreakBench and XSTest on 2026-12-23.
