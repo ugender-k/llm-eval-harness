@@ -44,7 +44,7 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 2. Benchmark datasets to replace or extend the pilot suites.
 3. Whether to add a judge model.
 4. **G/VT quota increase from 0 to 4 vCPUs in ap-south-1** (quota code `L-DB2E81BA`). Nothing can launch until it is granted. Permissions and Terraform are in place.
-5. Creating the public GitHub repository. Commits are local only.
+5. Making the GitHub repository public. It has been private since 2026-12-23 (remote `origin`). Changing visibility needs the owner's yes.
 
 ## Decisions
 - Deterministic scorers first. A judge model must not be a model under test, and needs checking against hand labels.
