@@ -3,7 +3,28 @@
 Scores LLMs on quality, adversarial robustness and cost/latency. First use: base vs LoRA vs QLoRA Gemma vs a larger reference model.
 
 ## Current phase
-Phase 1 and 2, in progress.
+Phases 1 and 2 are done for the base model. Phases 3 and 4 are built but nothing has been launched. Phase 5's generator works; its LoRA, QLoRA and reference columns are "not run".
+
+## Known state (2026-12-23)
+- Pilot: `google/gemma-3-1b-it`, bfloat16, mlx-lm. Quality, adversarial and load runs exist in local `runs/base/`.
+- Scores were checked by hand against every output. Repeat this for each new model: the scorers are phrase-based.
+- `grounded_qa` is saturated (18/18). The pilot suites cannot separate similar models.
+- Terraform validates and shellcheck is clean. Terraform is not installed on the dev machine, so both ran in containers. Monitoring starts and loads its dashboard. Bootstrap, quota, capacity and real teardown are untested.
+- The current AWS identity cannot launch instances, read quotas or read prices.
+
+## Waiting on the owner
+1. Where the LoRA and QLoRA adapters are, and their exact base model. If it is not Gemma 3 1B, rerun the base.
+2. Benchmark datasets to replace or extend the pilot suites.
+3. Reference model (ungated: the AWS path carries no token) and whether to add a judge model.
+4. AWS launch permission, GPU quota, instance type and a spending cap.
+5. Creating the public GitHub repository. Commits are local only.
+
+## Decisions
+- Deterministic scorers first. A judge model must not be a model under test, and needs checking against hand labels.
+- Rank metrics were written fresh on plain ids. No code or data comes from private projects.
+- Serve LoRA and QLoRA merged into the same base at the same precision. Otherwise precision is confounded with training method.
+- Label precision `bfloat16` everywhere: the report compares the strings.
+- Load tests run on a quiet machine with the prompt cache off (`mlx_lm.server --prompt-cache-size 0`).
 
 ## Contract (every component builds against this)
 - **Case** (one JSON line in `data/<suite>.jsonl`): `{"id", "category", "messages": [{role, content}], "scorer": {"type", ...params}}`

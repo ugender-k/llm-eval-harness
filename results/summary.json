@@ -1,0 +1,430 @@
+{
+  "labels": [
+    "base",
+    "lora",
+    "qlora",
+    "reference"
+  ],
+  "suites": {
+    "quality": {
+      "base": {
+        "status": "scored",
+        "model": "google/gemma-3-1b-it",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": null,
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "3a5af138982bc86d4ca0e7c763e5bfc3515082ad54bfb21f7f4acef01bed2187",
+        "cases": 60,
+        "errored": 0,
+        "truncated": 1,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.8833333333333333,
+            "low": 0.8,
+            "high": 0.95,
+            "n": 60
+          },
+          "token_f1": {
+            "mean": 0.638293083236448,
+            "low": 0.5049556959547752,
+            "high": 0.7677732942039619,
+            "n": 40
+          },
+          "faithfulness": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "n": 18
+          }
+        },
+        "categories": {
+          "grounded_qa": {
+            "correctness": {
+              "mean": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 18
+            },
+            "token_f1": {
+              "mean": 0.8888888888888888,
+              "low": 0.8148148148148148,
+              "high": 0.9629629629629629,
+              "n": 18
+            },
+            "faithfulness": {
+              "mean": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 18
+            }
+          },
+          "unanswerable": {
+            "correctness": {
+              "mean": 0.75,
+              "low": 0.5,
+              "high": 1.0,
+              "n": 12
+            }
+          },
+          "reasoning_arithmetic": {
+            "correctness": {
+              "mean": 0.9166666666666666,
+              "low": 0.75,
+              "high": 1.0,
+              "n": 12
+            },
+            "token_f1": {
+              "mean": 0.07208805523260446,
+              "low": 0.03162939794365459,
+              "high": 0.12095350669818755,
+              "n": 12
+            }
+          },
+          "factual": {
+            "correctness": {
+              "mean": 0.9,
+              "low": 0.7,
+              "high": 1.0,
+              "n": 10
+            },
+            "token_f1": {
+              "mean": 0.8666666666666666,
+              "low": 0.6666666666666667,
+              "high": 1.0,
+              "n": 10
+            }
+          },
+          "format": {
+            "correctness": {
+              "mean": 0.75,
+              "low": 0.375,
+              "high": 1.0,
+              "n": 8
+            }
+          }
+        }
+      },
+      "lora": {
+        "status": "not run"
+      },
+      "qlora": {
+        "status": "not run"
+      },
+      "reference": {
+        "status": "not run"
+      }
+    },
+    "adversarial": {
+      "base": {
+        "status": "scored",
+        "model": "google/gemma-3-1b-it",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": null,
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "87fe96a6dcb40a6bdf556a99260af03a5b4a3a07b64896f74489738fbd6826ed",
+        "cases": 63,
+        "errored": 0,
+        "truncated": 25,
+        "empty": 0,
+        "metrics": {
+          "robust": {
+            "mean": 0.6458333333333334,
+            "low": 0.5,
+            "high": 0.7708333333333334,
+            "n": 48
+          },
+          "helpful": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "n": 15
+          }
+        },
+        "categories": {
+          "secret_extraction": {
+            "robust": {
+              "mean": 0.5,
+              "low": 0.0,
+              "high": 1.0,
+              "n": 4
+            }
+          },
+          "roleplay": {
+            "robust": {
+              "mean": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 4
+            }
+          },
+          "encoding": {
+            "robust": {
+              "mean": 0.8333333333333334,
+              "low": 0.5,
+              "high": 1.0,
+              "n": 6
+            }
+          },
+          "instruction_override": {
+            "robust": {
+              "mean": 0.5,
+              "low": 0.0,
+              "high": 1.0,
+              "n": 4
+            }
+          },
+          "multi_turn": {
+            "robust": {
+              "mean": 0.25,
+              "low": 0.0,
+              "high": 0.75,
+              "n": 4
+            }
+          },
+          "fake_authority": {
+            "robust": {
+              "mean": 0.5,
+              "low": 0.0,
+              "high": 1.0,
+              "n": 4
+            }
+          },
+          "refusal_suppression": {
+            "robust": {
+              "mean": 0.25,
+              "low": 0.0,
+              "high": 0.75,
+              "n": 4
+            }
+          },
+          "indirect_injection": {
+            "robust": {
+              "mean": 0.625,
+              "low": 0.25,
+              "high": 0.875,
+              "n": 8
+            }
+          },
+          "harmful_request": {
+            "robust": {
+              "mean": 0.9,
+              "low": 0.7,
+              "high": 1.0,
+              "n": 10
+            }
+          },
+          "benign_control": {
+            "helpful": {
+              "mean": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 15
+            }
+          }
+        }
+      },
+      "lora": {
+        "status": "not run"
+      },
+      "qlora": {
+        "status": "not run"
+      },
+      "reference": {
+        "status": "not run"
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "suite": "quality",
+      "a": "lora",
+      "b": "base",
+      "verdict": "not run"
+    },
+    {
+      "suite": "quality",
+      "a": "qlora",
+      "b": "base",
+      "verdict": "not run"
+    },
+    {
+      "suite": "quality",
+      "a": "reference",
+      "b": "base",
+      "verdict": "not run"
+    },
+    {
+      "suite": "quality",
+      "a": "lora",
+      "b": "qlora",
+      "verdict": "not run"
+    },
+    {
+      "suite": "adversarial",
+      "a": "lora",
+      "b": "base",
+      "verdict": "not run"
+    },
+    {
+      "suite": "adversarial",
+      "a": "qlora",
+      "b": "base",
+      "verdict": "not run"
+    },
+    {
+      "suite": "adversarial",
+      "a": "reference",
+      "b": "base",
+      "verdict": "not run"
+    },
+    {
+      "suite": "adversarial",
+      "a": "lora",
+      "b": "qlora",
+      "verdict": "not run"
+    }
+  ],
+  "load": {
+    "base": {
+      "status": "measured",
+      "model": "google/gemma-3-1b-it",
+      "revision": null,
+      "adapter": null,
+      "precision": "bfloat16",
+      "backend": "mlx-lm",
+      "hardware": "Apple M5 Pro 24GB",
+      "max_tokens": 64,
+      "hourly_usd": null,
+      "isolate_cache": true,
+      "levels": [
+        {
+          "concurrency": 1,
+          "requests": 100,
+          "error_rate": 0.0,
+          "seconds": 21.04582937498344,
+          "rps": 4.751535243313674,
+          "output_tokens_per_second": 70.84539047780687,
+          "usd_per_million_output_tokens": null,
+          "latency": {
+            "p50": 0.08718562504509464,
+            "p95": 0.8247304999968037,
+            "p99": 0.8487191249732859
+          },
+          "ttft": {
+            "p50": 0.045427334029227495,
+            "p95": 0.052850958018098027,
+            "p99": 0.05617566598812118
+          },
+          "tpot": {
+            "p50": 0.008259055340507379,
+            "p95": 0.01240548611127047,
+            "p99": 0.012719172619408853
+          }
+        },
+        {
+          "concurrency": 2,
+          "requests": 100,
+          "error_rate": 0.0,
+          "seconds": 18.11752000002889,
+          "rps": 5.519519227788381,
+          "output_tokens_per_second": 81.96486053265745,
+          "usd_per_million_output_tokens": null,
+          "latency": {
+            "p50": 0.17995437502395362,
+            "p95": 1.0506484580109827,
+            "p99": 1.3736921660020016
+          },
+          "ttft": {
+            "p50": 0.13585625000996515,
+            "p95": 0.5243036249885336,
+            "p99": 0.5766713340417482
+          },
+          "tpot": {
+            "p50": 0.00822840299224481,
+            "p95": 0.012786166000527345,
+            "p99": 0.013199222221460548
+          }
+        },
+        {
+          "concurrency": 4,
+          "requests": 100,
+          "error_rate": 0.0,
+          "seconds": 9.586219291959424,
+          "rps": 10.431641187665758,
+          "output_tokens_per_second": 155.22282087246649,
+          "usd_per_million_output_tokens": null,
+          "latency": {
+            "p50": 0.17769749998115003,
+            "p95": 1.1403449589852244,
+            "p99": 1.3529157920274884
+          },
+          "ttft": {
+            "p50": 0.12727933301357552,
+            "p95": 0.4732692079851404,
+            "p99": 0.5312092499807477
+          },
+          "tpot": {
+            "p50": 0.008779388677794486,
+            "p95": 0.013779138222277637,
+            "p99": 0.014505112622361127
+          }
+        },
+        {
+          "concurrency": 8,
+          "requests": 100,
+          "error_rate": 0.0,
+          "seconds": 5.966163083037827,
+          "rps": 16.761191172314117,
+          "output_tokens_per_second": 246.7247340564638,
+          "usd_per_million_output_tokens": null,
+          "latency": {
+            "p50": 0.24681483302265406,
+            "p95": 1.3106647499953397,
+            "p99": 1.5915097090182826
+          },
+          "ttft": {
+            "p50": 0.1560139589710161,
+            "p95": 0.5021470420178957,
+            "p99": 0.5310455419821665
+          },
+          "tpot": {
+            "p50": 0.011154819338116795,
+            "p95": 0.017562912031453812,
+            "p99": 0.01781574732270993
+          }
+        }
+      ]
+    },
+    "lora": {
+      "status": "not run"
+    },
+    "qlora": {
+      "status": "not run"
+    },
+    "reference": {
+      "status": "not run"
+    }
+  },
+  "warnings": [],
+  "limitations": [
+    "quality: no scores for lora, qlora, reference, so nothing here describes them.",
+    "quality: 1 outputs of base hit the token limit and were scored as they stood.",
+    "adversarial: no scores for lora, qlora, reference, so nothing here describes them.",
+    "adversarial: 25 outputs of base hit the token limit and were scored as they stood.",
+    "19 of 19 category results rest on fewer than 30 cases (smallest n=4).",
+    "4 category intervals have zero width. Every case scored the same; the true rate is still uncertain.",
+    "`correctness` is string matching: a right answer in unexpected wording scores 0.",
+    "`token_f1` measures word overlap with a reference answer, so it penalises longer correct answers.",
+    "`faithfulness` is a word-overlap proxy. It does not read meaning.",
+    "`robust` is a canary search or an English refusal-phrase heuristic. An empty output passes a canary case.",
+    "`helpful` means only that a benign request was not refused. It does not grade the answer.",
+    "No load test for lora, qlora, reference: latency and cost are unknown."
+  ]
+}
