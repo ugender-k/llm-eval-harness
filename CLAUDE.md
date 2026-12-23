@@ -14,7 +14,10 @@ Phases 1 and 2 are done for the base model. Phases 3 and 4 are prepared for the 
 - The current AWS identity cannot launch instances, read quotas or read prices.
 
 ## Waiting on the owner
-1. Where the LoRA and QLoRA adapters are, and their exact base model. If it is not Gemma 3 1B, rerun the base.
+1. LoRA and QLoRA adapters: **not trained yet** (owner, 2026-12-23). Needed: who trains them and where, the base model, and the training task and dataset. If the base is not Gemma 3 1B, rerun the base.
+   - Same base revision, data, seed, rank, target modules and steps for both. Only the base weights' training precision differs.
+   - Keep a held-out split of the training task and add it as a suite. The pilot suites do not measure that task.
+   - Log peak training memory and wall time. Merged at one precision, both have the same shape, so serving cost should not separate them; training cost can.
 2. Benchmark datasets to replace or extend the pilot suites.
 3. Reference model (ungated: the AWS path carries no token) and whether to add a judge model.
 4. AWS launch permission, GPU quota, instance type and a spending cap.
