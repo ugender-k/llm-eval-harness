@@ -1,9 +1,10 @@
 """Build chat-format train/valid files from SQuAD v2 (CC BY-SA 4.0) in data/external/squad/.
 
   python scripts/make_squad.py --train-json data/external/squad/train-v2.0.json --tokenizer <model path>
+  python scripts/make_squad.py --dev-json data/external/squad/dev-v2.0.json
 
-The prompt wording matches the grounded_qa suite, so the same scorers apply. The official dev file is
-left untouched here: it is reserved for the held-out suite.
+The prompt wording matches the grounded_qa suite, so the same scorers apply. The held-out suite comes from
+the official dev file, whose articles do not overlap with train.
 """
 import argparse
 import json
@@ -21,6 +22,21 @@ def examples(article):
             answer = ABSTAIN if qa["is_impossible"] else qa["answers"][0]["text"]
             yield {"messages": [{"role": "user", "content": PROMPT.format(para["context"], qa["question"].strip())},
                                 {"role": "assistant", "content": answer}]}
+
+
+def suite(articles, n, seed=0):
+    """n eval cases, one random question per passage so that no two cases share a passage."""
+    rng = random.Random(seed)
+    paras = [p for a in sorted(articles, key=lambda a: a["title"]) for p in a["paragraphs"]]
+    out = []
+    for para in rng.sample(paras, n):
+        qa, context = rng.choice(para["qas"]), para["context"]
+        category = "squad_unanswerable" if qa["is_impossible"] else "squad_answerable"
+        scorer = {"type": "unanswerable", "context": context} if qa["is_impossible"] else {
+            "type": "grounded_qa", "context": context, "answers": sorted({a["text"] for a in qa["answers"]})}
+        out.append({"id": f"squad-{qa['id']}", "category": category, "scorer": scorer,
+                    "messages": [{"role": "user", "content": PROMPT.format(context, qa["question"].strip())}]})
+    return out
 
 
 def split(articles, n_train, n_valid, fits, seed=0, valid_share=0.05):
@@ -48,12 +64,22 @@ def split(articles, n_train, n_valid, fits, seed=0, valid_share=0.05):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--train-json", required=True)
-    p.add_argument("--tokenizer", required=True)
+    p.add_argument("--train-json")
+    p.add_argument("--tokenizer", help="needed with --train-json")
+    p.add_argument("--dev-json", help="write the held-out suite to data/external/squad_v2.jsonl")
+    p.add_argument("--n-suite", type=int, default=500)
     p.add_argument("--n-train", type=int, default=8000)
     p.add_argument("--n-valid", type=int, default=400)
     p.add_argument("--max-tokens", type=int, default=512)
     a = p.parse_args()
+    if a.dev_json:
+        cases = suite(json.loads(Path(a.dev_json).read_text())["data"], a.n_suite)
+        path = Path("data/external/squad_v2.jsonl")
+        path.write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in cases))
+        none = sum(c["category"] == "squad_unanswerable" for c in cases)
+        print(f"{path}: {len(cases)} cases, {none} unanswerable")
+    if not a.train_json:
+        return
     from transformers import AutoTokenizer  # comes with the mlx group
     tok = AutoTokenizer.from_pretrained(a.tokenizer)
     seen = []

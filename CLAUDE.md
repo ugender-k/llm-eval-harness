@@ -17,7 +17,8 @@ Phases 1 and 2 are done for the base model. Phases 3 and 4 are prepared for the 
 - Two runs each, batch 4, max 512 tokens, rank 8, all layers, gradient checkpointing. LoRA: 5.7 GB peak, 0.57 to 0.58 s/step. QLoRA (MLX affine 4-bit, not NF4): 3.7 GB, 0.61 to 0.62 s/step.
 - One pass over 8,000 examples (2,000 steps) projects to about 20 minutes each. The Mac was swapping heavily throughout.
 - Merge with `mlx_lm fuse --model <bf16 base> --adapter-path <adapter>`. Never use `--dequantize` on the 4-bit model: that changes the base.
-- Still to build before the full run is scored: a held-out suite from the official SQuAD dev file. Its articles do not overlap with train.
+- Held-out suite: `data/external/squad_v2.jsonl` (500 cases, 258 unanswerable, one question per passage, sha256 starts `8464f2b1`), rebuilt with `scripts/make_squad.py --dev-json`.
+- Fixed before scoring: the main measure is `correctness` on that suite, and the step-2,000 adapter is used, not the best checkpoint.
 
 ## Waiting on the owner
 1. LoRA and QLoRA adapters: only 80-step trials exist (2026-12-23). Needed: a yes for the full run. Base is Gemma 3 1B, data is SQuAD v2, trained on the Mac with mlx-lm. Never report trial adapters as results.

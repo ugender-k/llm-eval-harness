@@ -25,3 +25,17 @@ def test_split_keeps_articles_apart_and_drops_long_examples():
 def test_split_fails_when_too_few_fit():
     with pytest.raises(ValueError):
         squad.split([article(i) for i in range(20)], 30, 2, lambda e: False)
+
+
+def test_suite_uses_each_passage_once_and_reference_answers_pass():
+    from harness.metrics import SCORERS
+    arts = [article(i) for i in range(20)]
+    for a in arts:
+        for j, q in enumerate(a["paragraphs"][0]["qas"]):
+            q["id"] = f"{a['title']}-{j}"
+    cases = squad.suite(arts, 20)
+    assert len({c["scorer"]["context"] for c in cases}) == 20
+    assert {c["category"] for c in cases} == {"squad_answerable", "squad_unanswerable"}
+    for c in cases:
+        gold = c["scorer"].get("answers", ["Not stated"])[0]
+        assert SCORERS[c["scorer"]["type"]](c, gold)["correctness"] == 1
