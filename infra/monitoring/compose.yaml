@@ -1,0 +1,23 @@
+# Watch a run live:  docker compose -f infra/monitoring/compose.yaml up -d   then http://127.0.0.1:3000
+# Needs the tunnel that infra/aws/run.sh holds open on 127.0.0.1:18000. Docker Desktop routes
+# host.docker.internal to the host's loopback. Plain Linux Docker does not: use host networking there.
+name: llm-eval-monitoring
+services:
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    ports: ["127.0.0.1:9090:9090"]
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+  grafana:
+    image: grafana/grafana:13.0.16
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      # Read-only and loopback-only, so there is no password to manage.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_AUTH_BASIC_ENABLED: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/vllm.json
+    volumes:
+      - ./grafana/datasource.yaml:/etc/grafana/provisioning/datasources/prometheus.yaml:ro
+      - ./grafana/provider.yaml:/etc/grafana/provisioning/dashboards/vllm.yaml:ro
+      - ./grafana/vllm.json:/etc/grafana/dashboards/vllm.json:ro
