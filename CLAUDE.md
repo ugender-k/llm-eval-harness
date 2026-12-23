@@ -7,7 +7,7 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 
 ## Known state (2026-12-23)
 - Pilot: `google/gemma-3-1b-it`, bfloat16, mlx-lm. Quality, adversarial and load runs exist in local `runs/base/`.
-- Claude read every output against its score. No person has labelled any. Repeat this for each new model: the scorers are phrase-based.
+- Claude read every output against its score. The owner labelled 50 on 2026-12-23 (learning/09-human-check.md): string matching is too strict, and `helpful` is not answer quality. Repeat this for each new model: the scorers are phrase-based.
 - `infra/aws/run.sh` runs the reference, then each `LOCAL_MODELS` checkpoint in turn on the same instance. Tested with stubs only (`tests/test_aws_run.py`). Outputs go to `runs/aws/`: report them with `--runs runs/aws`.
 - `grounded_qa` is saturated (18/18). The pilot suites cannot separate similar models.
 - Terraform validates and shellcheck is clean. Terraform 1.17.3 is in `~/.local/bin`; `plan` against the real account gives 3 resources to add. Monitoring starts and loads its dashboard. Bootstrap, quota, capacity and real teardown are untested.
@@ -43,7 +43,6 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 1. Nothing on QLoRA serving: the owner chose both ways on 2026-12-23 (see Decisions).
 2. Benchmark datasets to replace or extend the pilot suites.
 3. Whether to add a judge model.
-3a. 50 blind labels in `runs/labels/label.html`. Then run `scripts/label_sample.py score --answers <labels.json>`. Do not regenerate the sample or tell the owner any score from `key.json` first.
 4. **G/VT quota increase from 0 to 4 vCPUs in ap-south-1** (quota code `L-DB2E81BA`). Nothing can launch until it is granted. Permissions and Terraform are in place.
 5. Creating the public GitHub repository. Commits are local only.
 

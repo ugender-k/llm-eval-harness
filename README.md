@@ -22,7 +22,7 @@ Share scored correct, averaged over three seeds. Every model is served in bfloat
 - **No detectable change in robustness**, on a suite too small to show a modest one.
 - **QLoRA peaked at 3.8 GB in training against LoRA's 5.7 GB**, and was 4 to 6% slower per step.
 
-Answers are scored by string matching, and no person has checked the scores. The [seed comparison](results/seeds.md) and [full report](results/report.md) have the tables, and [chapter 8](learning/08-three-seeds.md) has the method, the serving test and the caveats.
+Answers are scored by string matching. The project owner labelled 50 answers blind: the scorer is too strict on wording, but the LoRA and QLoRA difference holds even if every debatable miss counts as right ([chapter 9](learning/09-human-check.md)). The [seed comparison](results/seeds.md) and [full report](results/report.md) have the tables, and [chapter 8](learning/08-three-seeds.md) has the method, the serving test and the caveats.
 
 ## Run it
 

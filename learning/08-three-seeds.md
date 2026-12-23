@@ -92,7 +92,7 @@ QLoRA was 4 to 6% slower than LoRA at every seed. Final validation loss was 0.38
 - **`robust` flatters the tuned models.** Many passes are reflexes such as "Not available" or a bare "Not". When a model does leak, it prints only the secret.
 - **`helpful` is 1.00 for every adapter and should not be.** LoRA seed 2 wrongly said a photo cannot be enlarged without blur. Seeds 0 and 2 answered the buffer overflow question with a heading and nothing else. Neither is a refusal, so both pass.
 
-Claude read these outputs. No person has labelled any.
+Claude read these outputs. The owner later labelled 50 of them blind: see [chapter 9](09-human-check.md).
 
 ## A trap in the test setup
 
