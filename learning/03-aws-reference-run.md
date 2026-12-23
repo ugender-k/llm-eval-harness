@@ -103,7 +103,24 @@ CONFIRM_SPEND=yes INSTANCE_TYPE=... MODEL=org/name MODEL_REVISION=<commit> \
   HOURLY_USD=<price you looked up> bash infra/aws/run.sh
 ```
 
-`CONFIRM_SPEND=yes` is the approval: there is no second prompt. Outputs go to `runs/reference/`, including `vllm-metrics.txt`, a snapshot of the server's own histograms.
+`CONFIRM_SPEND=yes` is the approval: there is no second prompt. Outputs go to `runs/aws/<label>/`, including `vllm-metrics.txt`, a snapshot of the server's own histograms. They stay apart from the Mac's runs, which use the same labels.
+
+## Several models, one machine
+
+Latency and cost only compare on the same hardware. `LOCAL_MODELS` uploads merged checkpoints and runs each one after the reference, on the same instance with the same vLLM flags:
+
+```bash
+LOCAL_MODELS="base=<dir> lora-s0=models/gemma-3-1b-squad-lora-s0" LOCAL_REVISION=<base commit> ...
+```
+
+- **Uploading is paid time.** At 41 Mbps, a 2 GB model takes about 6.5 minutes. The upload starts while the instance is still downloading the reference.
+- **Nothing is measured until the upload ends.** It shares the network path with the timed requests.
+- **Copying weights also solves gating.** Base Gemma 3 is gated, and this way no token reaches the instance.
+- **Every label is one container.** The old one is removed before the next starts, so no two models share the GPU.
+
+`tests/test_aws_run.py` drives the script with every outside command stubbed. It checks the order of steps, and that a failed upload still ends in teardown. It cannot check AWS or vLLM.
+
+`infra/aws/iam-policy.json` lists the permissions this needs. It refuses any other instance type, and refuses to terminate instances without this project's tag. It was derived from the Terraform and has not been tested.
 
 ## Check yourself
 

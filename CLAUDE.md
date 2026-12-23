@@ -8,7 +8,7 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 ## Known state (2026-12-23)
 - Pilot: `google/gemma-3-1b-it`, bfloat16, mlx-lm. Quality, adversarial and load runs exist in local `runs/base/`.
 - Claude read every output against its score. No person has labelled any. Repeat this for each new model: the scorers are phrase-based.
-- **Gap:** `infra/aws/run.sh` serves one ungated Hub model. It cannot serve base Gemma 3 (gated) or local merged checkpoints, so all four models cannot yet share one latency/cost table. Likely fix once the adapter format is known: copy merged weights over SSH, mount them in the container, and run every model in turn on one instance.
+- `infra/aws/run.sh` runs the reference, then each `LOCAL_MODELS` checkpoint in turn on the same instance. Tested with stubs only (`tests/test_aws_run.py`). Outputs go to `runs/aws/`: report them with `--runs runs/aws`.
 - `grounded_qa` is saturated (18/18). The pilot suites cannot separate similar models.
 - Terraform validates and shellcheck is clean. Terraform is not installed on the dev machine, so both ran in containers. Monitoring starts and loads its dashboard. Bootstrap, quota, capacity and real teardown are untested.
 - The current AWS identity cannot launch instances, read quotas or read prices.
@@ -42,8 +42,8 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 ## Waiting on the owner
 1. Nothing on QLoRA serving: the owner chose both ways on 2026-12-23 (see Decisions).
 2. Benchmark datasets to replace or extend the pilot suites.
-3. Reference model (ungated: the AWS path carries no token) and whether to add a judge model.
-4. AWS launch permission, GPU quota, instance type and a spending cap.
+3. Whether to add a judge model.
+4. AWS launch permission (attach `infra/aws/iam-policy.json`), G/VT quota of at least 4 vCPUs, and Terraform on this Mac.
 5. Creating the public GitHub repository. Commits are local only.
 
 ## Decisions
@@ -69,7 +69,10 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 - `scripts/check_staged.sh` runs as a pre-commit hook. New clones need `git config core.hooksPath .githooks`. A blocked secret is stop-and-escalate, never `--no-verify`.
 - AWS: provision nothing without the owner's yes. Never commit account ids, instance ids or hostnames.
 
-## Proposal awaiting approval (prices and model facts checked 2026-12-23)
+## AWS plan (prices and model facts checked 2026-12-23)
+- **Approved by the owner on 2026-12-23:** the reference model and one instance below, for a session of up to 2 hours. Datasets, IAM and quota below are still open.
+- **Models, fixed before running:** reference, `base`, `lora-s0`, `qlora-s0`, `qlora-on4bit-s0`. Seed 0 only: uploads run at about 41 Mbps, so all eleven do not fit in 2 hours. Suites: SQuAD, quality, adversarial. Use `CONCURRENCY=8` for scoring; load tests set their own.
+- Method claims still come from the three seeds on the Mac. This run is for the reference, latency and cost.
 - **Reference:** `google/gemma-4-12B-it` at `43c9d014b231474fa7212dbb48a762566c2b255d`. Ungated, Apache 2.0, 11.96B parameters, architecture registered in vLLM v0.31.0. About 24 GB in bfloat16, so it does not fit a 24 GB GPU.
 - **Instance:** `g6e.xlarge` (L40S, 45 GB, 4 vCPUs) in `ap-south-1`, $2.235 per hour on demand. With the 2 hour timer and 200 GB disk, about $4.60 per run before tax and transfer.
 - **Quality data:** 500 SQuAD v2 cases (CC BY-SA 4.0, includes unanswerable) and 300 GSM8K (MIT).

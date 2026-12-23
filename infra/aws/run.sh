@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Create a GPU instance, evaluate and load-test one model on it, destroy it. COSTS MONEY.
+# Create a GPU instance, evaluate and load-test one or more models on it in turn, destroy it. COSTS MONEY.
 #
 #   CONFIRM_SPEND=yes INSTANCE_TYPE=... MODEL=org/name MODEL_REVISION=<40-char commit> bash infra/aws/run.sh
 #   bash infra/aws/run.sh destroy     # finish a teardown that failed
 #
 # Optional: REGION AVAILABILITY_ZONE PRECISION PRECISION_LABEL MAX_MODEL_LEN MAX_HOURS HOURLY_USD LABEL
-#           SUITES LOAD_SUITE LEVELS COUNT MAX_TOKENS CONCURRENCY READY_MINUTES
+#           SUITES LOAD_SUITE LEVELS COUNT MAX_TOKENS CONCURRENCY READY_MINUTES OUT
+#           LOCAL_MODELS="label=dir label=dir": local checkpoints to upload and run after MODEL, on the same GPU.
+#           LOCAL_REVISION: the base commit those checkpoints were built from.
 # Only ungated models are supported, so no Hugging Face token exists anywhere in this path.
 set -euo pipefail
 umask 077
@@ -14,7 +16,7 @@ cd "$(dirname "$0")/../.."
 project=llm-eval-harness
 vars=infra/aws/run.auto.tfvars.json # git-ignored. Exists exactly while resources may exist.
 port=18000
-work="" tunnel=""
+work="" tunnel="" upload=""
 tf() { terraform -chdir=infra/aws "$@"; }
 die() { echo "$*" >&2; exit 1; }
 
@@ -34,6 +36,7 @@ teardown() {
   trap '' INT TERM HUP
   set +e
   [[ -n "$tunnel" ]] && kill "$tunnel" 2>/dev/null
+  [[ -n "$upload" ]] && kill "$upload" 2>/dev/null
   echo "Destroying everything in $REGION..."
   if tf destroy -auto-approve -input=false; then
     for _ in 1 2 3 4 5 6; do
@@ -71,6 +74,8 @@ fi
 REGION="${REGION:-ap-south-1}" PRECISION="${PRECISION:-bfloat16}" LABEL="${LABEL:-reference}"
 SUITES="${SUITES:-data/quality.jsonl data/adversarial.jsonl}"
 LOAD_SUITE="${LOAD_SUITE:-data/quality.jsonl}"
+OUT="${OUT:-runs/aws}" # apart from the Mac's runs/, which uses the same labels
+LOCAL_MODELS="${LOCAL_MODELS:-}"
 
 # Everything that can fail for free fails here, before anything is billed. Terraform would reject the first few
 # only after the trap is armed, and destroy would then be refused for the same bad value.
@@ -84,7 +89,16 @@ check LEVELS "${LEVELS:-1}" '^[1-9][0-9]*( [1-9][0-9]*)*$'
 for name in MAX_MODEL_LEN COUNT MAX_TOKENS CONCURRENCY READY_MINUTES; do
   check "$name" "${!name:-1}" '^[1-9][0-9]*$'
 done
-for tool in terraform aws ssh ssh-keygen curl uv python3; do
+dirs=()
+for spec in $LOCAL_MODELS; do
+  dir="${spec#*=}"
+  # Both names reach a remote shell, so they may hold no quoting characters.
+  check LOCAL_MODELS "${spec%%=*}=$(basename "$dir")" '^[A-Za-z0-9._-]+=[A-Za-z0-9._-]+$'
+  [[ -f "$dir/config.json" && -f "$dir/model.safetensors" ]] || die "Not a model directory: $dir"
+  dirs+=("$dir")
+done
+[[ -z "$LOCAL_MODELS" ]] || : "${LOCAL_REVISION:?name the base commit of LOCAL_MODELS}"
+for tool in terraform aws ssh scp ssh-keygen curl uv python3; do
   command -v "$tool" >/dev/null || die "Missing tool: $tool"
 done
 [[ ! -e "$vars" ]] || die "An earlier run was not confirmed destroyed. Run: bash infra/aws/run.sh destroy"
@@ -135,27 +149,57 @@ ssh "${ssh_opts[@]}" -N -L "127.0.0.1:$port:127.0.0.1:8000" "ubuntu@$ip" &
 tunnel=$!
 url="http://127.0.0.1:$port"
 
-echo "Waiting for vLLM to pull, download and load $MODEL..."
-deadline=$((SECONDS + ${READY_MINUTES:-40} * 60))
-until [[ "$(curl --max-time 5 -fsS "$url/v1/models" 2>/dev/null)" == *"\"$MODEL\""* ]]; do
-  kill -0 "$tunnel" 2>/dev/null || die "The SSH tunnel died. Is local port $port in use?"
-  status=$(remote "sudo docker inspect -f '{{.State.Status}}' vllm 2>/dev/null || cloud-init status" || true)
-  case "$status" in
-    *exited* | *dead* | *error*)
-      remote 'sudo tail -n 20 /var/log/cloud-init-output.log; sudo docker logs --tail 60 vllm' || true
-      die "vLLM failed to start: $status" ;;
-  esac
-  (( SECONDS < deadline )) || die "vLLM was not ready in time."
-  sleep "${POLL_SECONDS:-10}"
-done
+# Uploads overlap the reference's own download, so they add as little paid time as possible.
+if [[ -n "$LOCAL_MODELS" ]]; then
+  remote mkdir -p models
+  scp "${ssh_opts[@]}" -qr "${dirs[@]}" "ubuntu@$ip:models/" &
+  upload=$!
+fi
 
-common=(--label "$LABEL" --model "$MODEL" --precision "${PRECISION_LABEL:-$PRECISION}" --backend vllm
-  --hardware "AWS $INSTANCE_TYPE" --url "$url" --max-tokens "${MAX_TOKENS:-256}")
-# shellcheck disable=SC2086
-uv run python -m harness.run "${common[@]}" --revision "$MODEL_REVISION" --concurrency "${CONCURRENCY:-1}" --suite $SUITES
-# The quality run has just sent these prompts, so without isolation every load request would hit the prefix cache.
-# shellcheck disable=SC2086
-uv run python -m harness.load "${common[@]}" --suite "$LOAD_SUITE" --levels ${LEVELS:-1 2 4 8} --count "${COUNT:-100}" \
-  --isolate-cache ${HOURLY_USD:+--hourly-usd "$HOURLY_USD"}
-# Server-side histograms: a check on client timings, which include the SSH tunnel and the internet path.
-curl --max-time 30 -fsS "$url/metrics" >"runs/$LABEL/vllm-metrics.txt"
+wait_ready() { # served model name
+  echo "Waiting for vLLM to load $1..."
+  local status deadline=$((SECONDS + ${READY_MINUTES:-40} * 60))
+  until [[ "$(curl --max-time 5 -fsS "$url/v1/models" 2>/dev/null)" == *"\"$1\""* ]]; do
+    kill -0 "$tunnel" 2>/dev/null || die "The SSH tunnel died. Is local port $port in use?"
+    status=$(remote "sudo docker inspect -f '{{.State.Status}}' vllm 2>/dev/null || cloud-init status" || true)
+    case "$status" in
+      *exited* | *dead* | *error*)
+        remote 'sudo tail -n 20 /var/log/cloud-init-output.log; sudo docker logs --tail 60 vllm' || true
+        die "vLLM failed to start: $status" ;;
+    esac
+    (( SECONDS < deadline )) || die "vLLM was not ready in time."
+    sleep "${POLL_SECONDS:-10}"
+  done
+}
+
+evaluate() { # label, served model name, revision, precision label
+  local common=(--label "$1" --model "$2" --precision "$4" --backend vllm --hardware "AWS $INSTANCE_TYPE"
+    --url "$url" --max-tokens "${MAX_TOKENS:-256}" --out "$OUT")
+  # shellcheck disable=SC2086
+  uv run python -m harness.run "${common[@]}" --revision "$3" --concurrency "${CONCURRENCY:-1}" --suite $SUITES
+  # The quality run has just sent these prompts, so without isolation every load request would hit the prefix cache.
+  # shellcheck disable=SC2086
+  uv run python -m harness.load "${common[@]}" --suite "$LOAD_SUITE" --levels ${LEVELS:-1 2 4 8} --count "${COUNT:-100}" \
+    --isolate-cache ${HOURLY_USD:+--hourly-usd "$HOURLY_USD"}
+  # Server-side histograms: a check on client timings, which include the SSH tunnel and the internet path.
+  curl --max-time 30 -fsS "$url/metrics" >"$OUT/$1/vllm-metrics.txt"
+}
+
+wait_ready "$MODEL"
+if [[ -n "$upload" ]]; then
+  echo "Waiting for uploads: they share the network with the timings..."
+  wait "$upload" || die "Uploading the local models failed."
+  upload=""
+fi
+evaluate "$LABEL" "$MODEL" "$MODEL_REVISION" "${PRECISION_LABEL:-$PRECISION}"
+
+for spec in $LOCAL_MODELS; do
+  label="${spec%%=*}" name=$(basename "${spec#*=}")
+  # Same image and flags as bootstrap.sh, so only the weights differ.
+  remote "set -e; image=\$(sudo docker inspect -f '{{.Config.Image}}' vllm); sudo docker rm -f vllm >/dev/null
+    sudo docker run -d --name vllm --gpus all --ipc=host -p 127.0.0.1:8000:8000 -v \$HOME/models/$name:/model:ro \
+      \$image /model --served-model-name $label --dtype bfloat16 --max-model-len ${MAX_MODEL_LEN:-4096} \
+      --host 0.0.0.0 --port 8000 >/dev/null"
+  wait_ready "$label"
+  evaluate "$label" "$label" "$LOCAL_REVISION" bfloat16
+done
