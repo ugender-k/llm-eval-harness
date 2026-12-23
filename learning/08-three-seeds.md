@@ -52,6 +52,19 @@ One reading that fits: on the 4-bit base a smaller push is enough to make the mo
 
 **No setup is free of confounds.** Serving both on one base makes one adapter work away from home. Serving each on its own base mixes training method with serving precision. State which question you are asking.
 
+## Serving the 4-bit variant on vLLM
+
+vLLM's documentation does not list MLX's 4-bit format. The workaround is to merge the adapter into the 4-bit base and expand the result to bfloat16:
+
+```sh
+uv run --group mlx mlx_lm.fuse --model models/gemma-3-1b-it-4bit --adapter-path adapters/qlora-sS \
+  --dequantize --save-path models/gemma-3-1b-squad-qlora-on4bit-sS
+```
+
+Expanding does not restore the lost precision. The weights keep their 4-bit rounding, in a format any server can read. On SQuAD these models match the true 4-bit runs: a difference of -0.00 [-0.02, +0.02], with 490 to 493 of 500 answers identical. They have only been tested in MLX so far, not in vLLM.
+
+This copies the 4-bit model's answers, not its size or speed. Its latency and memory are those of a bfloat16 model.
+
 ## What else changed
 
 | Pilot suites | Base | LoRA, seeds 0 / 1 / 2 | QLoRA, seeds 0 / 1 / 2 |

@@ -16,7 +16,7 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 ## Training trial (2026-12-23, M5 Pro, details in learning/06-training-trial.md)
 - Two runs each, batch 4, max 512 tokens, rank 8, all layers, gradient checkpointing. LoRA: 5.7 GB peak, 0.57 to 0.58 s/step. QLoRA (MLX affine 4-bit, not NF4): 3.7 GB, 0.61 to 0.62 s/step.
 - One pass over 8,000 examples (2,000 steps) projects to about 20 minutes each. The Mac was swapping heavily throughout.
-- Merge with `mlx_lm fuse --model <bf16 base> --adapter-path <adapter>`. Never use `--dequantize` on the 4-bit model: that changes the base.
+- Merge with `mlx_lm fuse --model <bf16 base> --adapter-path <adapter>`. Never use `--dequantize` for the main comparison: that changes the base. The `qlora-on4bit` variant is the one deliberate exception.
 - Held-out suite: `data/external/squad_v2.jsonl` (500 cases, 258 unanswerable, one question per passage, sha256 starts `8464f2b1`), rebuilt with `scripts/make_squad.py --dev-json`.
 - Fixed before scoring: the main measure is `correctness` on that suite, and the step-2,000 adapter is used, not the best checkpoint.
 
@@ -40,7 +40,7 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 - Local runs: `runs/{lora,qlora}-s*` (main), `runs/{qlora-4bit,qlora-bf16,lora-4bit}-s*` and `runs/base-4bit` (serving test, SQuAD only).
 
 ## Waiting on the owner
-1. How to serve QLoRA in the AWS comparison: merged into bf16 (current plan, handicaps QLoRA), on its 4-bit base (mixes in precision), or both.
+1. Nothing on QLoRA serving: the owner chose both ways on 2026-12-23 (see Decisions).
 2. Benchmark datasets to replace or extend the pilot suites.
 3. Reference model (ungated: the AWS path carries no token) and whether to add a judge model.
 4. AWS launch permission, GPU quota, instance type and a spending cap.
@@ -49,7 +49,8 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 ## Decisions
 - Deterministic scorers first. A judge model must not be a model under test, and needs checking against hand labels.
 - Rank metrics were written fresh on plain ids. No code or data comes from private projects.
-- Serve LoRA and QLoRA merged into the same base at the same precision. Otherwise precision is confounded with training method. This has its own confound: QLoRA is then served on weights it did not train on, which cost it 0.08. Report both.
+- Serve LoRA and QLoRA merged into the same base at the same precision. Otherwise precision is confounded with training method. This has its own confound: QLoRA is then served on weights it did not train on, which cost it 0.08.
+- AWS serves QLoRA both ways (owner, 2026-12-23): `qlora-sN` merged into bf16, and `qlora-on4bit-sN`, merged into the 4-bit base and expanded to bf16 with `mlx_lm fuse --model models/gemma-3-1b-it-4bit --adapter-path X --dequantize`. vLLM's docs do not list MLX's 4-bit format, hence the expansion. On SQuAD it matches the true 4-bit runs (-0.00 [-0.02, +0.02]). It reproduces 4-bit quality only: never report its speed, memory or cost as 4-bit.
 - Label precision `bfloat16` everywhere: the report compares the strings.
 - Load tests run on a quiet machine with the prompt cache off (`mlx_lm.server --prompt-cache-size 0`).
 
