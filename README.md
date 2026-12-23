@@ -49,6 +49,7 @@ uv run python -m harness.report --labels base lora qlora reference --suites data
 | `harness/report.py` | Compare runs, warn about mismatches, publish aggregates |
 | `infra/aws/` | One GPU instance for one run, with a shutdown timer and verified teardown |
 | `infra/monitoring/` | Prometheus and Grafana for a live vLLM run |
+| `scripts/make_squad.py`, `train.py` | Build SQuAD v2 training data; train an adapter and log memory and time |
 | `learning/` | Study notes for each phase |
 
 Generation and scoring are separate, so a scorer can be fixed without rerunning a model. A run is tied to the hash of its suite and cannot be scored against a different version.
