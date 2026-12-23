@@ -120,7 +120,7 @@ LOCAL_MODELS="base=<dir> lora-s0=models/gemma-3-1b-squad-lora-s0" LOCAL_REVISION
 
 `tests/test_aws_run.py` drives the script with every outside command stubbed. It checks the order of steps, and that a failed upload still ends in teardown. It cannot check AWS or vLLM.
 
-`infra/aws/iam-policy.json` lists the permissions this needs. It refuses any other instance type, and refuses to terminate instances without this project's tag. It was derived from the Terraform and has not been tested.
+`infra/aws/iam-policy.json` lists the permissions this needs. It refuses any other instance type, and refuses to terminate instances without this project's tag. Dry runs confirm that it allows this instance type, the security group and the key pair, and refuses another type. Terminating has not been tested.
 
 ## Check yourself
 
