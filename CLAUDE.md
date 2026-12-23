@@ -43,6 +43,7 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 1. Nothing on QLoRA serving: the owner chose both ways on 2026-12-23 (see Decisions).
 2. Benchmark datasets to replace or extend the pilot suites.
 3. Whether to add a judge model.
+3a. 50 blind labels in `runs/labels/label.html`. Then run `scripts/label_sample.py score --answers <labels.json>`. Do not regenerate the sample or tell the owner any score from `key.json` first.
 4. **G/VT quota increase from 0 to 4 vCPUs in ap-south-1** (quota code `L-DB2E81BA`). Nothing can launch until it is granted. Permissions and Terraform are in place.
 5. Creating the public GitHub repository. Commits are local only.
 

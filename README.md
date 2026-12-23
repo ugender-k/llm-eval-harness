@@ -61,6 +61,7 @@ The published report also uses `data/external/squad_v2.jsonl`, which is built lo
 | `infra/aws/` | One GPU instance for one run, with a shutdown timer and verified teardown |
 | `infra/monitoring/` | Prometheus and Grafana for a live vLLM run |
 | `scripts/make_squad.py`, `train.py` | Build SQuAD v2 training data; train an adapter and log memory and time |
+| `scripts/label_sample.py` | Blind labelling page, to check the scorers against a person |
 | `learning/` | Study notes for each phase |
 
 Generation and scoring are separate, so a scorer can be fixed without rerunning a model. A run is tied to the hash of its suite and cannot be scored against a different version.
