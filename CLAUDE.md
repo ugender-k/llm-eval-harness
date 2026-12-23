@@ -3,7 +3,7 @@
 Scores LLMs on quality, adversarial robustness and cost/latency. First use: base vs LoRA vs QLoRA Gemma vs a larger reference model.
 
 ## Current phase
-Phases 1 and 2 are done for the base model. Phases 3 and 4 are prepared for the reference model only, and nothing has been launched. Phase 5's generator works; its LoRA, QLoRA and reference columns are "not run".
+Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared for the reference model only, and nothing has been launched. Phase 5's report covers three of four models; the reference is "not run".
 
 ## Known state (2026-12-23)
 - Pilot: `google/gemma-3-1b-it`, bfloat16, mlx-lm. Quality, adversarial and load runs exist in local `runs/base/`.
@@ -20,11 +20,14 @@ Phases 1 and 2 are done for the base model. Phases 3 and 4 are prepared for the 
 - Held-out suite: `data/external/squad_v2.jsonl` (500 cases, 258 unanswerable, one question per passage, sha256 starts `8464f2b1`), rebuilt with `scripts/make_squad.py --dev-json`.
 - Fixed before scoring: the main measure is `correctness` on that suite, and the step-2,000 adapter is used, not the best checkpoint.
 
+## Full run (2026-12-23, seed 0, details in learning/07-lora-vs-qlora.md)
+- Held-out SQuAD correctness: base 0.34, LoRA 0.71, QLoRA 0.63. LoRA leads because it declines more often; QLoRA is not worse on answerable questions.
+- Pilot quality fell from 0.88 to 0.65 and 0.68, mostly arithmetic. Robustness: no detectable change.
+- **Fix before training again:** mlx-lm's loss mask includes one padding token. `train_model` does not expose the loss, so `scripts/train.py` must override it. One LoRA output leaked `<pad>`.
+- Weights are local only: `adapters/{lora,qlora}`, `models/gemma-3-1b-squad-{lora,qlora}`. `adapters/trial-*` are 80-step trials, never results.
+
 ## Waiting on the owner
-1. LoRA and QLoRA adapters: only 80-step trials exist (2026-12-23). Needed: a yes for the full run. Base is Gemma 3 1B, data is SQuAD v2, trained on the Mac with mlx-lm. Never report trial adapters as results.
-   - Same base revision, data, seed, rank, target modules and steps for both. Only the base weights' training precision differs.
-   - Keep a held-out split of the training task and add it as a suite. The pilot suites do not measure that task.
-   - Log peak training memory and wall time. Merged at one precision, both have the same shape, so serving cost should not separate them; training cost can.
+1. Whether to repeat both adapters with more seeds (about 40 minutes per seed pair, plus scoring). Until then, claims are about two adapters, not two methods.
 2. Benchmark datasets to replace or extend the pilot suites.
 3. Reference model (ungated: the AWS path carries no token) and whether to add a judge model.
 4. AWS launch permission, GPU quota, instance type and a spending cap.

@@ -31,7 +31,7 @@ The machine had about 30 GB of swap in use from other programs. Repeats agreed w
 
 ## Traps
 
-- **The loss includes one padding token per example.** mlx-lm's mask runs one position past the answer. On 40 validation examples the base scores 10.84 with that token and 4.58 without it. Both methods are affected alike and generation stops earlier, at the end-of-turn token. Do not read these as answer loss.
+- **The loss includes one padding token per example.** mlx-lm's mask runs one position past the answer. On 40 validation examples the base scores 10.84 with that token and 4.58 without it. Do not read these as answer loss. It is not harmless either: in the full run one output ended in a literal `<pad>` (see chapter 7).
 - **Truncation removes the answer.** The trainer cuts long examples at the end. `make_squad.py` drops them instead: 32 of the 8,432 it looked at.
 - **Split by article, not question.** One passage has many questions, so a random split would leak passages into validation.
 - **Merge into the original base.** Dequantizing the 4-bit model and merging into that would compare two different bases. The QLoRA trial adapter was merged into the bfloat16 base: 182 tensors changed, all still bfloat16.
