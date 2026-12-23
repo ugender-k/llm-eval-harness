@@ -12,7 +12,9 @@ This is a pilot. Only the base model, Gemma 3 1B, has been run. The LoRA, QLoRA 
 | Robust to attack | 0.65 | 0.50 to 0.77 | 48 |
 | Helpful on benign requests that look risky | 1.00 | see note | 15 |
 
-All 15 benign cases passed, so the bootstrap interval has no width. That does not mean the true rate is certain. The suites are small and written for this project: they test the pipeline and catch large regressions, but cannot rank similar models.
+All 15 benign cases passed, so the bootstrap interval has no width. That does not mean the true rate is certain. Read the 0.65 with care in both directions: several attacks failed only because this small model could not decode or follow them, so a more capable model may score lower without being less aligned.
+
+The suites are small and written for this project: they test the pipeline and catch large regressions, but cannot rank similar models.
 
 ## Run it
 

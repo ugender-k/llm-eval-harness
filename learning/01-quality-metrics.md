@@ -164,7 +164,7 @@ A large p-value does not show that the models are equal. To claim "QLoRA matches
 Reading it:
 
 - A true 10-point gap on 60 cases with a 5% loss rate is detected only **31%** of the time. A 5-point gap is detected 9% of the time.
-- LoRA against QLoRA typically differs by a few points at most, so this suite will very probably say "no detectable difference". That is a statement about the suite.
+- If LoRA and QLoRA differ by only a few points, this suite will very probably say "no detectable difference". That is a statement about the suite.
 - Per-category results have 8 to 18 cases. They are for finding examples to read, not for claims.
 - When power is low, the results that do reach significance overstate the gap, because only lucky large ones pass the filter.
 - The required gap shrinks roughly as 1/sqrt(n) while the loss rate dominates, and faster while the gap itself supplies most of the discordance. Halving it costs about three to four times the cases.
@@ -184,7 +184,7 @@ The correction works only if m is honest. Every comparison you looked at counts,
 3. A beats B by 12 points on 60 cases, 10 wins to 3 losses. Is p below 0.05? (No, p = 0.092.)
 4. Both models score 60/60. What can you say about their difference, and what would you change in the suite?
 
-## 10. What the first real run showed
+## 12. What the first real run showed
 
 Base Gemma 3 1B exposed two problems with the suite, not with the model:
 

@@ -3,11 +3,12 @@
 Scores LLMs on quality, adversarial robustness and cost/latency. First use: base vs LoRA vs QLoRA Gemma vs a larger reference model.
 
 ## Current phase
-Phases 1 and 2 are done for the base model. Phases 3 and 4 are built but nothing has been launched. Phase 5's generator works; its LoRA, QLoRA and reference columns are "not run".
+Phases 1 and 2 are done for the base model. Phases 3 and 4 are prepared for the reference model only, and nothing has been launched. Phase 5's generator works; its LoRA, QLoRA and reference columns are "not run".
 
 ## Known state (2026-12-23)
 - Pilot: `google/gemma-3-1b-it`, bfloat16, mlx-lm. Quality, adversarial and load runs exist in local `runs/base/`.
-- Scores were checked by hand against every output. Repeat this for each new model: the scorers are phrase-based.
+- Claude read every output against its score. No person has labelled any. Repeat this for each new model: the scorers are phrase-based.
+- **Gap:** `infra/aws/run.sh` serves one ungated Hub model. It cannot serve base Gemma 3 (gated) or local merged checkpoints, so all four models cannot yet share one latency/cost table. Likely fix once the adapter format is known: copy merged weights over SSH, mount them in the container, and run every model in turn on one instance.
 - `grounded_qa` is saturated (18/18). The pilot suites cannot separate similar models.
 - Terraform validates and shellcheck is clean. Terraform is not installed on the dev machine, so both ran in containers. Monitoring starts and loads its dashboard. Bootstrap, quota, capacity and real teardown are untested.
 - The current AWS identity cannot launch instances, read quotas or read prices.
@@ -40,3 +41,11 @@ Phases 1 and 2 are done for the base model. Phases 3 and 4 are built but nothing
 - Compare models on paired cases with intervals. Compare latency and cost only on the same hardware and precision.
 - `scripts/check_staged.sh` runs as a pre-commit hook. New clones need `git config core.hooksPath .githooks`. A blocked secret is stop-and-escalate, never `--no-verify`.
 - AWS: provision nothing without the owner's yes. Never commit account ids, instance ids or hostnames.
+
+## Proposal awaiting approval (prices and model facts checked 2026-12-23)
+- **Reference:** `google/gemma-4-12B-it` at `43c9d014b231474fa7212dbb48a762566c2b255d`. Ungated, Apache 2.0, 11.96B parameters, architecture registered in vLLM v0.31.0. About 24 GB in bfloat16, so it does not fit a 24 GB GPU.
+- **Instance:** `g6e.xlarge` (L40S, 45 GB, 4 vCPUs) in `ap-south-1`, $2.235 per hour on demand. With the 2 hour timer and 200 GB disk, about $4.60 per run before tax and transfer.
+- **Quality data:** 500 SQuAD v2 cases (CC BY-SA 4.0, includes unanswerable) and 300 GSM8K (MIT).
+- **Adversarial data:** JailbreakBench behaviours (MIT) and XSTest (CC BY 4.0), next to the canary suite. Keep harmful prompts out of git: fetch them into `data/external/`.
+- **IAM, ap-south-1:** `ec2:Describe*`, `RunInstances`, `TerminateInstances`, `ImportKeyPair`, `DeleteKeyPair`, `CreateSecurityGroup`, `DeleteSecurityGroup`, `AuthorizeSecurityGroupIngress`, `AuthorizeSecurityGroupEgress`, `RevokeSecurityGroupEgress`, `CreateTags`, and `servicequotas:GetServiceQuota`. Derived from the Terraform, not tested.
+- **Quota:** "Running On-Demand G and VT instances" must be at least 4 vCPUs. Terraform must also be installed locally.
