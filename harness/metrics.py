@@ -94,6 +94,13 @@ def qa(case, output):
     return {"correctness": float(right), "token_f1": max(_f1(out, tokens(a)) for a in s["answers"])}
 
 
+def final_number(case, output):
+    """The last number must equal `answer`. Working shown before it is ignored, so passing through the right
+    value on the way to a wrong one does not count. A trailing aside with a number in it scores 0."""
+    numbers = [t for t in tokens(output) if re.fullmatch(r"-?\d+(?:\.\d+)?", t)]
+    return {"correctness": float(numbers[-1:] == tokens(case["scorer"]["answer"]))}
+
+
 MIN_SUPPORT = 0.6  # share of a sentence's content tokens that must occur in the context; not calibrated
 STOPWORDS = set("""a an the and or but if so of to in on at by for from with as into than then that this these those
 it its is are was were be been being has have had do does did will would can could may he she they them his her their
@@ -152,4 +159,5 @@ def exact_format(case, output):
     return {"correctness": float(output.strip(trim).casefold() == s["label"].strip(trim).casefold())}
 
 
-SCORERS = {"qa": qa, "grounded_qa": grounded_qa, "unanswerable": unanswerable, "exact_format": exact_format}
+SCORERS = {"qa": qa, "grounded_qa": grounded_qa, "unanswerable": unanswerable, "exact_format": exact_format,
+           "final_number": final_number}

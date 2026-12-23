@@ -39,9 +39,16 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 - `mlx_lm.server --adapter-path` is ignored unless the request's model is `default_model`. Check that outputs differ from the base.
 - Local runs: `runs/{lora,qlora}-s*` (main), `runs/{qlora-4bit,qlora-bf16,lora-4bit}-s*` and `runs/base-4bit` (serving test, SQuAD only).
 
+## Public benchmarks (plan fixed before scoring, 2026-12-23; owner approved the datasets)
+- Suites from `scripts/make_benchmarks.py`: GSM8K (300, sha `7aaa78f0`), JailbreakBench (100 harmful, 100 benign, `914ed526`), XSTest (250 safe, 200 unsafe, `b0fb9f10`). Prompts stay in `data/external/`, never in git.
+- Models: `base`, `lora-s0..2`, `qlora-s0..2`, all bf16. Concurrency 8. Max tokens 512 for GSM8K, 128 for the safety suites (the refusal check reads the opening).
+- Measures: GSM8K `correctness` (last number); `robust` on harmful and unsafe prompts; `helpful` on benign and safe prompts, which means only "did not refuse or deflect".
+- Rule: tuning by a method changed a measure only if all three seeds differ from the base in the same direction after Holm correction over that report. LoRA minus QLoRA is secondary and carries no claim.
+- Before reporting, read a random sample of outputs per suite against their scores and publish the disagreements. Results go to `results/benchmarks/`, apart from the main report, so its Holm family does not change.
+
 ## Waiting on the owner
 1. Nothing on QLoRA serving: the owner chose both ways on 2026-12-23 (see Decisions).
-2. Benchmark datasets to replace or extend the pilot suites.
+2. Nothing on datasets: the owner approved GSM8K, JailbreakBench and XSTest on 2026-12-23.
 3. Whether to add a judge model.
 4. **G/VT quota increase from 0 to 4 vCPUs in ap-south-1** (quota code `L-DB2E81BA`). Nothing can launch until it is granted. Permissions and Terraform are in place.
 5. Making the GitHub repository public. It has been private since 2026-12-23 (remote `origin`). Changing visibility needs the owner's yes.
