@@ -2,7 +2,7 @@
 # Block a commit that stages secrets, private files, weights or oversized files.
 # Reads the index, not the working tree, so it checks exactly what would be committed.
 set -uo pipefail
-cd "$(git rev-parse --show-toplevel)"
+cd "$(git rev-parse --show-toplevel)" || exit 1
 bad=0
 fail() { echo "BLOCKED $1: $2" >&2; bad=1; }
 

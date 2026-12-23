@@ -1,7 +1,7 @@
 """Generate one model's outputs for one or more suites. Scoring is separate (harness.score), so a
 scorer can change without paying for generation again.
 
-  python -m harness.run --label base --model google/gemma-3-1b-it --precision bf16 --backend mlx \
+  python -m harness.run --label base --model google/gemma-3-1b-it --precision bfloat16 --backend mlx \
       --hardware "Apple M5 Pro" --suite data/quality.jsonl data/adversarial.jsonl
 """
 import argparse
