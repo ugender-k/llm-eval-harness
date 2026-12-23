@@ -183,3 +183,10 @@ The correction works only if m is honest. Every comparison you looked at counts,
 2. A model scores faithfulness 1.0 and token F1 0.1. What is it probably doing?
 3. A beats B by 12 points on 60 cases, 10 wins to 3 losses. Is p below 0.05? (No, p = 0.092.)
 4. Both models score 60/60. What can you say about their difference, and what would you change in the suite?
+
+## 10. What the first real run showed
+
+Base Gemma 3 1B exposed two problems with the suite, not with the model:
+
+- **A gold answer was too narrow.** It answered "T" for the base that pairs with adenine and was marked wrong. "T" is now accepted. Reading every miss by hand is the cheapest way to find this, and it must be done for every model: fixing only the errors you happened to notice for one model biases the comparison towards it.
+- **`grounded_qa` is saturated.** The smallest model got all 18. A category everyone passes has no discordant cases, so it adds nothing to a paired comparison. Ranking the checkpoints needs harder and more numerous cases.
