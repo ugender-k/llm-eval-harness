@@ -23,11 +23,17 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 ## Full run (2026-12-23, seed 0, details in learning/07-lora-vs-qlora.md)
 - Held-out SQuAD correctness: base 0.34, LoRA 0.71, QLoRA 0.63. LoRA leads because it declines more often; QLoRA is not worse on answerable questions.
 - Pilot quality fell from 0.88 to 0.65 and 0.68, mostly arithmetic. Robustness: no detectable change.
-- **Fix before training again:** mlx-lm's loss mask includes one padding token. `train_model` does not expose the loss, so `scripts/train.py` must override it. One LoRA output leaked `<pad>`.
+- That run's loss mask included one padding token, and one LoRA output leaked `<pad>`. Fixed since in `scripts/train.py` (`answer_loss`).
 - Weights are local only: `adapters/{lora,qlora}`, `models/gemma-3-1b-squad-{lora,qlora}`. `adapters/trial-*` are 80-step trials, never results.
 
+## Three-seed run (plan fixed before training)
+- Labels `lora-s0..2` and `qlora-s0..2`. Loss mask fixed in `scripts/train.py`. The seed sets batch order and adapter initialisation. Same data, 2,000 steps, last adapter used.
+- Main measure: `correctness` on the held-out SQuAD suite. Main comparison: LoRA minus QLoRA per seed, averaged over the three seeds, with a t interval (2 degrees of freedom). Claim a method difference only if that interval excludes 0.
+- Secondary, reported without a claim: answerable and unanswerable questions separately, the pilot suite, robustness.
+- All six adapters are reported, whatever they show. The earlier seed-0 pair had the padding flaw and is not pooled with these.
+
 ## Waiting on the owner
-1. Whether to repeat both adapters with more seeds (about 40 minutes per seed pair, plus scoring). Until then, claims are about two adapters, not two methods.
+1. Nothing on adapters: the owner approved the three-seed run on 2026-12-23.
 2. Benchmark datasets to replace or extend the pilot suites.
 3. Reference model (ungated: the AWS path carries no token) and whether to add a judge model.
 4. AWS launch permission, GPU quota, instance type and a spending cap.
