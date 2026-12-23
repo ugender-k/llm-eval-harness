@@ -1,0 +1,112 @@
+# 3. The AWS reference run
+
+Code: `infra/aws/main.tf`, `infra/aws/bootstrap.sh`, `infra/aws/run.sh`.
+
+The reference model is too large to serve comfortably on the Mac, so it gets a GPU instance that exists for one run. The hard parts are getting a GPU at all, fitting the model on it, and being sure it is gone afterwards.
+
+Nothing in this phase has been provisioned yet. Arithmetic below is worked from published model configs, not from measurements.
+
+## Four different ways to be told no
+
+| Gate | Question | Scope | How it fails |
+|---|---|---|---|
+| Offering | Does this zone have this instance type at all? | Zone | "Unsupported" |
+| Quota | May your account run this many vCPUs of it? | Account and region | `VcpuLimitExceeded` |
+| Capacity | Is a physical machine free right now? | Zone, changes by the minute | `InsufficientInstanceCapacity` |
+| Credits | Who pays for it? | Account, with programme terms | It does not fail. You get a bill |
+
+Passing one says nothing about the next.
+
+- **Offering.** Terraform reads `aws_ec2_instance_type_offerings` and only considers subnets in zones that list the type. Picking the first default subnet works for a small CPU instance and fails unpredictably for a GPU.
+- **Quota.** GPU families have their own quota, "Running On-Demand G and VT instances", with a documented default of 0. It is counted in vCPUs, not instances: a quota of 4 allows one 4-vCPU instance and refuses an 8-vCPU one with the same GPU. An increase is a request that someone reviews, so ask days ahead.
+- **Capacity.** Quota is permission, not a reservation. If a zone is full, set `AVAILABILITY_ZONE` to another one that offers the type, or wait.
+- **Credits.** Credits pay for usage after it happens. They do not raise a quota, and they do not stop spending when they run out. Check the programme's terms for excluded services.
+
+Read-only checks to run yourself before the first attempt (use a different `--region` if you change `REGION`):
+
+```bash
+aws service-quotas list-service-quotas --service-code ec2 --region ap-south-1 \
+  --query "Quotas[?contains(QuotaName, 'G and VT')].[QuotaName,Value]" --output table
+
+aws ec2 describe-instance-type-offerings --location-type availability-zone --region ap-south-1 \
+  --filters Name=instance-type,Values=YOUR_TYPE --query 'InstanceTypeOfferings[].Location'
+```
+
+`instance_type` and `model` have no default in Terraform. The first decides the bill and the second decides what the report means, so both should be deliberate choices.
+
+## Will it fit? GPU memory arithmetic
+
+Three things share the memory: weights, KV cache, and overhead (CUDA context, activations, compiled graphs).
+
+**Weights** are parameters times bytes per parameter: 2 for bf16, about 0.5 for 4-bit plus some for scales and unquantised layers.
+
+**KV cache** per token, for a model with standard attention:
+
+```
+bytes/token = 2 (K and V) x layers x kv_heads x head_dim x bytes per value
+```
+
+Use `kv_heads`, not attention heads. Grouped-query attention shares each K/V head among several query heads, which is why the cache is smaller than the hidden size suggests.
+
+Two examples from published configs, chosen because the numbers are public. They are not a recommendation for the reference model.
+
+| | Qwen2.5-7B | Qwen2.5-14B |
+|---|---|---|
+| Parameters | 7.62 B | 14.77 B |
+| Weights in bf16 | 15.2 GB = 14.2 GiB | 29.5 GB = 27.5 GiB |
+| Layers, KV heads, head dim | 28, 4, 128 | 48, 8, 128 |
+| KV bytes per token | 2x28x4x128x2 = 56 KiB | 2x48x8x128x2 = 192 KiB |
+
+Take a 24 GiB GPU, let the server use 90% (21.6 GiB), and assume 1.5 GiB of overhead:
+
+- **7B:** 21.6 - 14.2 - 1.5 = 5.9 GiB for KV. Divided by 56 KiB, that is about 110,000 tokens, or 26 sequences at the full 4,096-token limit.
+- **14B:** the weights alone exceed the card. It needs a bigger GPU, several GPUs, or a quantised checkpoint.
+
+So "the weights fit" is not the whole question. A model that leaves 1 GiB for KV will load, then queue almost everything under load. Models with sliding-window attention (Gemma 3 is one) need less than this formula says, so treat it as an upper bound for them.
+
+**The precision trap.** If the reference only fits when quantised, the report compares a quantised large model with bf16 small ones. That can be a fair practical question, but it must be labelled. `PRECISION` is the dtype passed to vLLM. For a pre-quantised checkpoint, set `PRECISION_LABEL` as well, so the results say what really ran.
+
+## Teardown is layered because each layer has a hole
+
+An idle GPU costs the same as a busy one. Three mechanisms remove it, and they fail for different reasons.
+
+| Layer | Where it runs | Covers | Does not cover |
+|---|---|---|---|
+| `trap teardown EXIT` in `run.sh` | Your Mac | Success, errors, Ctrl-C, `kill`, a half-failed `apply` | `kill -9`, power loss, a closed laptop lid, lost network, expired credentials |
+| systemd timer, default 2 h | The instance | A dead or disconnected Mac | User data that never ran, a hung OS |
+| `instance_initiated_shutdown_behavior = "terminate"` | EC2 | Turns the timer's power-off into termination | Nothing by itself: it only acts when the OS shuts down |
+
+The second and third are one mechanism in two halves. With the EC2 default, `stop`, the timer would leave a stopped instance whose disk still bills. With `terminate` and `delete_on_termination`, instance and disk both go. The free security group and key pair remain until `terraform destroy`.
+
+Details that matter:
+
+- **The trap is armed before `apply`.** Apply can create the instance and then fail. A trap set after it would miss exactly that case.
+- **The timer is the first thing bootstrap does.** If the driver check or image pull fails, the limit is already running. `run.sh` also refuses to continue until it sees the timer active over SSH, which covers user data that never ran.
+- **The container has no restart policy.** A crash loop looks like slow startup. A container that stays dead is noticed within seconds, its logs are printed, and teardown starts.
+- **"Destroyed" is checked, not assumed.** After `destroy`, the script searches by tag for instances, volumes, security groups and key pairs. If a query fails it prints `UNCONFIRMED` and exits non-zero. An API error is not an empty list.
+- **`run.auto.tfvars.json` marks unfinished business.** It is written before apply and removed only after that check. While it exists a new run is refused, and `bash infra/aws/run.sh destroy` has every variable it needs.
+
+If all three fail together, only a person notices. A billing alarm is the usual fourth layer. It needs account-level setup, so it is left to you.
+
+## Security choices
+
+- The only open port is SSH, from one `/32`. vLLM has no authentication, so it is published on the instance's loopback and reached through an SSH tunnel.
+- **Ungated models only.** User data can be read from inside the instance and is stored in Terraform state, so a token there leaks twice. The safest handling is to have no token. Supporting a gated model later means passing the token over SSH stdin at run time.
+- IMDSv2 is required with a hop limit of 1, so a process in the bridged container should not reach instance metadata. The instance has no IAM role either.
+- The SSH key is generated per run and deleted after a confirmed teardown. The host key is trusted on first connection, which is a small accepted risk for a machine that lives an hour or two.
+- Model id and revision are pattern-checked because they are written into a root shell script.
+
+## Running it
+
+```bash
+CONFIRM_SPEND=yes INSTANCE_TYPE=... MODEL=org/name MODEL_REVISION=<commit> \
+  HOURLY_USD=<price you looked up> bash infra/aws/run.sh
+```
+
+`CONFIRM_SPEND=yes` is the approval: there is no second prompt. Outputs go to `runs/reference/`, including `vllm-metrics.txt`, a snapshot of the server's own histograms.
+
+## Check yourself
+
+1. Your quota is 8 vCPUs and apply fails with `InsufficientInstanceCapacity`. Would a quota increase help?
+2. Why would the timer be nearly useless with shutdown behaviour `stop`?
+3. How many KV bytes per token does a model with 32 layers, 8 KV heads and head dim 128 need in bf16? (128 KiB)
