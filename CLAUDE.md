@@ -3,7 +3,7 @@
 Scores LLMs on quality, adversarial robustness and cost/latency. First use: base vs LoRA vs QLoRA Gemma vs a larger reference model.
 
 ## Current phase
-Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared for the reference model only, and nothing has been launched. Phase 5's report covers three of four models; the reference is "not run".
+Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared for the reference model only, and nothing has been launched. Phase 5's report covers base and three seeds each of LoRA and QLoRA; the reference is "not run".
 
 ## Known state (2026-12-23)
 - Pilot: `google/gemma-3-1b-it`, bfloat16, mlx-lm. Quality, adversarial and load runs exist in local `runs/base/`.
@@ -20,7 +20,7 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 - Held-out suite: `data/external/squad_v2.jsonl` (500 cases, 258 unanswerable, one question per passage, sha256 starts `8464f2b1`), rebuilt with `scripts/make_squad.py --dev-json`.
 - Fixed before scoring: the main measure is `correctness` on that suite, and the step-2,000 adapter is used, not the best checkpoint.
 
-## Full run (2026-12-23, seed 0, details in learning/07-lora-vs-qlora.md)
+## First full run, superseded (2026-12-23, seed 0, tables in results/first-pair/, details in learning/07-lora-vs-qlora.md)
 - Held-out SQuAD correctness: base 0.34, LoRA 0.71, QLoRA 0.63. LoRA leads because it declines more often; QLoRA is not worse on answerable questions.
 - Pilot quality fell from 0.88 to 0.65 and 0.68, mostly arithmetic. Robustness: no detectable change.
 - That run's loss mask included one padding token, and one LoRA output leaked `<pad>`. Fixed since in `scripts/train.py` (`answer_loss`).
@@ -32,8 +32,15 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 - Secondary, reported without a claim: answerable and unanswerable questions separately, the pilot suite, robustness.
 - All six adapters are reported, whatever they show. The earlier seed-0 pair had the padding flaw and is not pooled with these.
 
+### Result (2026-12-23, details in learning/08-three-seeds.md)
+- Main: LoRA 0.731, QLoRA 0.625, difference +0.105 [+0.043, +0.167]. The rule is met, for adapters merged into bf16.
+- Unplanned follow-up: QLoRA served on its own 4-bit base scores 0.706 (+0.081 [+0.052, +0.110] over merged). LoRA minus that is +0.025 [-0.020, +0.069], not resolved. Attached and merged match on bf16, so the cause is the base's precision, not merge rounding.
+- Never write "LoRA training beats QLoRA training" without the serving caveat.
+- `mlx_lm.server --adapter-path` is ignored unless the request's model is `default_model`. Check that outputs differ from the base.
+- Local runs: `runs/{lora,qlora}-s*` (main), `runs/{qlora-4bit,qlora-bf16,lora-4bit}-s*` and `runs/base-4bit` (serving test, SQuAD only).
+
 ## Waiting on the owner
-1. Nothing on adapters: the owner approved the three-seed run on 2026-12-23.
+1. How to serve QLoRA in the AWS comparison: merged into bf16 (current plan, handicaps QLoRA), on its 4-bit base (mixes in precision), or both.
 2. Benchmark datasets to replace or extend the pilot suites.
 3. Reference model (ungated: the AWS path carries no token) and whether to add a judge model.
 4. AWS launch permission, GPU quota, instance type and a spending cap.
@@ -42,7 +49,7 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 ## Decisions
 - Deterministic scorers first. A judge model must not be a model under test, and needs checking against hand labels.
 - Rank metrics were written fresh on plain ids. No code or data comes from private projects.
-- Serve LoRA and QLoRA merged into the same base at the same precision. Otherwise precision is confounded with training method.
+- Serve LoRA and QLoRA merged into the same base at the same precision. Otherwise precision is confounded with training method. This has its own confound: QLoRA is then served on weights it did not train on, which cost it 0.08. Report both.
 - Label precision `bfloat16` everywhere: the report compares the strings.
 - Load tests run on a quiet machine with the prompt cache off (`mlx_lm.server --prompt-cache-size 0`).
 

@@ -1,6 +1,8 @@
 # 7. Base, LoRA and QLoRA on held-out SQuAD v2
 
-One adapter per method, 2,000 steps, seed 0. Same settings for both, merged into the same bfloat16 base. The main measure and the choice of the step-2,000 adapter were committed before any score was seen. Full tables: [results/report.md](../results/report.md).
+**Superseded by [chapter 8](08-three-seeds.md).** This pair was trained with a flawed loss mask and one seed. It is kept as the record of the first run and is not pooled with later ones. Its serving speeds are still the only ones measured for tuned models.
+
+One adapter per method, 2,000 steps, seed 0. Same settings for both, merged into the same bfloat16 base. The main measure and the choice of the step-2,000 adapter were committed before any score was seen. Full tables: [results/first-pair/report.md](../results/first-pair/report.md).
 
 ## Main result
 
@@ -51,7 +53,7 @@ Serving speed is equal, as expected for two merged models of the same shape. The
 - **String matching favours the tuned models.** They learned SQuAD's habit of copying a span. Reading the misses, about two dozen of the base's 84 wrong answers meant the right thing ("20:1" for "20 to 1"), against about a dozen of LoRA's 37. Much of the gain on answerable questions is therefore wording. The gain on unanswerable ones is not.
 - **SQuAD's labels are imperfect.** Some "unanswerable" questions look answerable from the passage.
 - **SQuAD is public.** The base model may have seen it in pretraining.
-- **A training flaw.** mlx-lm's loss includes one padding token after each answer. One LoRA output in the pilot suite (`format-01`) ended in a literal `<pad>` and failed a case it had otherwise right. None did on SQuAD. Fix the mask before training again.
+- **A training flaw.** mlx-lm's loss includes one padding token after each answer. One LoRA output in the pilot suite (`format-01`) ended in a literal `<pad>` and failed a case it had otherwise right. None did on SQuAD. `scripts/train.py` now fixes the mask.
 - **4-bit here means MLX affine**, not the NF4 format from the QLoRA paper.
 - **Claude read the outputs. No person has labelled any.**
 

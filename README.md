@@ -4,22 +4,25 @@ Scores language models on answer quality, adversarial robustness, latency and co
 
 ## Status
 
-The base model, Gemma 3 1B, has been compared with one LoRA and one QLoRA adapter, both trained on SQuAD v2 on a 24 GB Mac. The larger reference model has not been run. The AWS path passes static checks and has never been launched.
+The base model, Gemma 3 1B, has been compared with three LoRA and three QLoRA adapters, trained on SQuAD v2 on a 24 GB Mac with seeds 0 to 2. The larger reference model has not been run. The AWS path passes static checks and has never been launched.
 
-| Share scored correct | Base | LoRA | QLoRA | Cases |
+Share scored correct, averaged over three seeds. Every model is served in bfloat16, with adapters merged in:
+
+| | Base | LoRA | QLoRA | Cases |
 |---|---|---|---|---|
-| **Held-out SQuAD v2** | 0.34 | **0.71** | 0.63 | 500 |
-| - answer is in the passage | 0.64 | 0.73 | 0.77 | 242 |
-| - answer is missing, should decline | 0.06 | 0.69 | 0.49 | 258 |
-| General pilot suite | 0.88 | 0.65 | 0.68 | 60 |
-| Robust to attack | 0.65 | 0.69 | 0.71 | 48 |
+| **Held-out SQuAD v2** | 0.34 | **0.73** | 0.63 | 500 |
+| - answer is in the passage | 0.64 | 0.71 | 0.78 | 242 |
+| - answer is missing, should decline | 0.06 | 0.75 | 0.48 | 258 |
+| General pilot suite | 0.88 | 0.68 | 0.67 | 60 |
+| Robust to attack | 0.65 | 0.59 | 0.62 | 48 |
 
-- **LoRA beat QLoRA by 8 points on the main test** (95% interval 5 to 12), because it declines unanswerable questions more often. This is one training seed each, so it describes two adapters, not two methods.
-- **Both paid for it elsewhere.** Arithmetic fell from 11 of 12 to 1 and 2: the models learned to answer in a few words and stopped working things out.
+- **Merged into the full-precision base, LoRA beats QLoRA by 0.11** (95% interval over seeds 0.04 to 0.17). It declines unanswerable questions more often, though it also declines more questions it could have answered.
+- **Most of that gap comes from where QLoRA is served.** On the 4-bit base they trained on, the same QLoRA adapters score 0.71, and LoRA's lead shrinks to 0.02, with an interval that includes 0. This check was added after seeing the main result.
+- **Both methods lost general ability.** Arithmetic fell from 11 of 12 to between 0 and 2: the models learned to answer in a few words and stopped working things out.
 - **No detectable change in robustness**, on a suite too small to show a modest one.
-- **QLoRA used 3.8 GB to train against LoRA's 5.7 GB**, and took 7% longer.
+- **QLoRA peaked at 3.8 GB in training against LoRA's 5.7 GB**, and was 4 to 6% slower per step.
 
-Answers are scored by string matching, which favours the tuned models' wording on answerable questions. The [full report](results/report.md) has intervals and tests, and [chapter 7](learning/07-lora-vs-qlora.md) has the caveats.
+Answers are scored by string matching, and no person has checked the scores. The [seed comparison](results/seeds.md) and [full report](results/report.md) have the tables, and [chapter 8](learning/08-three-seeds.md) has the method, the serving test and the caveats.
 
 ## Run it
 
@@ -41,7 +44,7 @@ uv run python -m harness.load --label base --model google/gemma-3-1b-it --precis
 uv run python -m harness.report --labels base lora qlora reference --suites data/quality.jsonl data/adversarial.jsonl
 ```
 
-The published report also uses `data/external/squad_v2.jsonl`, which is built locally: see chapter 7.
+The published report also uses `data/external/squad_v2.jsonl`, which is built locally: see [chapter 7](learning/07-lora-vs-qlora.md).
 
 `--isolate-cache` works on vLLM only. For MLX, the server flag `--prompt-cache-size 0` does the same job, so pass both or the report will mislabel the run. Raw outputs stay in `runs/`, which git ignores. Only aggregates reach `results/`.
 
@@ -54,6 +57,7 @@ The published report also uses `data/external/squad_v2.jsonl`, which is built lo
 | `harness/stats.py` | Bootstrap intervals, exact McNemar, Holm correction |
 | `harness/load.py` | Closed-loop load at several concurrency levels |
 | `harness/report.py` | Compare runs, warn about mismatches, publish aggregates |
+| `harness/seeds.py` | Compare two training methods across seeds |
 | `infra/aws/` | One GPU instance for one run, with a shutdown timer and verified teardown |
 | `infra/monitoring/` | Prometheus and Grafana for a live vLLM run |
 | `scripts/make_squad.py`, `train.py` | Build SQuAD v2 training data; train an adapter and log memory and time |

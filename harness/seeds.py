@@ -60,6 +60,8 @@ def main():
     lines = [f"# {a.a} vs {a.b} across training seeds {', '.join(map(str, a.seeds))}", "",
              f"Each list has one mean per seed. The difference is {a.a} minus {a.b}, paired by seed, with a 95% t interval over "
              "seeds. Intervals are not corrected for the number of rows.", "",
+             "`token_f1` and `faithfulness` cover only cases whose answer is in the passage. `faithfulness` counts a wrong \"Not stated\" "
+             "as 0, because those words are not in the passage: a lower value can mean more declining, not more invention.", "",
              f"| suite | group | metric | {a.a} | {a.b} | difference [95% CI] |", "| --- | --- | --- | --- | --- | --- |"]
     for r in rows:
         x, y = (" ".join(f"{v:.2f}" for v in r[m]) for m in (a.a, a.b))
