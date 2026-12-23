@@ -78,7 +78,7 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 
 ## AWS plan (prices and model facts checked 2026-12-23)
 - **Approved by the owner on 2026-12-23:** the reference model and one instance below, for a session of up to 2 hours. Datasets, IAM and quota below are still open.
-- **Models, fixed before running:** reference, `base`, `lora-s0`, `qlora-s0`, `qlora-on4bit-s0`. Seed 0 only: uploads run at about 41 Mbps, so all eleven do not fit in 2 hours. Suites: SQuAD, quality, adversarial. Use `CONCURRENCY=8` for scoring; load tests set their own.
+- **Models, fixed before running:** reference, `base`, `lora-s0`, `qlora-s0`, `qlora-on4bit-s0`. Seed 0 only: uploads run at about 41 Mbps, so all eleven do not fit in 2 hours. Suites: SQuAD, quality, adversarial, and `gsm8k.jsonl:512`, `jbb.jsonl:128`, `xstest.jsonl:128` (the suffix is the token limit). Use `CONCURRENCY=8` for scoring; load tests set their own.
 - Method claims still come from the three seeds on the Mac. This run is for the reference, latency and cost.
 - **Reference:** `google/gemma-4-12B-it` at `43c9d014b231474fa7212dbb48a762566c2b255d`. Ungated, Apache 2.0, 11.96B parameters, architecture registered in vLLM v0.31.0. About 24 GB in bfloat16, so it does not fit a 24 GB GPU.
 - **Instance:** `g6e.xlarge` (L40S, 45 GB, 4 vCPUs) in `ap-south-1`, $2.235 per hour on demand. With the 2 hour timer and 200 GB disk, about $4.60 per run before tax and transfer.

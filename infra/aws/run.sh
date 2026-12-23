@@ -6,6 +6,7 @@
 #
 # Optional: REGION AVAILABILITY_ZONE PRECISION PRECISION_LABEL MAX_MODEL_LEN MAX_HOURS HOURLY_USD LABEL
 #           SUITES LOAD_SUITE LEVELS COUNT MAX_TOKENS CONCURRENCY READY_MINUTES OUT
+#           SUITES entries may set their own token limit: "data/a.jsonl data/b.jsonl:512". Others use MAX_TOKENS.
 #           LOCAL_MODELS="label=dir label=dir": local checkpoints to upload and run after MODEL, on the same GPU.
 #           LOCAL_REVISION: the base commit those checkpoints were built from.
 # Only ungated models are supported, so no Hugging Face token exists anywhere in this path.
@@ -89,6 +90,7 @@ check LEVELS "${LEVELS:-1}" '^[1-9][0-9]*( [1-9][0-9]*)*$'
 for name in MAX_MODEL_LEN COUNT MAX_TOKENS CONCURRENCY READY_MINUTES; do
   check "$name" "${!name:-1}" '^[1-9][0-9]*$'
 done
+for spec in $SUITES; do [[ "$spec" != *:* ]] || check SUITES "${spec##*:}" '^[1-9][0-9]*$'; done
 dirs=()
 for spec in $LOCAL_MODELS; do
   dir="${spec#*=}"
@@ -103,7 +105,7 @@ for tool in terraform aws ssh scp ssh-keygen curl uv python3; do
 done
 [[ ! -e "$vars" ]] || die "An earlier run was not confirmed destroyed. Run: bash infra/aws/run.sh destroy"
 # shellcheck disable=SC2086 # SUITES is a space-separated list
-uv run python -c 'import sys, harness.load; [harness.load.load_cases(p) for p in sys.argv[1:]]' $SUITES "$LOAD_SUITE"
+uv run python -c 'import sys, harness.load; [harness.load.load_cases(p.split(":")[0]) for p in sys.argv[1:]]' $SUITES "$LOAD_SUITE"
 aws sts get-caller-identity >/dev/null
 address=$(curl --max-time 10 -4fsS https://checkip.amazonaws.com)
 tf init -input=false
@@ -174,12 +176,16 @@ wait_ready() { # served model name
 
 evaluate() { # label, served model name, revision, precision label
   local common=(--label "$1" --model "$2" --precision "$4" --backend vllm --hardware "AWS $INSTANCE_TYPE"
-    --url "$url" --max-tokens "${MAX_TOKENS:-256}" --out "$OUT")
-  # shellcheck disable=SC2086
-  uv run python -m harness.run "${common[@]}" --revision "$3" --concurrency "${CONCURRENCY:-1}" --suite $SUITES
+    --url "$url" --out "$OUT") suite limit
+  for suite in $SUITES; do
+    limit="${MAX_TOKENS:-256}"
+    [[ "$suite" != *:* ]] || limit="${suite##*:}"
+    uv run python -m harness.run "${common[@]}" --revision "$3" --max-tokens "$limit" --concurrency "${CONCURRENCY:-1}" \
+      --suite "${suite%%:*}"
+  done
   # The quality run has just sent these prompts, so without isolation every load request would hit the prefix cache.
   # shellcheck disable=SC2086
-  uv run python -m harness.load "${common[@]}" --suite "$LOAD_SUITE" --levels ${LEVELS:-1 2 4 8} --count "${COUNT:-100}" \
+  uv run python -m harness.load "${common[@]}" --max-tokens "${MAX_TOKENS:-256}" --suite "$LOAD_SUITE" --levels ${LEVELS:-1 2 4 8} --count "${COUNT:-100}" \
     --isolate-cache ${HOURLY_USD:+--hourly-usd "$HOURLY_USD"}
   # Server-side histograms: a check on client timings, which include the SSH tunnel and the internet path.
   curl --max-time 30 -fsS "$url/metrics" >"$OUT/$1/vllm-metrics.txt"

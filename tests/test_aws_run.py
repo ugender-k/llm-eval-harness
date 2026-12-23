@@ -34,7 +34,7 @@ def drive(tmp_path, **extra):
             (tmp_path / "m" / name / f).touch()
     env = {"PATH": f"{bin_dir}:{os.environ['PATH']}", "HOME": str(tmp_path), "LOG": str(log), "POLL_SECONDS": "0",
            "CONFIRM_SPEND": "yes", "INSTANCE_TYPE": "g6e.xlarge", "MODEL": "org/ref", "MODEL_REVISION": "a" * 40,
-           "LOCAL_MODELS": "base=m/base lora=m/lora", "LOCAL_REVISION": "b" * 40, **extra}
+           "SUITES": "a.jsonl b.jsonl:512", "LOCAL_MODELS": "base=m/base lora=m/lora", "LOCAL_REVISION": "b" * 40, **extra}
     got = subprocess.run(["bash", "infra/aws/run.sh"], cwd=tmp_path, env=env, capture_output=True, text=True, timeout=60)
     return got, log.read_text().splitlines() if log.exists() else []
 
@@ -45,7 +45,10 @@ def test_models_run_in_turn_then_everything_is_destroyed(tmp_path):
     steps = [x for x in log if any(k in x for k in ("scp ", "harness.run", "harness.load --", "docker run", "destroy"))]
     kinds = ["scp" if x.startswith("scp") else "destroy" if "destroy" in x else "swap" if "docker run" in x
              else x.split("harness.")[1].split()[0] + ":" + x.split("--label ")[1].split()[0] for x in steps]
-    assert kinds == ["scp", "run:reference", "load:reference", "swap", "run:base", "load:base", "swap", "run:lora", "load:lora", "destroy"]
+    assert kinds == ["scp"] + ["run:reference"] * 2 + ["load:reference", "swap"] + ["run:base"] * 2 + ["load:base", "swap"] + \
+        ["run:lora"] * 2 + ["load:lora", "destroy"]
+    limits = [(x.split("--suite ")[1], x.split("--max-tokens ")[1].split()[0]) for x in steps if "harness.run" in x]
+    assert limits == [("a.jsonl", "256"), ("b.jsonl", "512")] * 3
     assert not (tmp_path / "infra/aws/run.auto.tfvars.json").exists()
 
 
