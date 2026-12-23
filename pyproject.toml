@@ -1,0 +1,19 @@
+[project]
+name = "llm-eval-harness"
+version = "0.1.0"
+description = "Score LLMs on quality, adversarial robustness, latency and cost."
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest"]
+mlx = ["mlx-lm; sys_platform == 'darwin'"]
+load = ["locust"]
+
+[tool.uv]
+package = false
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

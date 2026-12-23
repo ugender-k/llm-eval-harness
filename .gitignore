@@ -1,0 +1,50 @@
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+node_modules/
+
+# secrets
+.env*
+!.env.example
+*.pem
+*.key
+credentials*
+.aws/
+
+# terraform
+.terraform/
+*.tfstate*
+*.tfvars*
+*.tfplan
+crash*.log
+
+# weights, adapters, model caches
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.npz
+models/
+adapters/
+checkpoints/
+.cache/
+hf_cache/
+mlx_cache/
+
+# raw runs hold model outputs, including unsafe completions. Publish aggregates in results/ only.
+runs/
+data/external/
+
+# local
+.DS_Store
+*.log
+.local/
+private/
+.claude/
