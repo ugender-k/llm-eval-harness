@@ -27,7 +27,8 @@ nvidia-smi
 docker --version
 
 # No restart policy: a crash must stay visible to run.sh rather than loop while the meter runs.
+# Text only: Gemma 4's largest video item (2,496 tokens) exceeds vLLM's default batch limit on this GPU (2,048).
 # The image's entrypoint is already `vllm serve`. The port is published on the instance's loopback only.
 docker run -d --name vllm --gpus all --ipc=host -p 127.0.0.1:8000:8000 \
   vllm/vllm-openai:v0.31.0 "$MODEL" --revision "$MODEL_REVISION" --dtype "$PRECISION" \
-  --max-model-len "$MAX_MODEL_LEN" --host 0.0.0.0 --port 8000
+  --max-model-len "$MAX_MODEL_LEN" --language-model-only --host 0.0.0.0 --port 8000
