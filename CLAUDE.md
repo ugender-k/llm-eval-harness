@@ -55,7 +55,7 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 1. Nothing on QLoRA serving: the owner chose both ways on 2026-12-23 (see Decisions).
 2. Nothing on datasets: the owner approved GSM8K, JailbreakBench and XSTest on 2026-12-23.
 3. Whether to add a judge model.
-4. **Upgrading the AWS account to the Paid plan.** The G/VT quota is 4 since 2026-12-27, but the first launch was refused: "not eligible for Free Tier". Dry runs do not catch this. No instance was created and teardown removed the key pair and security group.
+4. **One more IAM permission, then a yes to relaunch.** The quota is 4 and the account is on the Paid plan (2026-12-27). The second launch created the instance, then failed: Terraform always calls `ec2:ModifyInstanceAttribute` to set terminate-on-shutdown. `infra/aws/iam-policy.json` now allows it on this project's instances only; the owner has to paste it into the `llm-evals` policy. Dry runs catch neither problem.
 5. Making the GitHub repository public. It has been private since 2026-12-23 (remote `origin`). Changing visibility needs the owner's yes.
 
 ## Decisions
