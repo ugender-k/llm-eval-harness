@@ -66,3 +66,16 @@ def test_bad_local_model_fails_before_anything_is_created(tmp_path):
         got, log = drive(tmp_path / "t", LOCAL_MODELS=bad)
         assert got.returncode != 0
         assert not any("apply" in x for x in log)
+
+
+def test_pack_is_rebuilt_before_the_local_models_run_and_the_first_model_is_skipped(tmp_path):
+    (tmp_path / "pack").mkdir()
+    (tmp_path / "pack/manifest.json").write_text('{\n "models": {\n  "base": {\n  },\n  "lora": {\n  }\n }\n}')
+    got, log = drive(tmp_path, PACK="pack", SKIP_MODEL="yes", LOCAL_MODELS="base=base lora=lora")
+    assert got.returncode == 0, got.stderr
+    at = [next(i for i, x in enumerate(log) if k in x) for k in ("scp ", "pack.py build", "name base", "harness.run", "destroy")]
+    assert at == sorted(at) and " pack ubuntu@" in log[at[0]]
+    assert not any("--label reference" in x for x in log)
+    (tmp_path / "t").mkdir()
+    got, log = drive(tmp_path / "t", PACK=str(tmp_path / "pack"), LOCAL_MODELS="other=other")
+    assert got.returncode != 0 and not any("apply" in x for x in log)

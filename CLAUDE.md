@@ -55,7 +55,10 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4 are prepared fo
 1. Nothing on QLoRA serving: the owner chose both ways on 2026-12-23 (see Decisions).
 2. Nothing on datasets: the owner approved GSM8K, JailbreakBench and XSTest on 2026-12-23.
 3. Whether to add a judge model.
-4. **One more IAM permission, then a yes to relaunch.** The quota is 4 and the account is on the Paid plan (2026-12-27). The second launch created the instance, then failed: Terraform always calls `ec2:ModifyInstanceAttribute` to set terminate-on-shutdown. `infra/aws/iam-policy.json` now allows it on this project's instances only; the owner has to paste it into the `llm-evals` policy. Dry runs catch neither problem.
+4. **A yes to one more AWS session** for `base`, `lora-s0`, `qlora-s0` and `qlora-on4bit-s0`.
+   - Session 1 (2026-12-27, about 57 minutes, about $2.13) finished the reference: all six suites and the load test, zero failed requests, in local `runs/aws/reference/`. The other four did not run: the uplink managed 0.3 MB/s, not the 41 Mbps measured earlier, and an improvised workaround ended the session.
+   - Next session: `infra/aws/pack.py make` builds a 178 MB pack instead of 7.6 GB. `run.sh` takes `PACK=dir` and `SKIP_MODEL=yes`. The rebuilt files are checked by hash; the full round trip passed on the Mac.
+   - Never signal the `scp` that `run.sh` started: if it fails, the script destroys the instance, as designed.
 5. Making the GitHub repository public. It has been private since 2026-12-23 (remote `origin`). Changing visibility needs the owner's yes.
 
 ## Decisions

@@ -9,6 +9,8 @@
 #           SUITES entries may set their own token limit: "data/a.jsonl data/b.jsonl:512". Others use MAX_TOKENS.
 #           LOCAL_MODELS="label=dir label=dir": local checkpoints to upload and run after MODEL, on the same GPU.
 #           LOCAL_REVISION: the base commit those checkpoints were built from.
+#           PACK=dir: made by pack.py. Upload this instead and rebuild LOCAL_MODELS on the instance, checked by hash.
+#           SKIP_MODEL=yes: start MODEL but do not evaluate it. For a later session that only adds LOCAL_MODELS.
 # Only ungated models are supported, so no Hugging Face token exists anywhere in this path.
 set -euo pipefail
 umask 077
@@ -76,7 +78,7 @@ REGION="${REGION:-ap-south-1}" PRECISION="${PRECISION:-bfloat16}" LABEL="${LABEL
 SUITES="${SUITES:-data/quality.jsonl data/adversarial.jsonl}"
 LOAD_SUITE="${LOAD_SUITE:-data/quality.jsonl}"
 OUT="${OUT:-runs/aws}" # apart from the Mac's runs/, which uses the same labels
-LOCAL_MODELS="${LOCAL_MODELS:-}"
+LOCAL_MODELS="${LOCAL_MODELS:-}" PACK="${PACK:-}"
 
 # Everything that can fail for free fails here, before anything is billed. Terraform would reject the first few
 # only after the trap is armed, and destroy would then be refused for the same bad value.
@@ -96,8 +98,12 @@ for spec in $LOCAL_MODELS; do
   dir="${spec#*=}"
   # Both names reach a remote shell, so they may hold no quoting characters.
   check LOCAL_MODELS "${spec%%=*}=$(basename "$dir")" '^[A-Za-z0-9._-]+=[A-Za-z0-9._-]+$'
-  [[ -f "$dir/config.json" && -f "$dir/model.safetensors" ]] || die "Not a model directory: $dir"
-  dirs+=("$dir")
+  if [[ -n "$PACK" ]]; then
+    grep -q "^  \"$(basename "$dir")\": {" "$PACK/manifest.json" || die "Not in $PACK: $(basename "$dir")"
+  else
+    [[ -f "$dir/config.json" && -f "$dir/model.safetensors" ]] || die "Not a model directory: $dir"
+    dirs+=("$dir")
+  fi
 done
 [[ -z "$LOCAL_MODELS" ]] || : "${LOCAL_REVISION:?name the base commit of LOCAL_MODELS}"
 for tool in terraform aws ssh scp ssh-keygen curl uv python3; do
@@ -154,7 +160,11 @@ url="http://127.0.0.1:$port"
 # Uploads overlap the reference's own download, so they add as little paid time as possible.
 if [[ -n "$LOCAL_MODELS" ]]; then
   remote mkdir -p models
-  scp "${ssh_opts[@]}" -qr "${dirs[@]}" "ubuntu@$ip:models/" &
+  if [[ -n "$PACK" ]]; then
+    scp "${ssh_opts[@]}" -qrC "$PACK" "ubuntu@$ip:pack" &
+  else
+    scp "${ssh_opts[@]}" -qr "${dirs[@]}" "ubuntu@$ip:models/" &
+  fi
   upload=$!
 fi
 
@@ -197,7 +207,14 @@ if [[ -n "$upload" ]]; then
   wait "$upload" || die "Uploading the local models failed."
   upload=""
 fi
-evaluate "$LABEL" "$MODEL" "$MODEL_REVISION" "${PRECISION_LABEL:-$PRECISION}"
+if [[ -n "$PACK" ]]; then
+  echo "Rebuilding the local models..."
+  # The versions that made the pack: another one may quantise differently, and the hash check would then fail.
+  remote "sudo docker run --rm -v \$HOME:/h -w /h/pack python:3.12-slim sh -c \
+    'pip -q install --root-user-action=ignore mlx[cpu]==0.33.0 mlx-lm==0.32.2 && python pack.py build /h/models'" ||
+    die "Rebuilding the local models failed."
+fi
+[[ "${SKIP_MODEL:-}" = yes ]] || evaluate "$LABEL" "$MODEL" "$MODEL_REVISION" "${PRECISION_LABEL:-$PRECISION}"
 
 for spec in $LOCAL_MODELS; do
   label="${spec%%=*}" name=$(basename "${spec#*=}")
