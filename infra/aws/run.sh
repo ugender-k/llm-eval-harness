@@ -196,7 +196,8 @@ LEVELS="${LEVELS:-1 2 4 8}" READY_MINUTES="${READY_MINUTES:-40}" HOURLY_USD="${H
 PRECISION_LABEL="${PRECISION_LABEL:-$PRECISION}" LOCAL_REVISION="${LOCAL_REVISION:-}"
 declare -p MODEL MODEL_REVISION LABEL PRECISION_LABEL INSTANCE_TYPE SUITES LOAD_SUITE LOCAL_MODELS LOCAL_REVISION PACK \
   SKIP_MODEL MAX_MODEL_LEN MAX_TOKENS CONCURRENCY COUNT LEVELS READY_MINUTES HOURLY_USD >"$work/job.env"
-persist remote 'mkdir -p work models pack && command -v rsync >/dev/null' || die "The instance has no rsync."
+persist remote 'mkdir -p work models pack &&
+  { command -v rsync || { sudo apt-get -q update && sudo apt-get install -yq rsync; }; } >/dev/null' || die "The instance has no rsync."
 files=(harness/*.py infra/aws/job.sh "$LOAD_SUITE")
 for spec in $SUITES; do files+=("${spec%%:*}"); done
 persist copy -zR "${files[@]}" "ubuntu@$ip:work/" || die "Uploading the harness failed."
