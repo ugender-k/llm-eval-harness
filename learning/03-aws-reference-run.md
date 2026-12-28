@@ -19,7 +19,7 @@ Passing one says nothing about the next.
 
 - **Offering.** Terraform reads `aws_ec2_instance_type_offerings` and only considers subnets in zones that list the type. Picking the first default subnet works for a small CPU instance and fails unpredictably for a GPU.
 - **Quota.** GPU families have their own quota, "Running On-Demand G and VT instances", with a documented default of 0. It is counted in vCPUs, not instances: a quota of 4 allows one 4-vCPU instance and refuses an 8-vCPU one with the same GPU. An increase is a request that someone reviews, so ask days ahead.
-- **Capacity.** Quota is permission, not a reservation. If a zone is full, set `AVAILABILITY_ZONE` to another one that offers the type, or wait.
+- **Capacity.** Quota is permission, not a reservation. If a zone is full, set `AVAILABILITY_ZONE` to another one that offers the type, or wait. On 2026-12-28 both Mumbai zones that offer `g6e.xlarge` were full. AWS reports this as a server error (500), which Terraform's AWS provider silently retries 25 times by default: the first attempt looked like a slow start for 30 minutes. `max_retries = 4` in `main.tf` makes it fail within a minute.
 - **Credits.** Credits pay for usage after it happens. They do not raise a quota, and they do not stop spending when they run out. Check the programme's terms for excluded services.
 
 Read-only checks to run yourself before the first attempt (use a different `--region` if you change `REGION`):

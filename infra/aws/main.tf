@@ -91,7 +91,8 @@ locals {
 }
 
 provider "aws" {
-  region = var.region
+  region      = var.region
+  max_retries = 4 # the default, 25, hides a full zone behind an hour of silent retries
   default_tags {
     tags = { Project = local.project }
   }
