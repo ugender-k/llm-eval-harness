@@ -10,7 +10,9 @@
 #           LOCAL_MODELS="label=dir label=dir": local checkpoints to upload and run after MODEL, on the same GPU.
 #           LOCAL_REVISION: the base commit those checkpoints were built from.
 #           PACK=dir: made by pack.py. Upload this instead and rebuild LOCAL_MODELS on the instance, checked by hash.
-#           SKIP_MODEL=yes: start MODEL but do not evaluate it. For a later session that only adds LOCAL_MODELS.
+#           SKIP_MODEL=yes: only load-test MODEL. For a later session that adds LOCAL_MODELS: timings compare
+#           only within one session.
+# The tests run on the instance (job.sh), so a dropped connection or a sleeping Mac only delays the copy of the results.
 # Only ungated models are supported, so no Hugging Face token exists anywhere in this path.
 set -euo pipefail
 umask 077
@@ -19,7 +21,7 @@ cd "$(dirname "$0")/../.."
 project=llm-eval-harness
 vars=infra/aws/run.auto.tfvars.json # git-ignored. Exists exactly while resources may exist.
 port=18000
-work="" tunnel="" upload=""
+work="" tunnel="" started=""
 tf() { terraform -chdir=infra/aws "$@"; }
 die() { echo "$*" >&2; exit 1; }
 
@@ -34,23 +36,29 @@ leftovers() {
 }
 
 teardown() {
-  local rc=$? left clean=no
+  local rc=$? left try asked=no destroyed=no clean=no
   trap - EXIT
   trap '' INT TERM HUP
   set +e
   [[ -n "$tunnel" ]] && kill "$tunnel" 2>/dev/null
-  [[ -n "$upload" ]] && kill "$upload" 2>/dev/null
+  [[ -n "$started" ]] && fetch # whatever finished is lost with the disk
   echo "Destroying everything in $REGION..."
-  if tf destroy -auto-approve -input=false; then
+  for ((try = 1; try <= 20; try++)); do # the connection that broke the run may still be down
+    if tf destroy -auto-approve -input=false; then destroyed=yes; break; fi
+    echo "Destroy attempt $try failed." >&2
+    sleep "${RETRY_SECONDS:-30}"
+  done
+  if [[ "$destroyed" = yes ]]; then
     for _ in 1 2 3 4 5 6; do
-      if ! left=$(leftovers); then
-        echo "UNCONFIRMED: destroy succeeded but AWS could not be queried." >&2
-        break
+      asked=no
+      if left=$(leftovers); then
+        asked=yes
+        if [[ -z "${left//[[:space:]]/}" ]]; then clean=yes; break; fi
       fi
-      if [[ -z "${left//[[:space:]]/}" ]]; then clean=yes; break; fi
       sleep "${POLL_SECONDS:-10}" # a root volume can outlive its instance by a few seconds
     done
-    [[ "$clean" = no && -n "$left" ]] && echo "STILL PRESENT: $left" >&2
+    [[ "$asked" = no ]] && echo "UNCONFIRMED: destroy succeeded but AWS could not be queried." >&2
+    [[ "$clean" = no && "$asked" = yes ]] && echo "STILL PRESENT: $left" >&2
   else
     echo "DESTROY FAILED." >&2
   fi
@@ -92,7 +100,8 @@ check LEVELS "${LEVELS:-1}" '^[1-9][0-9]*( [1-9][0-9]*)*$'
 for name in MAX_MODEL_LEN COUNT MAX_TOKENS CONCURRENCY READY_MINUTES; do
   check "$name" "${!name:-1}" '^[1-9][0-9]*$'
 done
-for spec in $SUITES; do [[ "$spec" != *:* ]] || check SUITES "${spec##*:}" '^[1-9][0-9]*$'; done
+# Relative paths: they are recreated on the instance.
+for spec in $SUITES $LOAD_SUITE; do check SUITES "$spec" '^[A-Za-z0-9][A-Za-z0-9._/-]*(:[1-9][0-9]*)?$'; done
 dirs=()
 for spec in $LOCAL_MODELS; do
   dir="${spec#*=}"
@@ -106,7 +115,7 @@ for spec in $LOCAL_MODELS; do
   fi
 done
 [[ -z "$LOCAL_MODELS" ]] || : "${LOCAL_REVISION:?name the base commit of LOCAL_MODELS}"
-for tool in terraform aws ssh scp ssh-keygen curl uv python3; do
+for tool in terraform aws ssh rsync ssh-keygen curl uv python3; do
   command -v "$tool" >/dev/null || die "Missing tool: $tool"
 done
 [[ ! -e "$vars" ]] || die "An earlier run was not confirmed destroyed. Run: bash infra/aws/run.sh destroy"
@@ -139,90 +148,90 @@ if command -v caffeinate >/dev/null; then caffeinate -i -w $$ & fi
 
 tf apply -auto-approve -input=false
 ip=$(tf output -raw public_ip)
+group=$(tf output -raw security_group_id)
+limit=$((SECONDS + ${MAX_HOURS:-2} * 3600)) # by then the instance has terminated itself
 
 ssh_opts=(-i "$work/key" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=10 -o ServerAliveInterval=15
-  -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$work/known_hosts" -o ExitOnForwardFailure=yes)
+  -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$work/known_hosts")
 # shellcheck disable=SC2029 # client-side expansion is intended
 remote() { ssh "${ssh_opts[@]}" "ubuntu@$ip" "$@"; }
+copy() { rsync -e "ssh ${ssh_opts[*]}" --partial "$@"; }
+fetch() { mkdir -p "$OUT" && copy -rt "ubuntu@$ip:work/out/" "$OUT/"; }
+
+# The Mac may have changed network. Adds a rule through the API: another apply could replace the instance.
+allow_me() {
+  local now
+  now=$(curl --max-time 10 -4fsS https://checkip.amazonaws.com) || return 1
+  [[ "$now" != "$address" ]] || return 0
+  aws ec2 authorize-security-group-ingress --region "$REGION" --group-id "$group" --protocol tcp --port 22 \
+    --cidr "$now/32" >/dev/null && address="$now"
+}
+
+# Waits out a lost connection, but stops if the command keeps failing on a working one.
+persist() {
+  local failures=0
+  until "$@"; do
+    until remote true; do
+      (( SECONDS < limit )) || return 1
+      allow_me || true
+      sleep "${POLL_SECONDS:-10}"
+    done
+    failures=$((failures + 1))
+    (( failures < 10 )) || return 1
+  done
+}
 
 echo "Waiting for the shutdown timer..."
 deadline=$((SECONDS + 600))
 until remote systemctl is-active --quiet harness-stop.timer; do
   (( SECONDS < deadline )) || die "The shutdown timer never became active. Refusing to continue without it."
+  allow_me || true
   sleep "${POLL_SECONDS:-10}"
 done
 
-# Not through remote(): backgrounding a function would make $! a subshell, and killing it would orphan ssh.
-ssh "${ssh_opts[@]}" -N -L "127.0.0.1:$port:127.0.0.1:8000" "ubuntu@$ip" &
-tunnel=$!
-url="http://127.0.0.1:$port"
-
-# Uploads overlap the reference's own download, so they add as little paid time as possible.
-if [[ -n "$LOCAL_MODELS" ]]; then
-  remote mkdir -p models
-  if [[ -n "$PACK" ]]; then
-    scp "${ssh_opts[@]}" -qrC "$PACK" "ubuntu@$ip:pack" &
-  else
-    scp "${ssh_opts[@]}" -qr "${dirs[@]}" "ubuntu@$ip:models/" &
-  fi
-  upload=$!
-fi
-
-wait_ready() { # served model name
-  echo "Waiting for vLLM to load $1..."
-  local status deadline=$((SECONDS + ${READY_MINUTES:-40} * 60))
-  until [[ "$(curl --max-time 5 -fsS "$url/v1/models" 2>/dev/null)" == *"\"$1\""* ]]; do
-    kill -0 "$tunnel" 2>/dev/null || die "The SSH tunnel died. Is local port $port in use?"
-    status=$(remote "sudo docker inspect -f '{{.State.Status}}' vllm 2>/dev/null || cloud-init status" || true)
-    case "$status" in
-      *exited* | *dead* | *error*)
-        remote 'sudo tail -n 20 /var/log/cloud-init-output.log; sudo docker logs --tail 60 vllm' || true
-        die "vLLM failed to start: $status" ;;
-    esac
-    (( SECONDS < deadline )) || die "vLLM was not ready in time."
-    sleep "${POLL_SECONDS:-10}"
-  done
-}
-
-evaluate() { # label, served model name, revision, precision label
-  local common=(--label "$1" --model "$2" --precision "$4" --backend vllm --hardware "AWS $INSTANCE_TYPE"
-    --url "$url" --out "$OUT") suite limit
-  for suite in $SUITES; do
-    limit="${MAX_TOKENS:-256}"
-    [[ "$suite" != *:* ]] || limit="${suite##*:}"
-    uv run python -m harness.run "${common[@]}" --revision "$3" --max-tokens "$limit" --concurrency "${CONCURRENCY:-1}" \
-      --suite "${suite%%:*}"
-  done
-  # The quality run has just sent these prompts, so without isolation every load request would hit the prefix cache.
-  # shellcheck disable=SC2086
-  uv run python -m harness.load "${common[@]}" --max-tokens "${MAX_TOKENS:-256}" --suite "$LOAD_SUITE" --levels ${LEVELS:-1 2 4 8} --count "${COUNT:-100}" \
-    --isolate-cache ${HOURLY_USD:+--hourly-usd "$HOURLY_USD"}
-  # Server-side histograms: a check on client timings, which include the SSH tunnel and the internet path.
-  curl --max-time 30 -fsS "$url/metrics" >"$OUT/$1/vllm-metrics.txt"
-}
-
-wait_ready "$MODEL"
-if [[ -n "$upload" ]]; then
-  echo "Waiting for uploads: they share the network with the timings..."
-  wait "$upload" || die "Uploading the local models failed."
-  upload=""
-fi
+# The instance downloads the first model meanwhile, so uploading adds little paid time.
+echo "Uploading..."
+MAX_MODEL_LEN="${MAX_MODEL_LEN:-4096}" MAX_TOKENS="${MAX_TOKENS:-256}" CONCURRENCY="${CONCURRENCY:-1}" COUNT="${COUNT:-100}"
+LEVELS="${LEVELS:-1 2 4 8}" READY_MINUTES="${READY_MINUTES:-40}" HOURLY_USD="${HOURLY_USD:-}" SKIP_MODEL="${SKIP_MODEL:-}"
+PRECISION_LABEL="${PRECISION_LABEL:-$PRECISION}" LOCAL_REVISION="${LOCAL_REVISION:-}"
+declare -p MODEL MODEL_REVISION LABEL PRECISION_LABEL INSTANCE_TYPE SUITES LOAD_SUITE LOCAL_MODELS LOCAL_REVISION PACK \
+  SKIP_MODEL MAX_MODEL_LEN MAX_TOKENS CONCURRENCY COUNT LEVELS READY_MINUTES HOURLY_USD >"$work/job.env"
+persist remote 'mkdir -p work models pack && command -v rsync >/dev/null' || die "The instance has no rsync."
+files=(harness/*.py infra/aws/job.sh "$LOAD_SUITE")
+for spec in $SUITES; do files+=("${spec%%:*}"); done
+persist copy -zR "${files[@]}" "ubuntu@$ip:work/" || die "Uploading the harness failed."
+persist copy "$work/job.env" "ubuntu@$ip:work/" || die "Uploading the settings failed."
 if [[ -n "$PACK" ]]; then
-  echo "Rebuilding the local models..."
-  # The versions that made the pack: another one may quantise differently, and the hash check would then fail.
-  remote "sudo docker run --rm -v \$HOME:/h -w /h/pack python:3.12-slim sh -c \
-    'pip -q install --root-user-action=ignore mlx[cpu]==0.33.0 mlx-lm==0.32.2 && python pack.py build /h/models'" ||
-    die "Rebuilding the local models failed."
+  persist copy -rtz "$PACK/" "ubuntu@$ip:pack/" || die "Uploading the pack failed."
+elif [[ -n "$LOCAL_MODELS" ]]; then
+  persist copy -rtL "${dirs[@]}" "ubuntu@$ip:models/" || die "Uploading the local models failed."
 fi
-[[ "${SKIP_MODEL:-}" = yes ]] || evaluate "$LABEL" "$MODEL" "$MODEL_REVISION" "${PRECISION_LABEL:-$PRECISION}"
 
-for spec in $LOCAL_MODELS; do
-  label="${spec%%=*}" name=$(basename "${spec#*=}")
-  # Same image and flags as bootstrap.sh, so only the weights differ.
-  remote "set -e; image=\$(sudo docker inspect -f '{{.Config.Image}}' vllm); sudo docker rm -f vllm >/dev/null
-    sudo docker run -d --name vllm --gpus all --ipc=host -p 127.0.0.1:8000:8000 -v \$HOME/models/$name:/model:ro \
-      \$image /model --served-model-name $label --dtype bfloat16 --max-model-len ${MAX_MODEL_LEN:-4096} \
-      --host 0.0.0.0 --port 8000 >/dev/null"
-  wait_ready "$label"
-  evaluate "$label" "$label" "$LOCAL_REVISION" bfloat16
+# mkdir makes a repeat harmless: the connection can drop after the job started but before ssh reported it.
+# shellcheck disable=SC2016 # $? belongs to the instance
+persist remote 'cd work && mkdir -p out && if mkdir started 2>/dev/null; then
+  : >out/job.log; setsid nohup bash -c "bash infra/aws/job.sh >out/job.log 2>&1; echo \$? >status" >/dev/null 2>&1 </dev/null & fi' ||
+  die "Starting the tests failed."
+started=yes
+echo "The tests are running on the instance."
+
+seen=0
+while :; do
+  if state=$(remote 'cat work/status 2>/dev/null; true') && fetch; then
+    lines=$(wc -l <"$OUT/job.log")
+    (( lines <= seen )) || sed -n "$((seen + 1)),${lines}p" "$OUT/job.log"
+    seen=$lines
+    [[ -z "$state" ]] || break # read before fetch, so everything has been copied
+  else
+    echo "$(date +%T) No connection. The tests carry on without it." >&2
+    allow_me || true
+  fi
+  (( SECONDS < limit )) || die "Time limit reached before the tests finished."
+  # Only for infra/monitoring. The tests do not use it.
+  if ! { [[ -n "$tunnel" ]] && kill -0 "$tunnel" 2>/dev/null; }; then
+    ssh "${ssh_opts[@]}" -o ExitOnForwardFailure=yes -N -L "127.0.0.1:$port:127.0.0.1:8000" "ubuntu@$ip" 2>/dev/null &
+    tunnel=$!
+  fi
+  sleep "${POLL_SECONDS:-20}"
 done
+[[ "$state" = 0 ]] || die "The tests did not all succeed: see $OUT/job.log"

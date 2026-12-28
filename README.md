@@ -4,7 +4,7 @@ Scores language models on answer quality, adversarial robustness, latency and co
 
 ## Status
 
-The base model, Gemma 3 1B, has been compared with three LoRA and three QLoRA adapters, trained on SQuAD v2 on a 24 GB Mac with seeds 0 to 2. The larger reference model has not been run. The AWS path passes static checks and has never been launched.
+The base model, Gemma 3 1B, has been compared with three LoRA and three QLoRA adapters, trained on SQuAD v2 on a 24 GB Mac with seeds 0 to 2. The larger reference model has been run on AWS, but its results are not in the report yet: the smaller models still have to run on the same GPU.
 
 Share scored correct, averaged over three seeds. Every model is served in bfloat16, with adapters merged in:
 

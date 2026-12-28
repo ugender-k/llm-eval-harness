@@ -63,7 +63,7 @@ Failed requests are left out of the percentiles and counted in `error_rate`. A f
 
 - **Warm-up.** One untimed request before each level absorbs connection setup and lazy initialisation. If it fails, the test stops.
 - **Prefix caching.** vLLM keeps KV blocks for prompt prefixes it has seen, so a repeated prompt skips most of its prefill. Each level repeats the suite, and `run.sh` has just sent the same prompts for quality scoring. TTFT would look excellent and mean nothing. `--isolate-cache` sends a random `cache_salt` with each request, so no request can reuse another's blocks. This is the pessimistic case: a real app with a shared system prompt does benefit from the cache.
-- **Client location.** Timings are taken on the Mac, through SSH, over the internet. TTFT and latency include that round trip, and network jitter can bunch chunks together. Compare them with `vllm-metrics.txt`, which the server recorded itself. That file covers everything since startup, quality run included, so use it as a sanity check rather than a per-level figure.
+- **Client location.** On AWS the client runs on the instance, so timings leave out the internet. Real users would see their own round trip on top. The client does share 4 vCPUs with vLLM, which could slow both at high concurrency. Compare the timings with `vllm-metrics.txt`, which the server recorded itself. That file covers everything since startup, quality run included, so use it as a sanity check rather than a per-level figure.
 - **Output length.** Greedy decoding stops when the model stops. A talkative model has higher latency at the same speed, so compare TPOT and tokens/s, not latency alone.
 
 ## Cost per token
@@ -80,7 +80,7 @@ Invented example: at $3.60 per hour (0.1 cent per second), 200 tokens in 10 seco
 
 ## Why Mac and AWS numbers are never compared
 
-The Mac runs MLX on unified memory. AWS runs vLLM on an NVIDIA GPU across the internet. Hardware, kernels, scheduler, precision and network all differ at once, so a difference in TPOT cannot be assigned to the model. The Mac also has no hourly price to put in the formula.
+The Mac runs MLX on unified memory. AWS runs vLLM on an NVIDIA GPU. Hardware, kernels, scheduler and precision all differ at once, so a difference in TPOT cannot be assigned to the model. The Mac also has no hourly price to put in the formula.
 
 Valid: base vs LoRA vs QLoRA on the Mac at the same precision, or one model at several concurrency levels on one instance. To compare the reference model's speed with Gemma's, run both on the same instance.
 
@@ -93,7 +93,7 @@ docker compose -f infra/monitoring/compose.yaml up -d      # http://127.0.0.1:30
 docker compose -f infra/monitoring/compose.yaml down
 ```
 
-Prometheus scrapes vLLM through the tunnel `run.sh` holds open, so the panels are empty when no run is active. Dashboard percentiles are interpolated from histogram buckets and will not match `load.json` exactly.
+Prometheus scrapes vLLM through a tunnel that `run.sh` keeps open when it can, so the panels are empty when no run is active and have gaps when the connection drops. The tests do not use the tunnel. Dashboard percentiles are interpolated from histogram buckets and will not match `load.json` exactly.
 
 ## Check yourself
 

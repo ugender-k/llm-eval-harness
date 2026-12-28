@@ -3,7 +3,8 @@
   python -m harness.load --label reference --model org/name --precision bfloat16 --backend vllm \
       --hardware "AWS <instance type>" --url http://127.0.0.1:18000 --suite data/quality.jsonl --isolate-cache
 
-Latencies are measured at the client, so they include the network path to the server.
+Latencies are measured at the client, so run it on the server's own machine (infra/aws/job.sh does): any network path
+between them is included.
 """
 import argparse
 import concurrent.futures

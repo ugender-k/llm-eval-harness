@@ -1,10 +1,10 @@
 # 3. The AWS reference run
 
-Code: `infra/aws/main.tf`, `infra/aws/bootstrap.sh`, `infra/aws/run.sh`.
+Code: `infra/aws/main.tf`, `infra/aws/bootstrap.sh`, `infra/aws/run.sh`, `infra/aws/job.sh`, `infra/aws/pack.py`.
 
 The reference model is too large to serve comfortably on the Mac, so it gets a GPU instance that exists for one run. The hard parts are getting a GPU at all, fitting the model on it, and being sure it is gone afterwards.
 
-Nothing in this phase has been provisioned yet. Arithmetic below is worked from published model configs, not from measurements.
+Two sessions have run. The first finished the reference model. The second produced nothing usable (see "What two sessions taught"). The memory arithmetic below is worked from published model configs, not from measurements.
 
 ## Four different ways to be told no
 
@@ -72,7 +72,7 @@ An idle GPU costs the same as a busy one. Three mechanisms remove it, and they f
 
 | Layer | Where it runs | Covers | Does not cover |
 |---|---|---|---|
-| `trap teardown EXIT` in `run.sh` | Your Mac | Success, errors, Ctrl-C, `kill`, a half-failed `apply` | `kill -9`, power loss, a closed laptop lid, lost network, expired credentials |
+| `trap teardown EXIT` in `run.sh` | Your Mac | Success, errors, Ctrl-C, `kill`, a half-failed `apply`, about ten minutes without network (`destroy` is retried) | `kill -9`, power loss, a longer outage, expired credentials |
 | systemd timer, default 2 h | The instance | A dead or disconnected Mac | User data that never ran, a hung OS |
 | `instance_initiated_shutdown_behavior = "terminate"` | EC2 | Turns the timer's power-off into termination | Nothing by itself: it only acts when the OS shuts down |
 
@@ -90,7 +90,7 @@ If all three fail together, only a person notices. A billing alarm is the usual 
 
 ## Security choices
 
-- The only open port is SSH, from one `/32`. vLLM has no authentication, so it is published on the instance's loopback and reached through an SSH tunnel.
+- The only open port is SSH, from one `/32`. vLLM has no authentication, so it is published on the instance's loopback, where the tests also run. If the Mac's public address changes during a run, `run.sh` adds the new `/32`.
 - **Ungated models only.** User data can be read from inside the instance and is stored in Terraform state, so a token there leaks twice. The safest handling is to have no token. Supporting a gated model later means passing the token over SSH stdin at run time.
 - IMDSv2 is required with a hop limit of 1, so a process in the bridged container should not reach instance metadata. The instance has no IAM role either.
 - The SSH key is generated per run and deleted after a confirmed teardown. The host key is trusted on first connection, which is a small accepted risk for a machine that lives an hour or two.
@@ -113,14 +113,32 @@ Latency and cost only compare on the same hardware. `LOCAL_MODELS` uploads merge
 LOCAL_MODELS="base=<dir> lora-s0=models/gemma-3-1b-squad-lora-s0" LOCAL_REVISION=<base commit> ...
 ```
 
-- **Uploading is paid time.** At 41 Mbps, a 2 GB model takes about 6.5 minutes. The upload starts while the instance is still downloading the reference.
-- **Nothing is measured until the upload ends.** It shares the network path with the timed requests.
+- **Uploading is paid time.** At 41 Mbps, a 2 GB model takes about 6.5 minutes. The first session got 0.3 MB/s, which makes it two hours. `pack.py` sends a 178 MB pack instead and rebuilds the models on the instance, checked by hash (`PACK=dir`).
+- **The upload starts while the instance is still downloading the reference**, and the tests start only after it ends.
 - **Copying weights also solves gating.** Base Gemma 3 is gated, and this way no token reaches the instance.
 - **Every label is one container.** The old one is removed before the next starts, so no two models share the GPU.
 
-`tests/test_aws_run.py` drives the script with every outside command stubbed. It checks the order of steps, and that a failed upload still ends in teardown. It cannot check AWS or vLLM.
+## What two sessions taught
 
-`infra/aws/iam-policy.json` lists the permissions this needs. It refuses any other instance type, and refuses to terminate instances without this project's tag. Dry runs confirm that it allows this instance type, the security group and the key pair, and refuses another type. Terminating has not been tested.
+Both failures came from the same design: the Mac sent every test request through an SSH tunnel, so the run was only as reliable as the Mac's connection.
+
+| Session | What happened | Change |
+|---|---|---|
+| 1 | The upload was far slower than measured beforehand. A manual workaround ended the session after the reference | `pack.py` |
+| 2 | The Mac lost its connection. 397 of 500 requests failed, the run stopped, and `destroy` failed too because AWS was unreachable. The Mac came back on another address, which the firewall refused | Tests run on the instance |
+
+Now `run.sh` uploads the harness and starts `job.sh` detached from SSH. After that the Mac only copies results back and destroys the instance.
+
+- **Starting must be repeatable.** SSH can drop after the job starts but before it says so. The job starts only if `mkdir started` succeeds, and `mkdir` succeeds once, so a retry is harmless.
+- **"No connection" is not "failed".** The loop on the Mac ends when the job writes its exit code, or when the time limit passes. A failed SSH call is just retried.
+- **Results are copied on every poll.** The shutdown timer deletes the disk, so a result that exists only there can still be lost.
+- **A new address gets its own firewall rule through the API.** A second `terraform apply` could replace the instance, for example if a newer AMI had appeared.
+- **Failures stay separate.** One failed request marks its model as failed, and the next model still runs.
+- **`SKIP_MODEL=yes` still load-tests the first model.** Session 1 timed it through the tunnel, so those timings include the internet path and cannot be compared with timings taken on the instance.
+
+`tests/test_aws_run.py` uses a local directory as the instance. `job.sh`, `rsync` and the harness really run, against a fake model server. The tests drop the connection, change the address, fail a model, fail `destroy` and pass the time limit. A rehearsal with real SSH to an Ubuntu 24.04 container, the real pack and all six suites also passed with two forced disconnections. Neither can check AWS, the GPU or vLLM, and the new flow has not yet run on AWS.
+
+`infra/aws/iam-policy.json` lists the permissions this needs. It refuses any other instance type, and refuses to terminate instances without this project's tag. Dry runs confirm that it allows this instance type, the security group and the key pair, and refuses another type. Terminating worked in both sessions.
 
 ## Check yourself
 

@@ -158,7 +158,7 @@ resource "aws_key_pair" "run" {
 
 resource "aws_security_group" "run" {
   name_prefix = "llm-eval-"
-  description = "SSH from one address. vLLM is reached through the SSH tunnel only."
+  description = "SSH from one address. vLLM listens on loopback only."
   vpc_id      = data.aws_vpc.default.id
   ingress {
     from_port   = 22
@@ -213,4 +213,8 @@ resource "aws_instance" "gpu" {
 
 output "public_ip" {
   value = aws_instance.gpu.public_ip
+}
+
+output "security_group_id" {
+  value = aws_security_group.run.id
 }
