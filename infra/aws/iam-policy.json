@@ -36,11 +36,11 @@
       "Condition": { "StringNotEquals": { "aws:ResourceTag/Project": "llm-eval-harness" } }
     },
     {
-      "Sid": "OnlyTheApprovedInstanceType",
+      "Sid": "OnlyTheApprovedInstanceTypes",
       "Effect": "Deny",
       "Action": "ec2:RunInstances",
       "Resource": "arn:aws:ec2:*:*:instance/*",
-      "Condition": { "StringNotEquals": { "ec2:InstanceType": "g6e.xlarge" } }
+      "Condition": { "StringNotEquals": { "ec2:InstanceType": ["g6e.xlarge", "g6e.2xlarge"] } }
     }
   ]
 }

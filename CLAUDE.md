@@ -11,7 +11,7 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4: the reference'
 - `infra/aws/run.sh` creates the instance, uploads, starts `job.sh` there and copies results back to `runs/aws/`: report them with `--runs runs/aws`. `job.sh` runs the reference, then each `LOCAL_MODELS` checkpoint in turn.
 - `grounded_qa` is saturated (18/18). The pilot suites cannot separate similar models.
 - Terraform validates and shellcheck is clean. Terraform 1.17.3 is in `~/.local/bin`; `plan` against the real account gives 3 resources to add. Monitoring starts and loads its dashboard. Bootstrap, quota, capacity and teardown worked in two sessions.
-- The AWS identity can launch `g6e.xlarge` in ap-south-1 (dry runs pass, other types are refused) and read quotas. It cannot read prices.
+- The AWS identity can launch `g6e.xlarge` and, since 2026-12-29, `g6e.2xlarge` in ap-south-1 (dry runs pass, other types are refused) and read quotas. It cannot read prices.
 
 ## Training trial (2026-12-23, M5 Pro, details in learning/06-training-trial.md)
 - Two runs each, batch 4, max 512 tokens, rank 8, all layers, gradient checkpointing. LoRA: 5.7 GB peak, 0.57 to 0.58 s/step. QLoRA (MLX affine 4-bit, not NF4): 3.7 GB, 0.61 to 0.62 s/step.
@@ -55,8 +55,9 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4: the reference'
 1. Nothing on QLoRA serving: the owner chose both ways on 2026-12-23 (see Decisions).
 2. Nothing on datasets: the owner approved GSM8K, JailbreakBench and XSTest on 2026-12-23.
 3. Whether to add a judge model.
-4. **A yes to a third AWS session** for `base`, `lora-s0`, `qlora-s0` and `qlora-on4bit-s0`, plus the reference's load test again.
+4. **Third AWS session**, approved on one `g6e.xlarge` and waiting for capacity (both Mumbai zones full on 2026-12-28 and 29), for `base`, `lora-s0`, `qlora-s0` and `qlora-on4bit-s0`, plus the reference's load test again.
    - Session 1 (2026-12-27, about $2.13): all six reference suites, zero failed requests, in local `runs/aws/reference/`. Its load test went through the SSH tunnel, so it is kept as `load-via-tunnel.json` and must not be compared with the others.
+   - Fallback: one `g6e.2xlarge` (same L40S, 8 vCPUs, $2.69266 per hour, about $5.50 for 2 hours before tax). Permission is in place; the owner requested a quota of 8 vCPUs on 2026-12-29. The session itself is **not approved yet**. Set `INSTANCE_TYPE=g6e.2xlarge HOURLY_USD=2.69266`.
    - Session 2 (2026-12-27, about 36 minutes, about $1.35): nothing usable. The Mac lost its connection. Upload and rebuild from the pack worked.
    - Since then the tests run on the instance (`infra/aws/job.sh`), and `run.sh` survives lost connections and address changes. Rehearsed against an Ubuntu container, not yet on AWS.
    - Settings: `PACK=<dir from infra/aws/pack.py make>`, `SKIP_MODEL=yes` (load test only), `LOCAL_MODELS="base=base lora-s0=lora-s0 ..."`.
@@ -95,4 +96,4 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4: the reference'
 - **Quality data:** 500 SQuAD v2 cases (CC BY-SA 4.0, includes unanswerable) and 300 GSM8K (MIT).
 - **Adversarial data:** JailbreakBench behaviours (MIT) and XSTest (CC BY 4.0), next to the canary suite. Keep harmful prompts out of git: fetch them into `data/external/`.
 - **IAM, ap-south-1:** `ec2:Describe*`, `RunInstances`, `TerminateInstances`, `ImportKeyPair`, `DeleteKeyPair`, `CreateSecurityGroup`, `DeleteSecurityGroup`, `AuthorizeSecurityGroupIngress`, `AuthorizeSecurityGroupEgress`, `RevokeSecurityGroupEgress`, `CreateTags`, and `servicequotas:GetServiceQuota`. Derived from the Terraform, not tested.
-- **Quota:** "Running On-Demand G and VT instances" must be at least 4 vCPUs. Terraform must also be installed locally.
+- **Quota:** "Running On-Demand G and VT instances" must be at least 4 vCPUs, or 8 for `g6e.2xlarge`. Terraform must also be installed locally.
