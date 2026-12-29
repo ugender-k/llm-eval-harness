@@ -57,7 +57,7 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4: the reference'
 3. Whether to add a judge model.
 4. **Third AWS session**, approved on one `g6e.xlarge` and waiting for capacity (both Mumbai zones full on 2026-12-28 and 29), for `base`, `lora-s0`, `qlora-s0` and `qlora-on4bit-s0`, plus the reference's load test again.
    - Session 1 (2026-12-27, about $2.13): all six reference suites, zero failed requests, in local `runs/aws/reference/`. Its load test went through the SSH tunnel, so it is kept as `load-via-tunnel.json` and must not be compared with the others.
-   - Fallback: one `g6e.2xlarge` (same L40S, 8 vCPUs, $2.69266 per hour, about $5.50 for 2 hours before tax). Permission is in place; the owner requested a quota of 8 vCPUs on 2026-12-29. The session itself is **not approved yet**. Set `INSTANCE_TYPE=g6e.2xlarge HOURLY_USD=2.69266`.
+   - Fallback: one `g6e.2xlarge` (same L40S, 8 vCPUs, $2.69266 per hour, about $5.50 for 2 hours before tax). Permission is in place; the owner requested a quota of 8 vCPUs on 2026-12-29. The owner approved one such session on 2026-12-29, only if the `g6e.xlarge` session has not run. Set `INSTANCE_TYPE=g6e.2xlarge HOURLY_USD=2.69266`.
    - Session 2 (2026-12-27, about 36 minutes, about $1.35): nothing usable. The Mac lost its connection. Upload and rebuild from the pack worked.
    - Since then the tests run on the instance (`infra/aws/job.sh`), and `run.sh` survives lost connections and address changes. Rehearsed against an Ubuntu container, not yet on AWS.
    - Settings: `PACK=<dir from infra/aws/pack.py make>`, `SKIP_MODEL=yes` (load test only), `LOCAL_MODELS="base=base lora-s0=lora-s0 ..."`.
