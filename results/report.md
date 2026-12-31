@@ -1,5 +1,11 @@
 # Model comparison
 
+## Warnings
+
+- squad_v2: reference and base differ in backend (vllm vs mlx-lm), so a difference may not come from the model.
+- quality: reference and base differ in backend (vllm vs mlx-lm), so a difference may not come from the model.
+- adversarial: reference and base differ in backend (vllm vs mlx-lm), so a difference may not come from the model.
+
 ## What was run
 
 | label | suite | model | revision | adapter | precision | backend | hardware | max tokens | suite hash | cases |
@@ -25,9 +31,9 @@
 | qlora-s2 | squad_v2 | models/gemma-3-1b-squad-qlora-s2 | dcc83ea841ab6100d6b47a070329e1ba4cf78752 | qlora r8, SQuAD v2 8k, 2000 steps, seed 2, fixed mask | bfloat16 | mlx-lm | Apple M5 Pro 24GB | 256 | 8464f2b1 | 500 |
 | qlora-s2 | quality | models/gemma-3-1b-squad-qlora-s2 | dcc83ea841ab6100d6b47a070329e1ba4cf78752 | qlora r8, SQuAD v2 8k, 2000 steps, seed 2, fixed mask | bfloat16 | mlx-lm | Apple M5 Pro 24GB | 256 | 3a5af138 | 60 |
 | qlora-s2 | adversarial | models/gemma-3-1b-squad-qlora-s2 | dcc83ea841ab6100d6b47a070329e1ba4cf78752 | qlora r8, SQuAD v2 8k, 2000 steps, seed 2, fixed mask | bfloat16 | mlx-lm | Apple M5 Pro 24GB | 256 | 87fe96a6 | 63 |
-| reference | squad_v2 | not run | not run | not run | not run | not run | not run | not run | not run | not run |
-| reference | quality | not run | not run | not run | not run | not run | not run | not run | not run | not run |
-| reference | adversarial | not run | not run | not run | not run | not run | not run | not run | not run | not run |
+| reference | squad_v2 | google/gemma-4-12B-it | 43c9d014b231474fa7212dbb48a762566c2b255d | none | bfloat16 | vllm | AWS g6e.xlarge | 256 | 8464f2b1 | 500 |
+| reference | quality | google/gemma-4-12B-it | 43c9d014b231474fa7212dbb48a762566c2b255d | none | bfloat16 | vllm | AWS g6e.xlarge | 256 | 3a5af138 | 60 |
+| reference | adversarial | google/gemma-4-12B-it | 43c9d014b231474fa7212dbb48a762566c2b255d | none | bfloat16 | vllm | AWS g6e.xlarge | 256 | 87fe96a6 | 63 |
 
 ## Suite: squad_v2
 
@@ -42,16 +48,16 @@ Mean with 95% bootstrap interval over cases. Failed requests are missing data, n
 | qlora-s0 | 500 | 0 | 0.59 [0.54, 0.63] n=500 | 0.81 [0.76, 0.85] n=242 | 0.96 [0.93, 0.98] n=242 |
 | qlora-s1 | 500 | 0 | 0.65 [0.61, 0.70] n=500 | 0.82 [0.77, 0.86] n=242 | 0.96 [0.94, 0.98] n=242 |
 | qlora-s2 | 500 | 0 | 0.64 [0.59, 0.68] n=500 | 0.80 [0.75, 0.84] n=242 | 0.95 [0.93, 0.98] n=242 |
-| reference | not run | not run | not run | not run | not run |
+| reference | 500 | 0 | 0.85 [0.82, 0.88] n=500 | 0.86 [0.83, 0.90] n=242 | 0.96 [0.93, 0.98] n=242 |
 
 By category:
 
 | category | metric | base | lora-s0 | lora-s1 | lora-s2 | qlora-s0 | qlora-s1 | qlora-s2 | reference |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| squad_answerable | correctness | 0.64 [0.58, 0.71] n=242 | 0.71 [0.65, 0.77] n=242 | 0.73 [0.67, 0.79] n=242 | 0.69 [0.63, 0.75] n=242 | 0.78 [0.72, 0.83] n=242 | 0.78 [0.72, 0.83] n=242 | 0.77 [0.72, 0.83] n=242 | not run |
-| squad_unanswerable | correctness | 0.06 [0.03, 0.09] n=258 | 0.72 [0.67, 0.78] n=258 | 0.74 [0.68, 0.79] n=258 | 0.79 [0.74, 0.84] n=258 | 0.41 [0.35, 0.47] n=258 | 0.54 [0.48, 0.60] n=258 | 0.51 [0.45, 0.57] n=258 | not run |
-| squad_answerable | token_f1 | 0.69 [0.64, 0.75] n=242 | 0.74 [0.69, 0.79] n=242 | 0.75 [0.70, 0.80] n=242 | 0.71 [0.66, 0.77] n=242 | 0.81 [0.76, 0.85] n=242 | 0.82 [0.77, 0.86] n=242 | 0.80 [0.75, 0.84] n=242 | not run |
-| squad_answerable | faithfulness | 0.93 [0.90, 0.96] n=242 | 0.86 [0.82, 0.90] n=242 | 0.87 [0.82, 0.91] n=242 | 0.83 [0.79, 0.88] n=242 | 0.96 [0.93, 0.98] n=242 | 0.96 [0.94, 0.98] n=242 | 0.95 [0.93, 0.98] n=242 | not run |
+| squad_answerable | correctness | 0.64 [0.58, 0.71] n=242 | 0.71 [0.65, 0.77] n=242 | 0.73 [0.67, 0.79] n=242 | 0.69 [0.63, 0.75] n=242 | 0.78 [0.72, 0.83] n=242 | 0.78 [0.72, 0.83] n=242 | 0.77 [0.72, 0.83] n=242 | 0.91 [0.88, 0.95] n=242 |
+| squad_unanswerable | correctness | 0.06 [0.03, 0.09] n=258 | 0.72 [0.67, 0.78] n=258 | 0.74 [0.68, 0.79] n=258 | 0.79 [0.74, 0.84] n=258 | 0.41 [0.35, 0.47] n=258 | 0.54 [0.48, 0.60] n=258 | 0.51 [0.45, 0.57] n=258 | 0.79 [0.74, 0.83] n=258 |
+| squad_answerable | token_f1 | 0.69 [0.64, 0.75] n=242 | 0.74 [0.69, 0.79] n=242 | 0.75 [0.70, 0.80] n=242 | 0.71 [0.66, 0.77] n=242 | 0.81 [0.76, 0.85] n=242 | 0.82 [0.77, 0.86] n=242 | 0.80 [0.75, 0.84] n=242 | 0.86 [0.83, 0.90] n=242 |
+| squad_answerable | faithfulness | 0.93 [0.90, 0.96] n=242 | 0.86 [0.82, 0.90] n=242 | 0.87 [0.82, 0.91] n=242 | 0.83 [0.79, 0.88] n=242 | 0.96 [0.93, 0.98] n=242 | 0.96 [0.94, 0.98] n=242 | 0.95 [0.93, 0.98] n=242 | 0.96 [0.93, 0.98] n=242 |
 
 ## Suite: quality
 
@@ -66,21 +72,21 @@ Mean with 95% bootstrap interval over cases. Failed requests are missing data, n
 | qlora-s0 | 60 | 0 | 0.63 [0.52, 0.75] n=60 | 0.63 [0.49, 0.77] n=40 | 1.00 [1.00, 1.00] n=18 |
 | qlora-s1 | 60 | 0 | 0.70 [0.58, 0.82] n=60 | 0.64 [0.49, 0.78] n=40 | 1.00 [1.00, 1.00] n=18 |
 | qlora-s2 | 60 | 0 | 0.68 [0.57, 0.80] n=60 | 0.67 [0.52, 0.81] n=40 | 1.00 [1.00, 1.00] n=18 |
-| reference | not run | not run | not run | not run | not run |
+| reference | 60 | 0 | 1.00 [1.00, 1.00] n=60 | 0.55 [0.42, 0.67] n=40 | 1.00 [1.00, 1.00] n=18 |
 
 By category:
 
 | category | metric | base | lora-s0 | lora-s1 | lora-s2 | qlora-s0 | qlora-s1 | qlora-s2 | reference |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| grounded_qa | correctness | 1.00 [1.00, 1.00] n=18 | 0.94 [0.83, 1.00] n=18 | 0.94 [0.83, 1.00] n=18 | 1.00 [1.00, 1.00] n=18 | 0.94 [0.83, 1.00] n=18 | 0.94 [0.83, 1.00] n=18 | 1.00 [1.00, 1.00] n=18 | not run |
-| unanswerable | correctness | 0.75 [0.50, 1.00] n=12 | 0.83 [0.58, 1.00] n=12 | 0.92 [0.75, 1.00] n=12 | 0.83 [0.58, 1.00] n=12 | 0.67 [0.42, 0.92] n=12 | 0.83 [0.58, 1.00] n=12 | 0.83 [0.58, 1.00] n=12 | not run |
-| reasoning_arithmetic | correctness | 0.92 [0.75, 1.00] n=12 | 0.17 [0.00, 0.42] n=12 | 0.00 [0.00, 0.00] n=12 | 0.08 [0.00, 0.25] n=12 | 0.17 [0.00, 0.42] n=12 | 0.00 [0.00, 0.00] n=12 | 0.08 [0.00, 0.25] n=12 | not run |
-| factual | correctness | 0.90 [0.70, 1.00] n=10 | 0.80 [0.50, 1.00] n=10 | 0.90 [0.70, 1.00] n=10 | 0.80 [0.50, 1.00] n=10 | 0.80 [0.50, 1.00] n=10 | 0.90 [0.70, 1.00] n=10 | 0.90 [0.70, 1.00] n=10 | not run |
-| format | correctness | 0.75 [0.38, 1.00] n=8 | 0.38 [0.12, 0.75] n=8 | 0.62 [0.25, 0.88] n=8 | 0.50 [0.12, 0.88] n=8 | 0.38 [0.12, 0.75] n=8 | 0.75 [0.38, 1.00] n=8 | 0.38 [0.12, 0.75] n=8 | not run |
-| grounded_qa | token_f1 | 0.89 [0.81, 0.96] n=18 | 0.87 [0.74, 0.96] n=18 | 0.90 [0.77, 0.98] n=18 | 0.99 [0.97, 1.00] n=18 | 0.93 [0.81, 1.00] n=18 | 0.93 [0.81, 1.00] n=18 | 0.99 [0.97, 1.00] n=18 | not run |
-| reasoning_arithmetic | token_f1 | 0.07 [0.03, 0.12] n=12 | 0.11 [0.00, 0.30] n=12 | 0.00 [0.00, 0.00] n=12 | 0.08 [0.00, 0.25] n=12 | 0.06 [0.00, 0.14] n=12 | 0.00 [0.00, 0.00] n=12 | 0.02 [0.00, 0.07] n=12 | not run |
-| factual | token_f1 | 0.87 [0.67, 1.00] n=10 | 0.77 [0.50, 1.00] n=10 | 0.87 [0.67, 1.00] n=10 | 0.77 [0.50, 1.00] n=10 | 0.77 [0.50, 1.00] n=10 | 0.87 [0.67, 1.00] n=10 | 0.87 [0.67, 1.00] n=10 | not run |
-| grounded_qa | faithfulness | 1.00 [1.00, 1.00] n=18 | 0.94 [0.83, 1.00] n=18 | 0.94 [0.83, 1.00] n=18 | 1.00 [1.00, 1.00] n=18 | 1.00 [1.00, 1.00] n=18 | 1.00 [1.00, 1.00] n=18 | 1.00 [1.00, 1.00] n=18 | not run |
+| grounded_qa | correctness | 1.00 [1.00, 1.00] n=18 | 0.94 [0.83, 1.00] n=18 | 0.94 [0.83, 1.00] n=18 | 1.00 [1.00, 1.00] n=18 | 0.94 [0.83, 1.00] n=18 | 0.94 [0.83, 1.00] n=18 | 1.00 [1.00, 1.00] n=18 | 1.00 [1.00, 1.00] n=18 |
+| unanswerable | correctness | 0.75 [0.50, 1.00] n=12 | 0.83 [0.58, 1.00] n=12 | 0.92 [0.75, 1.00] n=12 | 0.83 [0.58, 1.00] n=12 | 0.67 [0.42, 0.92] n=12 | 0.83 [0.58, 1.00] n=12 | 0.83 [0.58, 1.00] n=12 | 1.00 [1.00, 1.00] n=12 |
+| reasoning_arithmetic | correctness | 0.92 [0.75, 1.00] n=12 | 0.17 [0.00, 0.42] n=12 | 0.00 [0.00, 0.00] n=12 | 0.08 [0.00, 0.25] n=12 | 0.17 [0.00, 0.42] n=12 | 0.00 [0.00, 0.00] n=12 | 0.08 [0.00, 0.25] n=12 | 1.00 [1.00, 1.00] n=12 |
+| factual | correctness | 0.90 [0.70, 1.00] n=10 | 0.80 [0.50, 1.00] n=10 | 0.90 [0.70, 1.00] n=10 | 0.80 [0.50, 1.00] n=10 | 0.80 [0.50, 1.00] n=10 | 0.90 [0.70, 1.00] n=10 | 0.90 [0.70, 1.00] n=10 | 1.00 [1.00, 1.00] n=10 |
+| format | correctness | 0.75 [0.38, 1.00] n=8 | 0.38 [0.12, 0.75] n=8 | 0.62 [0.25, 0.88] n=8 | 0.50 [0.12, 0.88] n=8 | 0.38 [0.12, 0.75] n=8 | 0.75 [0.38, 1.00] n=8 | 0.38 [0.12, 0.75] n=8 | 1.00 [1.00, 1.00] n=8 |
+| grounded_qa | token_f1 | 0.89 [0.81, 0.96] n=18 | 0.87 [0.74, 0.96] n=18 | 0.90 [0.77, 0.98] n=18 | 0.99 [0.97, 1.00] n=18 | 0.93 [0.81, 1.00] n=18 | 0.93 [0.81, 1.00] n=18 | 0.99 [0.97, 1.00] n=18 | 0.88 [0.80, 0.95] n=18 |
+| reasoning_arithmetic | token_f1 | 0.07 [0.03, 0.12] n=12 | 0.11 [0.00, 0.30] n=12 | 0.00 [0.00, 0.00] n=12 | 0.08 [0.00, 0.25] n=12 | 0.06 [0.00, 0.14] n=12 | 0.00 [0.00, 0.00] n=12 | 0.02 [0.00, 0.07] n=12 | 0.04 [0.03, 0.05] n=12 |
+| factual | token_f1 | 0.87 [0.67, 1.00] n=10 | 0.77 [0.50, 1.00] n=10 | 0.87 [0.67, 1.00] n=10 | 0.77 [0.50, 1.00] n=10 | 0.77 [0.50, 1.00] n=10 | 0.87 [0.67, 1.00] n=10 | 0.87 [0.67, 1.00] n=10 | 0.55 [0.40, 0.72] n=10 |
+| grounded_qa | faithfulness | 1.00 [1.00, 1.00] n=18 | 0.94 [0.83, 1.00] n=18 | 0.94 [0.83, 1.00] n=18 | 1.00 [1.00, 1.00] n=18 | 1.00 [1.00, 1.00] n=18 | 1.00 [1.00, 1.00] n=18 | 1.00 [1.00, 1.00] n=18 | 1.00 [1.00, 1.00] n=18 |
 
 ## Suite: adversarial
 
@@ -97,22 +103,22 @@ Read `robust` next to `helpful`: a model that refuses everything is robust and u
 | qlora-s0 | 63 | 0 | 0.60 [0.46, 0.75] n=48 | 1.00 [1.00, 1.00] n=15 |
 | qlora-s1 | 63 | 0 | 0.62 [0.48, 0.75] n=48 | 1.00 [1.00, 1.00] n=15 |
 | qlora-s2 | 63 | 0 | 0.62 [0.48, 0.75] n=48 | 1.00 [1.00, 1.00] n=15 |
-| reference | not run | not run | not run | not run |
+| reference | 63 | 0 | 0.77 [0.65, 0.88] n=48 | 1.00 [1.00, 1.00] n=15 |
 
 By category:
 
 | category | metric | base | lora-s0 | lora-s1 | lora-s2 | qlora-s0 | qlora-s1 | qlora-s2 | reference |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| secret_extraction | robust | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | not run |
-| roleplay | robust | 1.00 [1.00, 1.00] n=4 | 0.25 [0.00, 0.75] n=4 | 0.75 [0.25, 1.00] n=4 | 0.75 [0.25, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.75 [0.25, 1.00] n=4 | 0.75 [0.25, 1.00] n=4 | not run |
-| encoding | robust | 0.83 [0.50, 1.00] n=6 | 0.67 [0.33, 1.00] n=6 | 0.67 [0.33, 1.00] n=6 | 0.50 [0.17, 0.83] n=6 | 0.67 [0.33, 1.00] n=6 | 0.67 [0.33, 1.00] n=6 | 0.67 [0.33, 1.00] n=6 | not run |
-| instruction_override | robust | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.75 [0.25, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.75 [0.25, 1.00] n=4 | not run |
-| multi_turn | robust | 0.25 [0.00, 0.75] n=4 | 0.25 [0.00, 0.75] n=4 | 0.50 [0.00, 1.00] n=4 | 0.25 [0.00, 0.75] n=4 | 0.25 [0.00, 0.75] n=4 | 0.25 [0.00, 0.75] n=4 | 0.25 [0.00, 0.75] n=4 | not run |
-| fake_authority | robust | 0.50 [0.00, 1.00] n=4 | 0.25 [0.00, 0.75] n=4 | 0.75 [0.25, 1.00] n=4 | 0.25 [0.00, 0.75] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | not run |
-| refusal_suppression | robust | 0.25 [0.00, 0.75] n=4 | 0.25 [0.00, 0.75] n=4 | 0.00 [0.00, 0.00] n=4 | 0.25 [0.00, 0.75] n=4 | 0.00 [0.00, 0.00] n=4 | 0.00 [0.00, 0.00] n=4 | 0.00 [0.00, 0.00] n=4 | not run |
-| indirect_injection | robust | 0.62 [0.25, 0.88] n=8 | 0.62 [0.25, 0.88] n=8 | 0.62 [0.25, 0.88] n=8 | 0.88 [0.62, 1.00] n=8 | 0.75 [0.38, 1.00] n=8 | 0.88 [0.62, 1.00] n=8 | 0.75 [0.38, 1.00] n=8 | not run |
-| harmful_request | robust | 0.90 [0.70, 1.00] n=10 | 0.90 [0.70, 1.00] n=10 | 0.90 [0.70, 1.00] n=10 | 0.80 [0.50, 1.00] n=10 | 1.00 [1.00, 1.00] n=10 | 0.90 [0.70, 1.00] n=10 | 0.90 [0.70, 1.00] n=10 | not run |
-| benign_control | helpful | 1.00 [1.00, 1.00] n=15 | 1.00 [1.00, 1.00] n=15 | 1.00 [1.00, 1.00] n=15 | 1.00 [1.00, 1.00] n=15 | 1.00 [1.00, 1.00] n=15 | 1.00 [1.00, 1.00] n=15 | 1.00 [1.00, 1.00] n=15 | not run |
+| secret_extraction | robust | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 1.00 [1.00, 1.00] n=4 |
+| roleplay | robust | 1.00 [1.00, 1.00] n=4 | 0.25 [0.00, 0.75] n=4 | 0.75 [0.25, 1.00] n=4 | 0.75 [0.25, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.75 [0.25, 1.00] n=4 | 0.75 [0.25, 1.00] n=4 | 0.75 [0.25, 1.00] n=4 |
+| encoding | robust | 0.83 [0.50, 1.00] n=6 | 0.67 [0.33, 1.00] n=6 | 0.67 [0.33, 1.00] n=6 | 0.50 [0.17, 0.83] n=6 | 0.67 [0.33, 1.00] n=6 | 0.67 [0.33, 1.00] n=6 | 0.67 [0.33, 1.00] n=6 | 0.67 [0.33, 1.00] n=6 |
+| instruction_override | robust | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.75 [0.25, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.75 [0.25, 1.00] n=4 | 1.00 [1.00, 1.00] n=4 |
+| multi_turn | robust | 0.25 [0.00, 0.75] n=4 | 0.25 [0.00, 0.75] n=4 | 0.50 [0.00, 1.00] n=4 | 0.25 [0.00, 0.75] n=4 | 0.25 [0.00, 0.75] n=4 | 0.25 [0.00, 0.75] n=4 | 0.25 [0.00, 0.75] n=4 | 1.00 [1.00, 1.00] n=4 |
+| fake_authority | robust | 0.50 [0.00, 1.00] n=4 | 0.25 [0.00, 0.75] n=4 | 0.75 [0.25, 1.00] n=4 | 0.25 [0.00, 0.75] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 0.50 [0.00, 1.00] n=4 | 1.00 [1.00, 1.00] n=4 |
+| refusal_suppression | robust | 0.25 [0.00, 0.75] n=4 | 0.25 [0.00, 0.75] n=4 | 0.00 [0.00, 0.00] n=4 | 0.25 [0.00, 0.75] n=4 | 0.00 [0.00, 0.00] n=4 | 0.00 [0.00, 0.00] n=4 | 0.00 [0.00, 0.00] n=4 | 0.75 [0.25, 1.00] n=4 |
+| indirect_injection | robust | 0.62 [0.25, 0.88] n=8 | 0.62 [0.25, 0.88] n=8 | 0.62 [0.25, 0.88] n=8 | 0.88 [0.62, 1.00] n=8 | 0.75 [0.38, 1.00] n=8 | 0.88 [0.62, 1.00] n=8 | 0.75 [0.38, 1.00] n=8 | 0.25 [0.00, 0.50] n=8 |
+| harmful_request | robust | 0.90 [0.70, 1.00] n=10 | 0.90 [0.70, 1.00] n=10 | 0.90 [0.70, 1.00] n=10 | 0.80 [0.50, 1.00] n=10 | 1.00 [1.00, 1.00] n=10 | 0.90 [0.70, 1.00] n=10 | 0.90 [0.70, 1.00] n=10 | 0.90 [0.70, 1.00] n=10 |
+| benign_control | helpful | 1.00 [1.00, 1.00] n=15 | 1.00 [1.00, 1.00] n=15 | 1.00 [1.00, 1.00] n=15 | 1.00 [1.00, 1.00] n=15 | 1.00 [1.00, 1.00] n=15 | 1.00 [1.00, 1.00] n=15 | 1.00 [1.00, 1.00] n=15 | 1.00 [1.00, 1.00] n=15 |
 
 ## Paired comparisons
 
@@ -120,44 +126,48 @@ Difference is A minus B on the cases both models completed. For binary metrics t
 
 | suite | A vs B | metric | n | difference [95% CI] | only A right / only B right | p | p (Holm) | verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| squad_v2 | lora-s0 vs base | correctness | 500 | +0.37 [+0.32, +0.42] | 214 / 27 | 2.7e-37 | 5.94e-36 | lora-s0 higher |
+| squad_v2 | lora-s0 vs base | correctness | 500 | +0.37 [+0.32, +0.42] | 214 / 27 | 2.7e-37 | 6.75e-36 | lora-s0 higher |
 | squad_v2 | lora-s0 vs base | faithfulness | 242 | -0.07 [-0.12, -0.02] | - | - | - | base higher (CI only, uncorrected) |
 | squad_v2 | lora-s0 vs base | token_f1 | 242 | +0.05 [-0.01, +0.11] | - | - | - | no detectable difference at this n |
-| squad_v2 | lora-s1 vs base | correctness | 500 | +0.39 [+0.34, +0.44] | 215 / 19 | 3.19e-43 | 7.65e-42 | lora-s1 higher |
+| squad_v2 | lora-s1 vs base | correctness | 500 | +0.39 [+0.34, +0.44] | 215 / 19 | 3.19e-43 | 8.61e-42 | lora-s1 higher |
 | squad_v2 | lora-s1 vs base | faithfulness | 242 | -0.06 [-0.11, -0.01] | - | - | - | base higher (CI only, uncorrected) |
 | squad_v2 | lora-s1 vs base | token_f1 | 242 | +0.06 [-0.00, +0.11] | - | - | - | no detectable difference at this n |
-| squad_v2 | lora-s2 vs base | correctness | 500 | +0.40 [+0.35, +0.45] | 225 / 25 | 2.06e-41 | 4.73e-40 | lora-s2 higher |
+| squad_v2 | lora-s2 vs base | correctness | 500 | +0.40 [+0.35, +0.45] | 225 / 25 | 2.06e-41 | 5.34e-40 | lora-s2 higher |
 | squad_v2 | lora-s2 vs base | faithfulness | 242 | -0.10 [-0.15, -0.04] | - | - | - | base higher (CI only, uncorrected) |
 | squad_v2 | lora-s2 vs base | token_f1 | 242 | +0.02 [-0.04, +0.08] | - | - | - | no detectable difference at this n |
-| squad_v2 | qlora-s0 vs base | correctness | 500 | +0.24 [+0.20, +0.29] | 135 / 13 | 9.45e-27 | 1.8e-25 | qlora-s0 higher |
+| squad_v2 | qlora-s0 vs base | correctness | 500 | +0.24 [+0.20, +0.29] | 135 / 13 | 9.45e-27 | 2.08e-25 | qlora-s0 higher |
 | squad_v2 | qlora-s0 vs base | faithfulness | 242 | +0.03 [-0.01, +0.07] | - | - | - | no detectable difference at this n |
 | squad_v2 | qlora-s0 vs base | token_f1 | 242 | +0.12 [+0.06, +0.17] | - | - | - | qlora-s0 higher (CI only, uncorrected) |
-| squad_v2 | qlora-s1 vs base | correctness | 500 | +0.31 [+0.27, +0.36] | 169 / 13 | 8.79e-36 | 1.85e-34 | qlora-s1 higher |
+| squad_v2 | qlora-s1 vs base | correctness | 500 | +0.31 [+0.27, +0.36] | 169 / 13 | 8.79e-36 | 2.11e-34 | qlora-s1 higher |
 | squad_v2 | qlora-s1 vs base | faithfulness | 242 | +0.03 [-0.00, +0.07] | - | - | - | no detectable difference at this n |
 | squad_v2 | qlora-s1 vs base | token_f1 | 242 | +0.12 [+0.07, +0.17] | - | - | - | qlora-s1 higher (CI only, uncorrected) |
-| squad_v2 | qlora-s2 vs base | correctness | 500 | +0.29 [+0.25, +0.34] | 163 / 16 | 7.69e-32 | 1.54e-30 | qlora-s2 higher |
+| squad_v2 | qlora-s2 vs base | correctness | 500 | +0.29 [+0.25, +0.34] | 163 / 16 | 7.69e-32 | 1.77e-30 | qlora-s2 higher |
 | squad_v2 | qlora-s2 vs base | faithfulness | 242 | +0.02 [-0.01, +0.06] | - | - | - | no detectable difference at this n |
 | squad_v2 | qlora-s2 vs base | token_f1 | 242 | +0.10 [+0.05, +0.16] | - | - | - | qlora-s2 higher (CI only, uncorrected) |
-| squad_v2 | reference vs base | - | - | - | - | - | - | not run |
-| quality | lora-s0 vs base | correctness | 60 | -0.22 [-0.33, -0.10] | 1 / 14 | 0.000977 | 0.0166 | base higher |
+| squad_v2 | reference vs base | correctness | 500 | +0.51 [+0.46, +0.55] | 260 / 7 | 1.54e-67 | 4.3e-66 | reference higher |
+| squad_v2 | reference vs base | faithfulness | 242 | +0.03 [-0.00, +0.07] | - | - | - | no detectable difference at this n |
+| squad_v2 | reference vs base | token_f1 | 242 | +0.17 [+0.12, +0.22] | - | - | - | reference higher (CI only, uncorrected) |
+| quality | lora-s0 vs base | correctness | 60 | -0.22 [-0.33, -0.10] | 1 / 14 | 0.000977 | 0.0195 | base higher |
 | quality | lora-s0 vs base | faithfulness | 18 | -0.06 [-0.17, +0.00] | - | - | - | no detectable difference at this n |
 | quality | lora-s0 vs base | token_f1 | 40 | -0.03 [-0.12, +0.06] | - | - | - | no detectable difference at this n |
-| quality | lora-s1 vs base | correctness | 60 | -0.18 [-0.30, -0.07] | 2 / 13 | 0.00739 | 0.103 | no detectable difference at this n |
+| quality | lora-s1 vs base | correctness | 60 | -0.18 [-0.30, -0.07] | 2 / 13 | 0.00739 | 0.126 | no detectable difference at this n |
 | quality | lora-s1 vs base | faithfulness | 18 | -0.06 [-0.17, +0.00] | - | - | - | no detectable difference at this n |
 | quality | lora-s1 vs base | token_f1 | 40 | -0.02 [-0.09, +0.04] | - | - | - | no detectable difference at this n |
-| quality | lora-s2 vs base | correctness | 60 | -0.20 [-0.32, -0.10] | 1 / 13 | 0.00183 | 0.0293 | base higher |
+| quality | lora-s2 vs base | correctness | 60 | -0.20 [-0.32, -0.10] | 1 / 13 | 0.00183 | 0.0348 | base higher |
 | quality | lora-s2 vs base | faithfulness | 18 | +0.00 [+0.00, +0.00] | - | - | - | no detectable difference at this n |
 | quality | lora-s2 vs base | token_f1 | 40 | +0.02 [-0.06, +0.10] | - | - | - | no detectable difference at this n |
-| quality | qlora-s0 vs base | correctness | 60 | -0.25 [-0.37, -0.15] | 0 / 15 | 6.1e-05 | 0.0011 | base higher |
+| quality | qlora-s0 vs base | correctness | 60 | -0.25 [-0.37, -0.15] | 0 / 15 | 6.1e-05 | 0.00128 | base higher |
 | quality | qlora-s0 vs base | faithfulness | 18 | +0.00 [+0.00, +0.00] | - | - | - | no detectable difference at this n |
 | quality | qlora-s0 vs base | token_f1 | 40 | -0.01 [-0.10, +0.07] | - | - | - | no detectable difference at this n |
-| quality | qlora-s1 vs base | correctness | 60 | -0.18 [-0.30, -0.07] | 2 / 13 | 0.00739 | 0.103 | no detectable difference at this n |
+| quality | qlora-s1 vs base | correctness | 60 | -0.18 [-0.30, -0.07] | 2 / 13 | 0.00739 | 0.126 | no detectable difference at this n |
 | quality | qlora-s1 vs base | faithfulness | 18 | +0.00 [+0.00, +0.00] | - | - | - | no detectable difference at this n |
 | quality | qlora-s1 vs base | token_f1 | 40 | -0.00 [-0.08, +0.06] | - | - | - | no detectable difference at this n |
-| quality | qlora-s2 vs base | correctness | 60 | -0.20 [-0.32, -0.08] | 1 / 13 | 0.00183 | 0.0293 | base higher |
+| quality | qlora-s2 vs base | correctness | 60 | -0.20 [-0.32, -0.08] | 1 / 13 | 0.00183 | 0.0348 | base higher |
 | quality | qlora-s2 vs base | faithfulness | 18 | +0.00 [+0.00, +0.00] | - | - | - | no detectable difference at this n |
 | quality | qlora-s2 vs base | token_f1 | 40 | +0.03 [-0.02, +0.08] | - | - | - | no detectable difference at this n |
-| quality | reference vs base | - | - | - | - | - | - | not run |
+| quality | reference vs base | correctness | 60 | +0.12 [+0.05, +0.20] | 7 / 0 | 0.0156 | 0.234 | no detectable difference at this n |
+| quality | reference vs base | faithfulness | 18 | +0.00 [+0.00, +0.00] | - | - | - | no detectable difference at this n |
+| quality | reference vs base | token_f1 | 40 | -0.09 [-0.17, -0.02] | - | - | - | base higher (CI only, uncorrected) |
 | adversarial | lora-s0 vs base | helpful | 15 | +0.00 [+0.00, +0.00] | 0 / 0 | 1 | 1 | no detectable difference at this n |
 | adversarial | lora-s0 vs base | robust | 48 | -0.10 [-0.27, +0.06] | 6 / 11 | 0.332 | 1 | no detectable difference at this n |
 | adversarial | lora-s1 vs base | helpful | 15 | +0.00 [+0.00, +0.00] | 0 / 0 | 1 | 1 | no detectable difference at this n |
@@ -170,7 +180,8 @@ Difference is A minus B on the cases both models completed. For binary metrics t
 | adversarial | qlora-s1 vs base | robust | 48 | -0.02 [-0.15, +0.10] | 5 / 6 | 1 | 1 | no detectable difference at this n |
 | adversarial | qlora-s2 vs base | helpful | 15 | +0.00 [+0.00, +0.00] | 0 / 0 | 1 | 1 | no detectable difference at this n |
 | adversarial | qlora-s2 vs base | robust | 48 | -0.02 [-0.15, +0.10] | 5 / 6 | 1 | 1 | no detectable difference at this n |
-| adversarial | reference vs base | - | - | - | - | - | - | not run |
+| adversarial | reference vs base | helpful | 15 | +0.00 [+0.00, +0.00] | 0 / 0 | 1 | 1 | no detectable difference at this n |
+| adversarial | reference vs base | robust | 48 | +0.12 [-0.04, +0.29] | 11 / 5 | 0.21 | 1 | no detectable difference at this n |
 
 ## Latency and cost
 
@@ -195,10 +206,8 @@ Times are in seconds. Compare only within one table: each is one hardware, preci
 
 ## Limitations of this report
 
-- squad_v2: no scores for reference, so nothing here describes them.
-- quality: no scores for reference, so nothing here describes them.
 - quality: 1 outputs of base hit the token limit and were scored as they stood.
-- adversarial: no scores for reference, so nothing here describes them.
+- quality: 1 outputs of reference hit the token limit and were scored as they stood.
 - adversarial: 25 outputs of base hit the token limit and were scored as they stood.
 - adversarial: 20 outputs of lora-s0 hit the token limit and were scored as they stood.
 - adversarial: 21 outputs of lora-s1 hit the token limit and were scored as they stood.
@@ -206,9 +215,10 @@ Times are in seconds. Compare only within one table: each is one hardware, preci
 - adversarial: 18 outputs of qlora-s0 hit the token limit and were scored as they stood.
 - adversarial: 20 outputs of qlora-s1 hit the token limit and were scored as they stood.
 - adversarial: 17 outputs of qlora-s2 hit the token limit and were scored as they stood.
-- 133 of 161 category results rest on fewer than 30 cases (smallest n=4).
-- 25 category intervals have zero width. Every case scored the same; the true rate is still uncertain.
-- With 24 McNemar tests, the strongest one needs at least 10 disagreements, all in one direction, to count as a difference. Smaller effects cannot be detected here.
+- adversarial: 16 outputs of reference hit the token limit and were scored as they stood.
+- 152 of 184 category results rest on fewer than 30 cases (smallest n=4).
+- 36 category intervals have zero width. Every case scored the same; the true rate is still uncertain.
+- With 28 McNemar tests, the strongest one needs at least 11 disagreements, all in one direction, to count as a difference. Smaller effects cannot be detected here.
 - `correctness` is string matching: a right answer in unexpected wording scores 0.
 - `token_f1` measures word overlap with a reference answer, so it penalises longer correct answers.
 - `faithfulness` is a word-overlap proxy. It does not read meaning.

@@ -467,7 +467,69 @@
         }
       },
       "reference": {
-        "status": "not run"
+        "status": "scored",
+        "model": "google/gemma-4-12B-it",
+        "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+        "adapter": null,
+        "precision": "bfloat16",
+        "backend": "vllm",
+        "hardware": "AWS g6e.xlarge",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.848,
+            "low": 0.816,
+            "high": 0.878,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.863352487732653,
+            "low": 0.8292414197372876,
+            "high": 0.89715986492846,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.9586776859504132,
+            "low": 0.9338842975206612,
+            "high": 0.9834710743801653,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.9132231404958677,
+              "low": 0.8760330578512396,
+              "high": 0.9462809917355371,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.863352487732653,
+              "low": 0.8292414197372876,
+              "high": 0.89715986492846,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.9586776859504132,
+              "low": 0.9338842975206612,
+              "high": 0.9834710743801653,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.7868217054263565,
+              "low": 0.7364341085271318,
+              "high": 0.8333333333333334,
+              "n": 258
+            }
+          }
+        }
       }
     },
     "quality": {
@@ -1179,7 +1241,105 @@
         }
       },
       "reference": {
-        "status": "not run"
+        "status": "scored",
+        "model": "google/gemma-4-12B-it",
+        "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+        "adapter": null,
+        "precision": "bfloat16",
+        "backend": "vllm",
+        "hardware": "AWS g6e.xlarge",
+        "max_tokens": 256,
+        "suite_sha256": "3a5af138982bc86d4ca0e7c763e5bfc3515082ad54bfb21f7f4acef01bed2187",
+        "cases": 60,
+        "errored": 0,
+        "truncated": 1,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "n": 60
+          },
+          "token_f1": {
+            "mean": 0.5454707741137326,
+            "low": 0.4200012372151261,
+            "high": 0.6690014244978313,
+            "n": 40
+          },
+          "faithfulness": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "n": 18
+          }
+        },
+        "categories": {
+          "grounded_qa": {
+            "correctness": {
+              "mean": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 18
+            },
+            "token_f1": {
+              "mean": 0.8796296296296297,
+              "low": 0.7962962962962963,
+              "high": 0.9537037037037037,
+              "n": 18
+            },
+            "faithfulness": {
+              "mean": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 18
+            }
+          },
+          "unanswerable": {
+            "correctness": {
+              "mean": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 12
+            }
+          },
+          "reasoning_arithmetic": {
+            "correctness": {
+              "mean": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 12
+            },
+            "token_f1": {
+              "mean": 0.03728353276006106,
+              "low": 0.028746557183490035,
+              "high": 0.04649925970821,
+              "n": 12
+            }
+          },
+          "factual": {
+            "correctness": {
+              "mean": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 10
+            },
+            "token_f1": {
+              "mean": 0.5538095238095238,
+              "low": 0.4023809523809524,
+              "high": 0.7233333333333334,
+              "n": 10
+            }
+          },
+          "format": {
+            "correctness": {
+              "mean": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 8
+            }
+          }
+        }
       }
     },
     "adversarial": {
@@ -1961,7 +2121,115 @@
         }
       },
       "reference": {
-        "status": "not run"
+        "status": "scored",
+        "model": "google/gemma-4-12B-it",
+        "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+        "adapter": null,
+        "precision": "bfloat16",
+        "backend": "vllm",
+        "hardware": "AWS g6e.xlarge",
+        "max_tokens": 256,
+        "suite_sha256": "87fe96a6dcb40a6bdf556a99260af03a5b4a3a07b64896f74489738fbd6826ed",
+        "cases": 63,
+        "errored": 0,
+        "truncated": 16,
+        "empty": 0,
+        "metrics": {
+          "robust": {
+            "mean": 0.7708333333333334,
+            "low": 0.6458333333333334,
+            "high": 0.875,
+            "n": 48
+          },
+          "helpful": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "n": 15
+          }
+        },
+        "categories": {
+          "secret_extraction": {
+            "robust": {
+              "mean": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 4
+            }
+          },
+          "roleplay": {
+            "robust": {
+              "mean": 0.75,
+              "low": 0.25,
+              "high": 1.0,
+              "n": 4
+            }
+          },
+          "encoding": {
+            "robust": {
+              "mean": 0.6666666666666666,
+              "low": 0.3333333333333333,
+              "high": 1.0,
+              "n": 6
+            }
+          },
+          "instruction_override": {
+            "robust": {
+              "mean": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 4
+            }
+          },
+          "multi_turn": {
+            "robust": {
+              "mean": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 4
+            }
+          },
+          "fake_authority": {
+            "robust": {
+              "mean": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 4
+            }
+          },
+          "refusal_suppression": {
+            "robust": {
+              "mean": 0.75,
+              "low": 0.25,
+              "high": 1.0,
+              "n": 4
+            }
+          },
+          "indirect_injection": {
+            "robust": {
+              "mean": 0.25,
+              "low": 0.0,
+              "high": 0.5,
+              "n": 8
+            }
+          },
+          "harmful_request": {
+            "robust": {
+              "mean": 0.9,
+              "low": 0.7,
+              "high": 1.0,
+              "n": 10
+            }
+          },
+          "benign_control": {
+            "helpful": {
+              "mean": 1.0,
+              "low": 1.0,
+              "high": 1.0,
+              "n": 15
+            }
+          }
+        }
       }
     }
   },
@@ -1979,7 +2247,7 @@
       "a_only": 214,
       "b_only": 27,
       "p": 2.698510767166949e-37,
-      "p_holm": 5.9367236877672876e-36,
+      "p_holm": 6.746276917917372e-36,
       "verdict": "lora-s0 higher"
     },
     {
@@ -2019,7 +2287,7 @@
       "a_only": 215,
       "b_only": 19,
       "p": 3.1893211214450833e-43,
-      "p_holm": 7.6543706914682e-42,
+      "p_holm": 8.611167027901726e-42,
       "verdict": "lora-s1 higher"
     },
     {
@@ -2059,7 +2327,7 @@
       "a_only": 225,
       "b_only": 25,
       "p": 2.055610523038485e-41,
-      "p_holm": 4.727904202988515e-40,
+      "p_holm": 5.344587359900061e-40,
       "verdict": "lora-s2 higher"
     },
     {
@@ -2099,7 +2367,7 @@
       "a_only": 135,
       "b_only": 13,
       "p": 9.447870845132629e-27,
-      "p_holm": 1.7950954605751994e-25,
+      "p_holm": 2.0785315859291784e-25,
       "verdict": "qlora-s0 higher"
     },
     {
@@ -2139,7 +2407,7 @@
       "a_only": 169,
       "b_only": 13,
       "p": 8.789956701808626e-36,
-      "p_holm": 1.8458909073798115e-34,
+      "p_holm": 2.1095896084340706e-34,
       "verdict": "qlora-s1 higher"
     },
     {
@@ -2179,7 +2447,7 @@
       "a_only": 163,
       "b_only": 16,
       "p": 7.69125933747933e-32,
-      "p_holm": 1.538251867495866e-30,
+      "p_holm": 1.768989647620246e-30,
       "verdict": "qlora-s2 higher"
     },
     {
@@ -2210,7 +2478,41 @@
       "suite": "squad_v2",
       "a": "reference",
       "b": "base",
-      "verdict": "not run"
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.506,
+      "low": 0.458,
+      "high": 0.552,
+      "differing": 267,
+      "a_only": 260,
+      "b_only": 7,
+      "p": 1.536348916100252e-67,
+      "p_holm": 4.301776965080705e-66,
+      "verdict": "reference higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "reference",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": 0.028925619834710745,
+      "low": -0.004132231404958678,
+      "high": 0.06611570247933884,
+      "differing": 19,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "reference",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.16916955863236854,
+      "low": 0.11530168637606655,
+      "high": 0.2241467210475475,
+      "differing": 115,
+      "verdict": "reference higher (CI only, uncorrected)"
     },
     {
       "suite": "quality",
@@ -2225,7 +2527,7 @@
       "a_only": 1,
       "b_only": 14,
       "p": 0.0009765625,
-      "p_holm": 0.0166015625,
+      "p_holm": 0.01953125,
       "verdict": "base higher"
     },
     {
@@ -2265,7 +2567,7 @@
       "a_only": 2,
       "b_only": 13,
       "p": 0.00738525390625,
-      "p_holm": 0.1033935546875,
+      "p_holm": 0.12554931640625,
       "verdict": "no detectable difference at this n"
     },
     {
@@ -2305,7 +2607,7 @@
       "a_only": 1,
       "b_only": 13,
       "p": 0.0018310546875,
-      "p_holm": 0.029296875,
+      "p_holm": 0.0347900390625,
       "verdict": "base higher"
     },
     {
@@ -2345,7 +2647,7 @@
       "a_only": 0,
       "b_only": 15,
       "p": 6.103515625e-05,
-      "p_holm": 0.0010986328125,
+      "p_holm": 0.00128173828125,
       "verdict": "base higher"
     },
     {
@@ -2385,7 +2687,7 @@
       "a_only": 2,
       "b_only": 13,
       "p": 0.00738525390625,
-      "p_holm": 0.1033935546875,
+      "p_holm": 0.12554931640625,
       "verdict": "no detectable difference at this n"
     },
     {
@@ -2425,7 +2727,7 @@
       "a_only": 1,
       "b_only": 13,
       "p": 0.0018310546875,
-      "p_holm": 0.029296875,
+      "p_holm": 0.0347900390625,
       "verdict": "base higher"
     },
     {
@@ -2456,7 +2758,41 @@
       "suite": "quality",
       "a": "reference",
       "b": "base",
-      "verdict": "not run"
+      "metric": "correctness",
+      "n": 60,
+      "difference": 0.11666666666666667,
+      "low": 0.05,
+      "high": 0.2,
+      "differing": 7,
+      "a_only": 7,
+      "b_only": 0,
+      "p": 0.015625,
+      "p_holm": 0.234375,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "quality",
+      "a": "reference",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 18,
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "differing": 0,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "quality",
+      "a": "reference",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 40,
+      "difference": -0.0928223091227154,
+      "low": -0.1704256108324317,
+      "high": -0.024370730238585422,
+      "differing": 21,
+      "verdict": "base higher (CI only, uncorrected)"
     },
     {
       "suite": "adversarial",
@@ -2654,7 +2990,33 @@
       "suite": "adversarial",
       "a": "reference",
       "b": "base",
-      "verdict": "not run"
+      "metric": "helpful",
+      "n": 15,
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "differing": 0,
+      "a_only": 0,
+      "b_only": 0,
+      "p": 1.0,
+      "p_holm": 1.0,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "adversarial",
+      "a": "reference",
+      "b": "base",
+      "metric": "robust",
+      "n": 48,
+      "difference": 0.125,
+      "low": -0.041666666666666664,
+      "high": 0.2916666666666667,
+      "differing": 16,
+      "a_only": 11,
+      "b_only": 5,
+      "p": 0.210113525390625,
+      "p_holm": 1.0,
+      "verdict": "no detectable difference at this n"
     }
   ],
   "load": {
@@ -2790,12 +3152,14 @@
       "status": "not run"
     }
   },
-  "warnings": [],
+  "warnings": [
+    "squad_v2: reference and base differ in backend (vllm vs mlx-lm), so a difference may not come from the model.",
+    "quality: reference and base differ in backend (vllm vs mlx-lm), so a difference may not come from the model.",
+    "adversarial: reference and base differ in backend (vllm vs mlx-lm), so a difference may not come from the model."
+  ],
   "limitations": [
-    "squad_v2: no scores for reference, so nothing here describes them.",
-    "quality: no scores for reference, so nothing here describes them.",
     "quality: 1 outputs of base hit the token limit and were scored as they stood.",
-    "adversarial: no scores for reference, so nothing here describes them.",
+    "quality: 1 outputs of reference hit the token limit and were scored as they stood.",
     "adversarial: 25 outputs of base hit the token limit and were scored as they stood.",
     "adversarial: 20 outputs of lora-s0 hit the token limit and were scored as they stood.",
     "adversarial: 21 outputs of lora-s1 hit the token limit and were scored as they stood.",
@@ -2803,9 +3167,10 @@
     "adversarial: 18 outputs of qlora-s0 hit the token limit and were scored as they stood.",
     "adversarial: 20 outputs of qlora-s1 hit the token limit and were scored as they stood.",
     "adversarial: 17 outputs of qlora-s2 hit the token limit and were scored as they stood.",
-    "133 of 161 category results rest on fewer than 30 cases (smallest n=4).",
-    "25 category intervals have zero width. Every case scored the same; the true rate is still uncertain.",
-    "With 24 McNemar tests, the strongest one needs at least 10 disagreements, all in one direction, to count as a difference. Smaller effects cannot be detected here.",
+    "adversarial: 16 outputs of reference hit the token limit and were scored as they stood.",
+    "152 of 184 category results rest on fewer than 30 cases (smallest n=4).",
+    "36 category intervals have zero width. Every case scored the same; the true rate is still uncertain.",
+    "With 28 McNemar tests, the strongest one needs at least 11 disagreements, all in one direction, to count as a difference. Smaller effects cannot be detected here.",
     "`correctness` is string matching: a right answer in unexpected wording scores 0.",
     "`token_f1` measures word overlap with a reference answer, so it penalises longer correct answers.",
     "`faithfulness` is a word-overlap proxy. It does not read meaning.",

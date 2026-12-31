@@ -4,7 +4,7 @@ Code: `infra/aws/main.tf`, `infra/aws/bootstrap.sh`, `infra/aws/run.sh`, `infra/
 
 The reference model is too large to serve comfortably on the Mac, so it gets a GPU instance that exists for one run. The hard parts are getting a GPU at all, fitting the model on it, and being sure it is gone afterwards.
 
-Two sessions have run. The first finished the reference model. The second produced nothing usable (see "What two sessions taught"). The memory arithmetic below is worked from published model configs, not from measurements.
+Two sessions have run. The first finished the reference model's quality and safety runs ([chapter 11](11-reference-model.md)). The second produced nothing usable (see "What two sessions taught"). The memory arithmetic below is worked from published model configs, not from measurements.
 
 ## Four different ways to be told no
 

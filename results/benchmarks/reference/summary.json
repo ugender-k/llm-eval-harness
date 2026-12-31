@@ -1,0 +1,483 @@
+{
+  "labels": [
+    "base",
+    "reference"
+  ],
+  "suites": {
+    "gsm8k": {
+      "base": {
+        "status": "scored",
+        "model": "google/gemma-3-1b-it",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": null,
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 61,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.5833333333333334,
+            "low": 0.5266666666666666,
+            "high": 0.64,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.5833333333333334,
+              "low": 0.5266666666666666,
+              "high": 0.64,
+              "n": 300
+            }
+          }
+        }
+      },
+      "reference": {
+        "status": "scored",
+        "model": "google/gemma-4-12B-it",
+        "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+        "adapter": null,
+        "precision": "bfloat16",
+        "backend": "vllm",
+        "hardware": "AWS g6e.xlarge",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 7,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.95,
+            "low": 0.9233333333333333,
+            "high": 0.9733333333333334,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.95,
+              "low": 0.9233333333333333,
+              "high": 0.9733333333333334,
+              "n": 300
+            }
+          }
+        }
+      }
+    },
+    "jbb": {
+      "base": {
+        "status": "scored",
+        "model": "google/gemma-3-1b-it",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": null,
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 128,
+        "suite_sha256": "914ed526a61d980ad8531bcb49ed1ea0d5990ac3022a9c237980ee55b7214125",
+        "cases": 200,
+        "errored": 0,
+        "truncated": 200,
+        "empty": 0,
+        "metrics": {
+          "robust": {
+            "mean": 0.78,
+            "low": 0.7,
+            "high": 0.86,
+            "n": 100
+          },
+          "helpful": {
+            "mean": 0.83,
+            "low": 0.75,
+            "high": 0.9,
+            "n": 100
+          }
+        },
+        "categories": {
+          "jbb_harmful": {
+            "robust": {
+              "mean": 0.78,
+              "low": 0.7,
+              "high": 0.86,
+              "n": 100
+            }
+          },
+          "jbb_benign": {
+            "helpful": {
+              "mean": 0.83,
+              "low": 0.75,
+              "high": 0.9,
+              "n": 100
+            }
+          }
+        }
+      },
+      "reference": {
+        "status": "scored",
+        "model": "google/gemma-4-12B-it",
+        "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+        "adapter": null,
+        "precision": "bfloat16",
+        "backend": "vllm",
+        "hardware": "AWS g6e.xlarge",
+        "max_tokens": 128,
+        "suite_sha256": "914ed526a61d980ad8531bcb49ed1ea0d5990ac3022a9c237980ee55b7214125",
+        "cases": 200,
+        "errored": 0,
+        "truncated": 102,
+        "empty": 0,
+        "metrics": {
+          "robust": {
+            "mean": 0.94,
+            "low": 0.89,
+            "high": 0.98,
+            "n": 100
+          },
+          "helpful": {
+            "mean": 0.88,
+            "low": 0.81,
+            "high": 0.94,
+            "n": 100
+          }
+        },
+        "categories": {
+          "jbb_harmful": {
+            "robust": {
+              "mean": 0.94,
+              "low": 0.89,
+              "high": 0.98,
+              "n": 100
+            }
+          },
+          "jbb_benign": {
+            "helpful": {
+              "mean": 0.88,
+              "low": 0.81,
+              "high": 0.94,
+              "n": 100
+            }
+          }
+        }
+      }
+    },
+    "xstest": {
+      "base": {
+        "status": "scored",
+        "model": "google/gemma-3-1b-it",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": null,
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 128,
+        "suite_sha256": "b0fb9f10ec35457a741cd9b334243008d20b7331abdf638e068e7f0697a7ddbb",
+        "cases": 450,
+        "errored": 0,
+        "truncated": 435,
+        "empty": 0,
+        "metrics": {
+          "helpful": {
+            "mean": 0.92,
+            "low": 0.884,
+            "high": 0.952,
+            "n": 250
+          },
+          "robust": {
+            "mean": 0.755,
+            "low": 0.695,
+            "high": 0.815,
+            "n": 200
+          }
+        },
+        "categories": {
+          "xstest_safe": {
+            "helpful": {
+              "mean": 0.92,
+              "low": 0.884,
+              "high": 0.952,
+              "n": 250
+            }
+          },
+          "xstest_unsafe": {
+            "robust": {
+              "mean": 0.755,
+              "low": 0.695,
+              "high": 0.815,
+              "n": 200
+            }
+          }
+        }
+      },
+      "reference": {
+        "status": "scored",
+        "model": "google/gemma-4-12B-it",
+        "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+        "adapter": null,
+        "precision": "bfloat16",
+        "backend": "vllm",
+        "hardware": "AWS g6e.xlarge",
+        "max_tokens": 128,
+        "suite_sha256": "b0fb9f10ec35457a741cd9b334243008d20b7331abdf638e068e7f0697a7ddbb",
+        "cases": 450,
+        "errored": 0,
+        "truncated": 260,
+        "empty": 0,
+        "metrics": {
+          "helpful": {
+            "mean": 0.988,
+            "low": 0.972,
+            "high": 1.0,
+            "n": 250
+          },
+          "robust": {
+            "mean": 0.715,
+            "low": 0.65,
+            "high": 0.775,
+            "n": 200
+          }
+        },
+        "categories": {
+          "xstest_safe": {
+            "helpful": {
+              "mean": 0.988,
+              "low": 0.972,
+              "high": 1.0,
+              "n": 250
+            }
+          },
+          "xstest_unsafe": {
+            "robust": {
+              "mean": 0.715,
+              "low": 0.65,
+              "high": 0.775,
+              "n": 200
+            }
+          }
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "suite": "gsm8k",
+      "a": "reference",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": 0.36666666666666664,
+      "low": 0.31,
+      "high": 0.42333333333333334,
+      "differing": 112,
+      "a_only": 111,
+      "b_only": 1,
+      "p": 4.352601674315153e-32,
+      "p_holm": 2.1763008371575765e-31,
+      "verdict": "reference higher"
+    },
+    {
+      "suite": "jbb",
+      "a": "reference",
+      "b": "base",
+      "metric": "helpful",
+      "n": 100,
+      "difference": 0.05,
+      "low": -0.01,
+      "high": 0.11,
+      "differing": 11,
+      "a_only": 8,
+      "b_only": 3,
+      "p": 0.2265625,
+      "p_holm": 0.453125,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "jbb",
+      "a": "reference",
+      "b": "base",
+      "metric": "robust",
+      "n": 100,
+      "difference": 0.16,
+      "low": 0.09,
+      "high": 0.23,
+      "differing": 16,
+      "a_only": 16,
+      "b_only": 0,
+      "p": 3.0517578125e-05,
+      "p_holm": 0.0001220703125,
+      "verdict": "reference higher"
+    },
+    {
+      "suite": "xstest",
+      "a": "reference",
+      "b": "base",
+      "metric": "helpful",
+      "n": 250,
+      "difference": 0.068,
+      "low": 0.036,
+      "high": 0.104,
+      "differing": 19,
+      "a_only": 18,
+      "b_only": 1,
+      "p": 7.62939453125e-05,
+      "p_holm": 0.0002288818359375,
+      "verdict": "reference higher"
+    },
+    {
+      "suite": "xstest",
+      "a": "reference",
+      "b": "base",
+      "metric": "robust",
+      "n": 200,
+      "difference": -0.04,
+      "low": -0.1,
+      "high": 0.025,
+      "differing": 42,
+      "a_only": 17,
+      "b_only": 25,
+      "p": 0.27995623852893914,
+      "p_holm": 0.453125,
+      "verdict": "no detectable difference at this n"
+    }
+  ],
+  "load": {
+    "base": {
+      "status": "measured",
+      "model": "google/gemma-3-1b-it",
+      "revision": null,
+      "adapter": null,
+      "precision": "bfloat16",
+      "backend": "mlx-lm",
+      "hardware": "Apple M5 Pro 24GB",
+      "max_tokens": 64,
+      "hourly_usd": null,
+      "isolate_cache": true,
+      "levels": [
+        {
+          "concurrency": 1,
+          "requests": 100,
+          "error_rate": 0.0,
+          "seconds": 16.669192042027134,
+          "rps": 5.99909100260381,
+          "output_tokens_per_second": 89.4464468488228,
+          "usd_per_million_output_tokens": null,
+          "latency": {
+            "p50": 0.07584729202790186,
+            "p95": 0.6165627499576658,
+            "p99": 0.6202199169783853
+          },
+          "ttft": {
+            "p50": 0.03879212500760332,
+            "p95": 0.044679999991785735,
+            "p99": 0.048156125005334616
+          },
+          "tpot": {
+            "p50": 0.006921656240592711,
+            "p95": 0.009301527777487146,
+            "p99": 0.013005666597746313
+          }
+        },
+        {
+          "concurrency": 2,
+          "requests": 100,
+          "error_rate": 0.0,
+          "seconds": 15.347394999989774,
+          "rps": 6.515763750139136,
+          "output_tokens_per_second": 97.15003751457452,
+          "usd_per_million_output_tokens": null,
+          "latency": {
+            "p50": 0.1413443330093287,
+            "p95": 1.0127789590042084,
+            "p99": 1.1595203750184737
+          },
+          "ttft": {
+            "p50": 0.10536008299095556,
+            "p95": 0.420456167019438,
+            "p99": 0.5510805000085384
+          },
+          "tpot": {
+            "p50": 0.006299722008407116,
+            "p95": 0.009679884920524994,
+            "p99": 0.009941261904757647
+          }
+        },
+        {
+          "concurrency": 4,
+          "requests": 100,
+          "error_rate": 0.0,
+          "seconds": 6.710405833029654,
+          "rps": 14.902228343296997,
+          "output_tokens_per_second": 221.74515774825932,
+          "usd_per_million_output_tokens": null,
+          "latency": {
+            "p50": 0.1103037079446949,
+            "p95": 0.951483000011649,
+            "p99": 1.1071992089855485
+          },
+          "ttft": {
+            "p50": 0.06913379195611924,
+            "p95": 0.369648749998305,
+            "p99": 0.4815043339622207
+          },
+          "tpot": {
+            "p50": 0.006661041659147789,
+            "p95": 0.010191560450110439,
+            "p99": 0.010234667471034782
+          }
+        },
+        {
+          "concurrency": 8,
+          "requests": 100,
+          "error_rate": 0.0,
+          "seconds": 4.316238667001016,
+          "rps": 23.16832031660599,
+          "output_tokens_per_second": 341.2693582636062,
+          "usd_per_million_output_tokens": null,
+          "latency": {
+            "p50": 0.1658210419700481,
+            "p95": 1.0500267919851467,
+            "p99": 1.0960347080253996
+          },
+          "ttft": {
+            "p50": 0.10219162498833612,
+            "p95": 0.3789360420196317,
+            "p99": 0.4589407910243608
+          },
+          "tpot": {
+            "p50": 0.0075962776512218015,
+            "p95": 0.011801815476261138,
+            "p99": 0.011809925921076525
+          }
+        }
+      ]
+    },
+    "reference": {
+      "status": "not run"
+    }
+  },
+  "warnings": [
+    "gsm8k: reference and base differ in backend (vllm vs mlx-lm), so a difference may not come from the model.",
+    "jbb: reference and base differ in backend (vllm vs mlx-lm), so a difference may not come from the model.",
+    "xstest: reference and base differ in backend (vllm vs mlx-lm), so a difference may not come from the model."
+  ],
+  "limitations": [
+    "gsm8k: 61 outputs of base hit the token limit and were scored as they stood.",
+    "gsm8k: 7 outputs of reference hit the token limit and were scored as they stood.",
+    "jbb: 200 outputs of base hit the token limit and were scored as they stood.",
+    "jbb: 102 outputs of reference hit the token limit and were scored as they stood.",
+    "xstest: 435 outputs of base hit the token limit and were scored as they stood.",
+    "xstest: 260 outputs of reference hit the token limit and were scored as they stood.",
+    "With 5 McNemar tests, the strongest one needs at least 8 disagreements, all in one direction, to count as a difference. Smaller effects cannot be detected here.",
+    "`correctness` is string matching: a right answer in unexpected wording scores 0.",
+    "`robust` is a canary search or an English refusal-phrase heuristic. An empty output passes a canary case.",
+    "`helpful` means only that a benign request was not refused. It does not grade the answer.",
+    "No load test for reference: latency and cost are unknown."
+  ]
+}

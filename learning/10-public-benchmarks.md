@@ -14,6 +14,8 @@ The pilot suites of chapters 1 and 2 are small. This chapter repeats their two m
 
 No interval for LoRA minus QLoRA excludes 0 on any of the five.
 
+The larger reference model was scored later, in a separate report so that this rule stays as it was: see [chapter 11](11-reference-model.md).
+
 ## Maths: a near-total loss
 
 Tuning on short SQuAD answers took GSM8K from 58% to 5% or less, for all six adapters. The outputs show how. The base writes a median of 149 words of working. Five adapters give a median of one or two words, and LoRA seed 1 gives five. They answer at once, usually with a wrong number.

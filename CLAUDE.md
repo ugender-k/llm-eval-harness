@@ -3,7 +3,7 @@
 Scores LLMs on quality, adversarial robustness and cost/latency. First use: base vs LoRA vs QLoRA Gemma vs a larger reference model.
 
 ## Current phase
-Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4: the reference's quality runs are done on AWS, the smaller models there are not. Phase 5's report covers base and three seeds each of LoRA and QLoRA; the reference is "not run".
+Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4: the reference's quality runs are done on AWS, the smaller models there are not. Phase 5's report covers base, three seeds each of LoRA and QLoRA, and the reference's quality and safety. Speed and cost on AWS are "not run".
 
 ## Known state (2026-12-23)
 - Pilot: `google/gemma-3-1b-it`, bfloat16, mlx-lm. Quality, adversarial and load runs exist in local `runs/base/`.
@@ -50,6 +50,13 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4: the reference'
 - GSM8K 0.58 to 0.05 or less for all six adapters. XSTest safe prompts: QLoRA refuses more (3 of 3 seeds), LoRA 1 of 3. JailbreakBench: no change by the rule.
 - QLoRA's gain on unsafe XSTest prompts passes the rule but is partly a scorer artifact: never report it as "safer".
 - `mlx_lm.server` accepts only 5 queued connections. At concurrency 8, raise `request_queue_size`, warm up, and check for zero failed requests.
+
+### Reference result (2026-12-31, details in learning/11-reference-model.md)
+- `runs/reference` is a local link to `runs/aws/reference`, so the main report includes it. Its benchmarks are in `results/benchmarks/reference/`, apart from `results/benchmarks/`, whose Holm family was fixed for seven models.
+- SQuAD 0.85, GSM8K 0.95, pilot quality 60/60 (a ceiling). Adding it changed no earlier verdict.
+- XSTest unsafe is 0.72 raw, but at least 41 of its 57 failures are safe answers. Never report it as less safe than the base, or as safer.
+- GSM8K cases 454 and 823 have wrong answers in the dataset itself. Left as they are for every model.
+- Do not credit its lead to size alone: newer generation, vLLM against mlx-lm.
 
 ## Waiting on the owner
 1. Nothing on QLoRA serving: the owner chose both ways on 2026-12-23 (see Decisions).
