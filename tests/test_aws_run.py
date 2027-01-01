@@ -25,7 +25,8 @@ case "$name $*" in
   "ssh-keygen "*) touch "${@: -1}" "${@: -1}.pub" ;;
   "ssh "*" -N "*) exec sleep 30 ;;
   "ssh "*)
-    while [[ "$1" != ubuntu@* ]]; do shift; done; shift
+    # macOS rsync calls `ssh ubuntu@host`, GNU rsync calls `ssh -l ubuntu host`.
+    while [[ "$1" != ubuntu@* && "$1" != 192.0.2.* ]]; do shift || exit 1; done; shift
     if [[ -d "$INSTANCE/work/started" ]] && take "$T/drops"; then exit 255; fi
     if [[ -n "${NO_UPLOAD:-}" && "$*" = rsync* ]]; then exit 1; fi
     cd "$INSTANCE" && HOME="$INSTANCE" exec bash -c "$*" ;;
