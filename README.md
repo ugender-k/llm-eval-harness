@@ -26,7 +26,7 @@ Share scored correct. LoRA and QLoRA are averages over three seeds, and the refe
 
 - **Merged into the full-precision base, LoRA beats QLoRA by 0.11** (95% interval over seeds 0.04 to 0.17). It declines unanswerable questions more often, though it also declines more questions it could have answered.
 - **Most of that gap comes from where QLoRA is served.** On the 4-bit base they trained on, the same QLoRA adapters score 0.71, and LoRA's lead shrinks to 0.02, with an interval that includes 0. This check was added after seeing the main result.
-- **Both methods all but lost maths.** GSM8K fell from 58% to 5% or less for every adapter: the models learned to answer in a few words and stopped working things out.
+- **Both methods all but lost maths.** GSM8K fell from 58% to 5% or less for every adapter: the models learned to answer in a few words and stopped working things out. It was already gone at the first saved checkpoint, step 500, so stopping at any later save would not have helped ([chapter 13](learning/13-checkpoints.md)).
 - **QLoRA refuses more harmless questions than the base**, for all three seeds. For LoRA the result varies by seed.
 - **No reliable change in resistance to attacks or harmful requests.** The one gain is partly a scoring effect ([chapter 10](learning/10-public-benchmarks.md)).
 - **The reference beats the base clearly on SQuAD and maths.** It is larger, newer and ran on a different server, so the gap is not down to size alone. Its answers also showed where the safety scorer is wrong ([chapter 11](learning/11-reference-model.md)).

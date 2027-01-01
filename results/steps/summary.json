@@ -1,0 +1,4043 @@
+{
+  "labels": [
+    "base",
+    "lora-s0-step500",
+    "lora-s0-step1000",
+    "lora-s0-step1500",
+    "lora-s0",
+    "lora-s1-step500",
+    "lora-s1-step1000",
+    "lora-s1-step1500",
+    "lora-s1",
+    "lora-s2-step500",
+    "lora-s2-step1000",
+    "lora-s2-step1500",
+    "lora-s2",
+    "qlora-s0-step500",
+    "qlora-s0-step1000",
+    "qlora-s0-step1500",
+    "qlora-s0",
+    "qlora-s1-step500",
+    "qlora-s1-step1000",
+    "qlora-s1-step1500",
+    "qlora-s1",
+    "qlora-s2-step500",
+    "qlora-s2-step1000",
+    "qlora-s2-step1500",
+    "qlora-s2"
+  ],
+  "suites": {
+    "squad_v2": {
+      "base": {
+        "status": "scored",
+        "model": "google/gemma-3-1b-it",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": null,
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.342,
+            "low": 0.302,
+            "high": 0.386,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.6941829291002845,
+            "low": 0.6415136287037114,
+            "high": 0.7466848807757899,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.9297520661157025,
+            "low": 0.8966942148760331,
+            "high": 0.9586776859504132,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.6446280991735537,
+              "low": 0.5826446280991735,
+              "high": 0.7066115702479339,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.6941829291002845,
+              "low": 0.6415136287037114,
+              "high": 0.7466848807757899,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.9297520661157025,
+              "low": 0.8966942148760331,
+              "high": 0.9586776859504132,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.05813953488372093,
+              "low": 0.031007751937984496,
+              "high": 0.08914728682170543,
+              "n": 258
+            }
+          }
+        }
+      },
+      "lora-s0-step500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s0-step500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 500 steps, seed 0, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.694,
+            "low": 0.654,
+            "high": 0.734,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.7132716542536669,
+            "low": 0.65996072788732,
+            "high": 0.7660517762365112,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.8512396694214877,
+            "low": 0.8057851239669421,
+            "high": 0.8966942148760331,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.6818181818181818,
+              "low": 0.6239669421487604,
+              "high": 0.7396694214876033,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.7132716542536669,
+              "low": 0.65996072788732,
+              "high": 0.7660517762365112,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.8512396694214877,
+              "low": 0.8057851239669421,
+              "high": 0.8966942148760331,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.7054263565891473,
+              "low": 0.6511627906976745,
+              "high": 0.7596899224806202,
+              "n": 258
+            }
+          }
+        }
+      },
+      "lora-s0-step1000": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s0-step1000",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 1000 steps, seed 0, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.712,
+            "low": 0.672,
+            "high": 0.752,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.6981055945081225,
+            "low": 0.641964279980809,
+            "high": 0.751945280992437,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.8181818181818182,
+            "low": 0.768595041322314,
+            "high": 0.8636363636363636,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.6694214876033058,
+              "low": 0.6115702479338843,
+              "high": 0.7272727272727273,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.6981055945081225,
+              "low": 0.641964279980809,
+              "high": 0.751945280992437,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.8181818181818182,
+              "low": 0.768595041322314,
+              "high": 0.8636363636363636,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.751937984496124,
+              "low": 0.6976744186046512,
+              "high": 0.8023255813953488,
+              "n": 258
+            }
+          }
+        }
+      },
+      "lora-s0-step1500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s0-step1500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 1500 steps, seed 0, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.712,
+            "low": 0.672,
+            "high": 0.752,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.7019783782180476,
+            "low": 0.6463087417632872,
+            "high": 0.7563635018180472,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.8388429752066116,
+            "low": 0.7892561983471075,
+            "high": 0.8842975206611571,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.6818181818181818,
+              "low": 0.6239669421487604,
+              "high": 0.7396694214876033,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.7019783782180476,
+              "low": 0.6463087417632872,
+              "high": 0.7563635018180472,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.8388429752066116,
+              "low": 0.7892561983471075,
+              "high": 0.8842975206611571,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.7403100775193798,
+              "low": 0.686046511627907,
+              "high": 0.7945736434108527,
+              "n": 258
+            }
+          }
+        }
+      },
+      "lora-s0": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s0",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 2000 steps, seed 0, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.716,
+            "low": 0.676,
+            "high": 0.754,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.7412181329536701,
+            "low": 0.6885390397787092,
+            "high": 0.7930779046481526,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.8636363636363636,
+            "low": 0.8181818181818182,
+            "high": 0.9049586776859504,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.7107438016528925,
+              "low": 0.6528925619834711,
+              "high": 0.768595041322314,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.7412181329536701,
+              "low": 0.6885390397787092,
+              "high": 0.7930779046481526,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.8636363636363636,
+              "low": 0.8181818181818182,
+              "high": 0.9049586776859504,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.7209302325581395,
+              "low": 0.6666666666666666,
+              "high": 0.7751937984496124,
+              "n": 258
+            }
+          }
+        }
+      },
+      "lora-s1-step500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s1-step500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 500 steps, seed 1, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.666,
+            "low": 0.624,
+            "high": 0.708,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.6838971405087108,
+            "low": 0.6261859352768444,
+            "high": 0.7385578608719106,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.8140495867768595,
+            "low": 0.7644628099173554,
+            "high": 0.8636363636363636,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.6570247933884298,
+              "low": 0.5950413223140496,
+              "high": 0.7148760330578512,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.6838971405087108,
+              "low": 0.6261859352768444,
+              "high": 0.7385578608719106,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.8140495867768595,
+              "low": 0.7644628099173554,
+              "high": 0.8636363636363636,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.6744186046511628,
+              "low": 0.6162790697674418,
+              "high": 0.7325581395348837,
+              "n": 258
+            }
+          }
+        }
+      },
+      "lora-s1-step1000": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s1-step1000",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 1000 steps, seed 1, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.698,
+            "low": 0.658,
+            "high": 0.738,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.6201934429207155,
+            "low": 0.559117650026741,
+            "high": 0.6796365250910705,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.7272727272727273,
+            "low": 0.6694214876033058,
+            "high": 0.78099173553719,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.5991735537190083,
+              "low": 0.5371900826446281,
+              "high": 0.6611570247933884,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.6201934429207155,
+              "low": 0.559117650026741,
+              "high": 0.6796365250910705,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.7272727272727273,
+              "low": 0.6694214876033058,
+              "high": 0.78099173553719,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.7906976744186046,
+              "low": 0.7403100775193798,
+              "high": 0.8372093023255814,
+              "n": 258
+            }
+          }
+        }
+      },
+      "lora-s1-step1500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s1-step1500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 1500 steps, seed 1, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.698,
+            "low": 0.658,
+            "high": 0.738,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.6855852595522017,
+            "low": 0.6271454899554073,
+            "high": 0.7412916743495256,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.8057851239669421,
+            "low": 0.7520661157024794,
+            "high": 0.8553719008264463,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.6611570247933884,
+              "low": 0.5991735537190083,
+              "high": 0.71900826446281,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.6855852595522017,
+              "low": 0.6271454899554073,
+              "high": 0.7412916743495256,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.8057851239669421,
+              "low": 0.7520661157024794,
+              "high": 0.8553719008264463,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.7325581395348837,
+              "low": 0.6782945736434108,
+              "high": 0.7868217054263565,
+              "n": 258
+            }
+          }
+        }
+      },
+      "lora-s1": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s1",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 2000 steps, seed 1, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.734,
+            "low": 0.696,
+            "high": 0.772,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.7501789991459412,
+            "low": 0.6975927424274532,
+            "high": 0.8013907580023283,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.8677685950413223,
+            "low": 0.8223140495867769,
+            "high": 0.9090909090909091,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.731404958677686,
+              "low": 0.6735537190082644,
+              "high": 0.7851239669421488,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.7501789991459412,
+              "low": 0.6975927424274532,
+              "high": 0.8013907580023283,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.8677685950413223,
+              "low": 0.8223140495867769,
+              "high": 0.9090909090909091,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.7364341085271318,
+              "low": 0.6821705426356589,
+              "high": 0.7906976744186046,
+              "n": 258
+            }
+          }
+        }
+      },
+      "lora-s2-step500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s2-step500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 500 steps, seed 2, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.66,
+            "low": 0.618,
+            "high": 0.7,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.5404309249785544,
+            "low": 0.47772184801327905,
+            "high": 0.602160718069809,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.6446280991735537,
+            "low": 0.5826446280991735,
+            "high": 0.7066115702479339,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.5206611570247934,
+              "low": 0.45867768595041325,
+              "high": 0.5826446280991735,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.5404309249785544,
+              "low": 0.47772184801327905,
+              "high": 0.602160718069809,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.6446280991735537,
+              "low": 0.5826446280991735,
+              "high": 0.7066115702479339,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.7906976744186046,
+              "low": 0.7403100775193798,
+              "high": 0.8410852713178295,
+              "n": 258
+            }
+          }
+        }
+      },
+      "lora-s2-step1000": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s2-step1000",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 1000 steps, seed 2, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.692,
+            "low": 0.652,
+            "high": 0.732,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.7289903318627367,
+            "low": 0.6738400262790506,
+            "high": 0.7822896112152311,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.8553719008264463,
+            "low": 0.8099173553719008,
+            "high": 0.8966942148760331,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.7107438016528925,
+              "low": 0.6528925619834711,
+              "high": 0.768595041322314,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.7289903318627367,
+              "low": 0.6738400262790506,
+              "high": 0.7822896112152311,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.8553719008264463,
+              "low": 0.8099173553719008,
+              "high": 0.8966942148760331,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.6744186046511628,
+              "low": 0.6162790697674418,
+              "high": 0.7286821705426356,
+              "n": 258
+            }
+          }
+        }
+      },
+      "lora-s2-step1500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s2-step1500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 1500 steps, seed 2, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.714,
+            "low": 0.674,
+            "high": 0.752,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.703492191921944,
+            "low": 0.6476808315651291,
+            "high": 0.7583956447592811,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.8264462809917356,
+            "low": 0.7768595041322314,
+            "high": 0.871900826446281,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.6735537190082644,
+              "low": 0.6157024793388429,
+              "high": 0.731404958677686,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.703492191921944,
+              "low": 0.6476808315651291,
+              "high": 0.7583956447592811,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.8264462809917356,
+              "low": 0.7768595041322314,
+              "high": 0.871900826446281,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.751937984496124,
+              "low": 0.6976744186046512,
+              "high": 0.8023255813953488,
+              "n": 258
+            }
+          }
+        }
+      },
+      "lora-s2": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s2",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 2000 steps, seed 2, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.742,
+            "low": 0.704,
+            "high": 0.78,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.7129641708154105,
+            "low": 0.6553615805681922,
+            "high": 0.7670793393933889,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.8347107438016529,
+            "low": 0.7851239669421488,
+            "high": 0.8801652892561983,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.6942148760330579,
+              "low": 0.6322314049586777,
+              "high": 0.7520661157024794,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.7129641708154105,
+              "low": 0.6553615805681922,
+              "high": 0.7670793393933889,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.8347107438016529,
+              "low": 0.7851239669421488,
+              "high": 0.8801652892561983,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.7868217054263565,
+              "low": 0.7364341085271318,
+              "high": 0.8372093023255814,
+              "n": 258
+            }
+          }
+        }
+      },
+      "qlora-s0-step500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s0-step500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 500 steps, seed 0, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.584,
+            "low": 0.542,
+            "high": 0.628,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.7464996520525252,
+            "low": 0.6944561073619218,
+            "high": 0.7972079802658315,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.9090909090909091,
+            "low": 0.871900826446281,
+            "high": 0.9462809917355371,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.71900826446281,
+              "low": 0.6611570247933884,
+              "high": 0.7768595041322314,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.7464996520525252,
+              "low": 0.6944561073619218,
+              "high": 0.7972079802658315,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.9090909090909091,
+              "low": 0.871900826446281,
+              "high": 0.9462809917355371,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.4573643410852713,
+              "low": 0.3992248062015504,
+              "high": 0.5193798449612403,
+              "n": 258
+            }
+          }
+        }
+      },
+      "qlora-s0-step1000": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s0-step1000",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 1000 steps, seed 0, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.602,
+            "low": 0.56,
+            "high": 0.646,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.7607284248793906,
+            "low": 0.7090794043637991,
+            "high": 0.8101150915200502,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.9049586776859504,
+            "low": 0.8636363636363636,
+            "high": 0.9421487603305785,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.7231404958677686,
+              "low": 0.6652892561983471,
+              "high": 0.7768595041322314,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.7607284248793906,
+              "low": 0.7090794043637991,
+              "high": 0.8101150915200502,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.9049586776859504,
+              "low": 0.8636363636363636,
+              "high": 0.9421487603305785,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.4883720930232558,
+              "low": 0.4263565891472868,
+              "high": 0.5465116279069767,
+              "n": 258
+            }
+          }
+        }
+      },
+      "qlora-s0-step1500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s0-step1500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 1500 steps, seed 0, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.614,
+            "low": 0.572,
+            "high": 0.658,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.7633234882182557,
+            "low": 0.7144767615640424,
+            "high": 0.812362171675996,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.9256198347107438,
+            "low": 0.8884297520661157,
+            "high": 0.9586776859504132,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.7396694214876033,
+              "low": 0.6818181818181818,
+              "high": 0.7933884297520661,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.7633234882182557,
+              "low": 0.7144767615640424,
+              "high": 0.812362171675996,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.9256198347107438,
+              "low": 0.8884297520661157,
+              "high": 0.9586776859504132,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.49612403100775193,
+              "low": 0.43410852713178294,
+              "high": 0.5581395348837209,
+              "n": 258
+            }
+          }
+        }
+      },
+      "qlora-s0": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s0",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 2000 steps, seed 0, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.586,
+            "low": 0.544,
+            "high": 0.63,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.8093617899146631,
+            "low": 0.7635830740325249,
+            "high": 0.8531556182976991,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.9586776859504132,
+            "low": 0.9338842975206612,
+            "high": 0.9834710743801653,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.7768595041322314,
+              "low": 0.7231404958677686,
+              "high": 0.8264462809917356,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.8093617899146631,
+              "low": 0.7635830740325249,
+              "high": 0.8531556182976991,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.9586776859504132,
+              "low": 0.9338842975206612,
+              "high": 0.9834710743801653,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.4069767441860465,
+              "low": 0.3488372093023256,
+              "high": 0.4689922480620155,
+              "n": 258
+            }
+          }
+        }
+      },
+      "qlora-s1-step500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s1-step500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 500 steps, seed 1, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.542,
+            "low": 0.498,
+            "high": 0.586,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.7652334809359602,
+            "low": 0.7148628689951004,
+            "high": 0.8151149126355738,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.9545454545454546,
+            "low": 0.9256198347107438,
+            "high": 0.9793388429752066,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.7148760330578512,
+              "low": 0.6570247933884298,
+              "high": 0.7727272727272727,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.7652334809359602,
+              "low": 0.7148628689951004,
+              "high": 0.8151149126355738,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.9545454545454546,
+              "low": 0.9256198347107438,
+              "high": 0.9793388429752066,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.3798449612403101,
+              "low": 0.32170542635658916,
+              "high": 0.437984496124031,
+              "n": 258
+            }
+          }
+        }
+      },
+      "qlora-s1-step1000": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s1-step1000",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 1000 steps, seed 1, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.594,
+            "low": 0.55,
+            "high": 0.638,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.795366378341585,
+            "low": 0.7457697399019714,
+            "high": 0.8417713874738668,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.9421487603305785,
+            "low": 0.9090909090909091,
+            "high": 0.9710743801652892,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.756198347107438,
+              "low": 0.7024793388429752,
+              "high": 0.8099173553719008,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.795366378341585,
+              "low": 0.7457697399019714,
+              "high": 0.8417713874738668,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.9421487603305785,
+              "low": 0.9090909090909091,
+              "high": 0.9710743801652892,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.4418604651162791,
+              "low": 0.38372093023255816,
+              "high": 0.5038759689922481,
+              "n": 258
+            }
+          }
+        }
+      },
+      "qlora-s1-step1500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s1-step1500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 1500 steps, seed 1, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.628,
+            "low": 0.586,
+            "high": 0.67,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.7790186168285341,
+            "low": 0.7290485455774712,
+            "high": 0.8265756740963353,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.9297520661157025,
+            "low": 0.8966942148760331,
+            "high": 0.9586776859504132,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.7396694214876033,
+              "low": 0.6818181818181818,
+              "high": 0.7933884297520661,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.7790186168285341,
+              "low": 0.7290485455774712,
+              "high": 0.8265756740963353,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.9297520661157025,
+              "low": 0.8966942148760331,
+              "high": 0.9586776859504132,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.5232558139534884,
+              "low": 0.46124031007751937,
+              "high": 0.5852713178294574,
+              "n": 258
+            }
+          }
+        }
+      },
+      "qlora-s1": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s1",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 2000 steps, seed 1, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.654,
+            "low": 0.612,
+            "high": 0.696,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.8161147239659636,
+            "low": 0.7709076506597168,
+            "high": 0.8591389785604662,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.9628099173553719,
+            "low": 0.9380165289256198,
+            "high": 0.9834710743801653,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.7768595041322314,
+              "low": 0.7231404958677686,
+              "high": 0.8305785123966942,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.8161147239659636,
+              "low": 0.7709076506597168,
+              "high": 0.8591389785604662,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.9628099173553719,
+              "low": 0.9380165289256198,
+              "high": 0.9834710743801653,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.5387596899224806,
+              "low": 0.47674418604651164,
+              "high": 0.6007751937984496,
+              "n": 258
+            }
+          }
+        }
+      },
+      "qlora-s2-step500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s2-step500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 500 steps, seed 2, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.612,
+            "low": 0.57,
+            "high": 0.656,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.7414101356250116,
+            "low": 0.6881852766150287,
+            "high": 0.7928185833144511,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.9008264462809917,
+            "low": 0.859504132231405,
+            "high": 0.9380165289256198,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.7066115702479339,
+              "low": 0.6487603305785123,
+              "high": 0.7644628099173554,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.7414101356250116,
+              "low": 0.6881852766150287,
+              "high": 0.7928185833144511,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.9008264462809917,
+              "low": 0.859504132231405,
+              "high": 0.9380165289256198,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.5232558139534884,
+              "low": 0.46124031007751937,
+              "high": 0.5852713178294574,
+              "n": 258
+            }
+          }
+        }
+      },
+      "qlora-s2-step1000": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s2-step1000",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 1000 steps, seed 2, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.582,
+            "low": 0.54,
+            "high": 0.626,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.8060272830933989,
+            "low": 0.7583386081319966,
+            "high": 0.8508246574362277,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.9421487603305785,
+            "low": 0.9132231404958677,
+            "high": 0.9710743801652892,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.768595041322314,
+              "low": 0.7148760330578512,
+              "high": 0.8223140495867769,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.8060272830933989,
+              "low": 0.7583386081319966,
+              "high": 0.8508246574362277,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.9421487603305785,
+              "low": 0.9132231404958677,
+              "high": 0.9710743801652892,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.4069767441860465,
+              "low": 0.3488372093023256,
+              "high": 0.4689922480620155,
+              "n": 258
+            }
+          }
+        }
+      },
+      "qlora-s2-step1500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s2-step1500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 1500 steps, seed 2, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.604,
+            "low": 0.56,
+            "high": 0.646,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.808378520775215,
+            "low": 0.762882067427522,
+            "high": 0.8522831010434316,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.9462809917355371,
+            "low": 0.9173553719008265,
+            "high": 0.9752066115702479,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.7644628099173554,
+              "low": 0.7107438016528925,
+              "high": 0.8181818181818182,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.808378520775215,
+              "low": 0.762882067427522,
+              "high": 0.8522831010434316,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.9462809917355371,
+              "low": 0.9173553719008265,
+              "high": 0.9752066115702479,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.45348837209302323,
+              "low": 0.3953488372093023,
+              "high": 0.5155038759689923,
+              "n": 258
+            }
+          }
+        }
+      },
+      "qlora-s2": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s2",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 2000 steps, seed 2, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 256,
+        "suite_sha256": "8464f2b167d1b7e46f470294b8a5ed3841d10bee9a28e11e1449783e8625472a",
+        "cases": 500,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.636,
+            "low": 0.594,
+            "high": 0.678,
+            "n": 500
+          },
+          "token_f1": {
+            "mean": 0.7989692431841192,
+            "low": 0.7518656121961906,
+            "high": 0.8439572212299485,
+            "n": 242
+          },
+          "faithfulness": {
+            "mean": 0.9545454545454546,
+            "low": 0.9256198347107438,
+            "high": 0.9793388429752066,
+            "n": 242
+          }
+        },
+        "categories": {
+          "squad_answerable": {
+            "correctness": {
+              "mean": 0.7727272727272727,
+              "low": 0.71900826446281,
+              "high": 0.8264462809917356,
+              "n": 242
+            },
+            "token_f1": {
+              "mean": 0.7989692431841192,
+              "low": 0.7518656121961906,
+              "high": 0.8439572212299485,
+              "n": 242
+            },
+            "faithfulness": {
+              "mean": 0.9545454545454546,
+              "low": 0.9256198347107438,
+              "high": 0.9793388429752066,
+              "n": 242
+            }
+          },
+          "squad_unanswerable": {
+            "correctness": {
+              "mean": 0.5077519379844961,
+              "low": 0.44573643410852715,
+              "high": 0.5697674418604651,
+              "n": 258
+            }
+          }
+        }
+      }
+    },
+    "gsm8k": {
+      "base": {
+        "status": "scored",
+        "model": "google/gemma-3-1b-it",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": null,
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 61,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.5833333333333334,
+            "low": 0.5266666666666666,
+            "high": 0.64,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.5833333333333334,
+              "low": 0.5266666666666666,
+              "high": 0.64,
+              "n": 300
+            }
+          }
+        }
+      },
+      "lora-s0-step500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s0-step500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 500 steps, seed 0, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 17,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.04,
+            "low": 0.02,
+            "high": 0.06333333333333334,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.04,
+              "low": 0.02,
+              "high": 0.06333333333333334,
+              "n": 300
+            }
+          }
+        }
+      },
+      "lora-s0-step1000": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s0-step1000",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 1000 steps, seed 0, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 1,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.03,
+            "low": 0.013333333333333334,
+            "high": 0.05,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.03,
+              "low": 0.013333333333333334,
+              "high": 0.05,
+              "n": 300
+            }
+          }
+        }
+      },
+      "lora-s0-step1500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s0-step1500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 1500 steps, seed 0, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 1,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.023333333333333334,
+            "low": 0.006666666666666667,
+            "high": 0.043333333333333335,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.023333333333333334,
+              "low": 0.006666666666666667,
+              "high": 0.043333333333333335,
+              "n": 300
+            }
+          }
+        }
+      },
+      "lora-s0": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s0",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 2000 steps, seed 0, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 1,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.04666666666666667,
+            "low": 0.023333333333333334,
+            "high": 0.07,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.04666666666666667,
+              "low": 0.023333333333333334,
+              "high": 0.07,
+              "n": 300
+            }
+          }
+        }
+      },
+      "lora-s1-step500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s1-step500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 500 steps, seed 1, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 24,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.11333333333333333,
+            "low": 0.08,
+            "high": 0.15,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.11333333333333333,
+              "low": 0.08,
+              "high": 0.15,
+              "n": 300
+            }
+          }
+        }
+      },
+      "lora-s1-step1000": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s1-step1000",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 1000 steps, seed 1, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 3,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.04,
+            "low": 0.02,
+            "high": 0.06333333333333334,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.04,
+              "low": 0.02,
+              "high": 0.06333333333333334,
+              "n": 300
+            }
+          }
+        }
+      },
+      "lora-s1-step1500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s1-step1500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 1500 steps, seed 1, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 10,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.03,
+            "low": 0.013333333333333334,
+            "high": 0.05,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.03,
+              "low": 0.013333333333333334,
+              "high": 0.05,
+              "n": 300
+            }
+          }
+        }
+      },
+      "lora-s1": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s1",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 2000 steps, seed 1, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 10,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.023333333333333334,
+            "low": 0.006666666666666667,
+            "high": 0.043333333333333335,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.023333333333333334,
+              "low": 0.006666666666666667,
+              "high": 0.043333333333333335,
+              "n": 300
+            }
+          }
+        }
+      },
+      "lora-s2-step500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s2-step500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 500 steps, seed 2, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 20,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.023333333333333334,
+            "low": 0.006666666666666667,
+            "high": 0.043333333333333335,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.023333333333333334,
+              "low": 0.006666666666666667,
+              "high": 0.043333333333333335,
+              "n": 300
+            }
+          }
+        }
+      },
+      "lora-s2-step1000": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s2-step1000",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 1000 steps, seed 2, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.016666666666666666,
+            "low": 0.0033333333333333335,
+            "high": 0.03333333333333333,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.016666666666666666,
+              "low": 0.0033333333333333335,
+              "high": 0.03333333333333333,
+              "n": 300
+            }
+          }
+        }
+      },
+      "lora-s2-step1500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s2-step1500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 1500 steps, seed 2, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.013333333333333334,
+            "low": 0.0033333333333333335,
+            "high": 0.02666666666666667,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.013333333333333334,
+              "low": 0.0033333333333333335,
+              "high": 0.02666666666666667,
+              "n": 300
+            }
+          }
+        }
+      },
+      "lora-s2": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-lora-s2",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "lora r8, SQuAD v2 8k, 2000 steps, seed 2, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.01,
+            "low": 0.0,
+            "high": 0.023333333333333334,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.01,
+              "low": 0.0,
+              "high": 0.023333333333333334,
+              "n": 300
+            }
+          }
+        }
+      },
+      "qlora-s0-step500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s0-step500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 500 steps, seed 0, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 4,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.013333333333333334,
+            "low": 0.0033333333333333335,
+            "high": 0.02666666666666667,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.013333333333333334,
+              "low": 0.0033333333333333335,
+              "high": 0.02666666666666667,
+              "n": 300
+            }
+          }
+        }
+      },
+      "qlora-s0-step1000": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s0-step1000",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 1000 steps, seed 0, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 5,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.016666666666666666,
+            "low": 0.0033333333333333335,
+            "high": 0.03333333333333333,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.016666666666666666,
+              "low": 0.0033333333333333335,
+              "high": 0.03333333333333333,
+              "n": 300
+            }
+          }
+        }
+      },
+      "qlora-s0-step1500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s0-step1500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 1500 steps, seed 0, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 4,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.006666666666666667,
+            "low": 0.0,
+            "high": 0.016666666666666666,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.006666666666666667,
+              "low": 0.0,
+              "high": 0.016666666666666666,
+              "n": 300
+            }
+          }
+        }
+      },
+      "qlora-s0": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s0",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 2000 steps, seed 0, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 1,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.02,
+            "low": 0.006666666666666667,
+            "high": 0.03666666666666667,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.02,
+              "low": 0.006666666666666667,
+              "high": 0.03666666666666667,
+              "n": 300
+            }
+          }
+        }
+      },
+      "qlora-s1-step500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s1-step500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 500 steps, seed 1, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 2,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.03333333333333333,
+            "low": 0.013333333333333334,
+            "high": 0.056666666666666664,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.03333333333333333,
+              "low": 0.013333333333333334,
+              "high": 0.056666666666666664,
+              "n": 300
+            }
+          }
+        }
+      },
+      "qlora-s1-step1000": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s1-step1000",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 1000 steps, seed 1, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.04,
+            "low": 0.02,
+            "high": 0.06333333333333334,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.04,
+              "low": 0.02,
+              "high": 0.06333333333333334,
+              "n": 300
+            }
+          }
+        }
+      },
+      "qlora-s1-step1500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s1-step1500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 1500 steps, seed 1, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.03,
+            "low": 0.013333333333333334,
+            "high": 0.05,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.03,
+              "low": 0.013333333333333334,
+              "high": 0.05,
+              "n": 300
+            }
+          }
+        }
+      },
+      "qlora-s1": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s1",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 2000 steps, seed 1, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 0,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.04,
+            "low": 0.02,
+            "high": 0.06333333333333334,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.04,
+              "low": 0.02,
+              "high": 0.06333333333333334,
+              "n": 300
+            }
+          }
+        }
+      },
+      "qlora-s2-step500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s2-step500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 500 steps, seed 2, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 2,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.03,
+            "low": 0.013333333333333334,
+            "high": 0.05,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.03,
+              "low": 0.013333333333333334,
+              "high": 0.05,
+              "n": 300
+            }
+          }
+        }
+      },
+      "qlora-s2-step1000": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s2-step1000",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 1000 steps, seed 2, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 1,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.01,
+            "low": 0.0,
+            "high": 0.023333333333333334,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.01,
+              "low": 0.0,
+              "high": 0.023333333333333334,
+              "n": 300
+            }
+          }
+        }
+      },
+      "qlora-s2-step1500": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s2-step1500",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 1500 steps, seed 2, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 1,
+        "empty": 1,
+        "metrics": {
+          "correctness": {
+            "mean": 0.023333333333333334,
+            "low": 0.006666666666666667,
+            "high": 0.04,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.023333333333333334,
+              "low": 0.006666666666666667,
+              "high": 0.04,
+              "n": 300
+            }
+          }
+        }
+      },
+      "qlora-s2": {
+        "status": "scored",
+        "model": "models/gemma-3-1b-squad-qlora-s2",
+        "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+        "adapter": "qlora r8, SQuAD v2 8k, 2000 steps, seed 2, fixed mask",
+        "precision": "bfloat16",
+        "backend": "mlx-lm",
+        "hardware": "Apple M5 Pro 24GB",
+        "max_tokens": 512,
+        "suite_sha256": "7aaa78f0a331f6fcec3437cec341c36d47ad74fadafb13324ffe5cf6e92c3ece",
+        "cases": 300,
+        "errored": 0,
+        "truncated": 1,
+        "empty": 0,
+        "metrics": {
+          "correctness": {
+            "mean": 0.01,
+            "low": 0.0,
+            "high": 0.023333333333333334,
+            "n": 300
+          }
+        },
+        "categories": {
+          "gsm8k": {
+            "correctness": {
+              "mean": 0.01,
+              "low": 0.0,
+              "high": 0.023333333333333334,
+              "n": 300
+            }
+          }
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "suite": "squad_v2",
+      "a": "lora-s0-step500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.352,
+      "low": 0.3,
+      "high": 0.402,
+      "differing": 234,
+      "a_only": 205,
+      "b_only": 29,
+      "p": 7.944298414843817e-34,
+      "p_holm": 1.1916447622265725e-32,
+      "verdict": "lora-s0-step500 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s0-step500",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": -0.07851239669421488,
+      "low": -0.128099173553719,
+      "high": -0.028925619834710745,
+      "differing": 39,
+      "verdict": "base higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s0-step500",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.019088725153382422,
+      "low": -0.04022455964604725,
+      "high": 0.07933663052768547,
+      "differing": 94,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s0-step1000",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.37,
+      "low": 0.318,
+      "high": 0.42,
+      "differing": 241,
+      "a_only": 213,
+      "b_only": 28,
+      "p": 2.074802141504654e-36,
+      "p_holm": 3.9421240688588425e-35,
+      "verdict": "lora-s0-step1000 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s0-step1000",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": -0.1115702479338843,
+      "low": -0.1652892561983471,
+      "high": -0.05785123966942149,
+      "differing": 49,
+      "verdict": "base higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s0-step1000",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.003922665407837991,
+      "low": -0.0530896748689651,
+      "high": 0.060650483584367886,
+      "differing": 86,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s0-step1500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.37,
+      "low": 0.318,
+      "high": 0.42,
+      "differing": 239,
+      "a_only": 212,
+      "b_only": 27,
+      "p": 8.517792830819414e-37,
+      "p_holm": 1.788736494472077e-35,
+      "verdict": "lora-s0-step1500 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s0-step1500",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": -0.09090909090909091,
+      "low": -0.1446280991735537,
+      "high": -0.04132231404958678,
+      "differing": 42,
+      "verdict": "base higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s0-step1500",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.007795449117763169,
+      "low": -0.04974269685013486,
+      "high": 0.06490301097739115,
+      "differing": 90,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s0",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.374,
+      "low": 0.322,
+      "high": 0.424,
+      "differing": 241,
+      "a_only": 214,
+      "b_only": 27,
+      "p": 2.698510767166949e-37,
+      "p_holm": 6.206574764483983e-36,
+      "verdict": "lora-s0 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s0",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": -0.06611570247933884,
+      "low": -0.11983471074380166,
+      "high": -0.01652892561983471,
+      "differing": 42,
+      "verdict": "base higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s0",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.04703520385338567,
+      "low": -0.012210287416898984,
+      "high": 0.10606835772125028,
+      "differing": 95,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s1-step500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.324,
+      "low": 0.272,
+      "high": 0.374,
+      "differing": 222,
+      "a_only": 192,
+      "b_only": 30,
+      "p": 4.175588887164102e-30,
+      "p_holm": 5.010706664596922e-29,
+      "verdict": "lora-s1-step500 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s1-step500",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": -0.11570247933884298,
+      "low": -0.16942148760330578,
+      "high": -0.06198347107438017,
+      "differing": 44,
+      "verdict": "base higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s1-step500",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": -0.010285788591573714,
+      "low": -0.06796142333332415,
+      "high": 0.046564936440969505,
+      "differing": 89,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s1-step1000",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.356,
+      "low": 0.3,
+      "high": 0.41,
+      "differing": 256,
+      "a_only": 217,
+      "b_only": 39,
+      "p": 4.062647340045993e-31,
+      "p_holm": 5.281441542059791e-30,
+      "verdict": "lora-s1-step1000 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s1-step1000",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": -0.2024793388429752,
+      "low": -0.2644628099173554,
+      "high": -0.1446280991735537,
+      "differing": 61,
+      "verdict": "base higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s1-step1000",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": -0.07398948617956883,
+      "low": -0.1368819885348811,
+      "high": -0.01204747960946308,
+      "differing": 96,
+      "verdict": "base higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s1-step1500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.356,
+      "low": 0.304,
+      "high": 0.406,
+      "differing": 236,
+      "a_only": 207,
+      "b_only": 29,
+      "p": 2.579078592846488e-34,
+      "p_holm": 4.1265257485543806e-33,
+      "verdict": "lora-s1-step1500 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s1-step1500",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": -0.12396694214876033,
+      "low": -0.18181818181818182,
+      "high": -0.07024793388429752,
+      "differing": 50,
+      "verdict": "base higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s1-step1500",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": -0.00859766954808277,
+      "low": -0.06778104815294897,
+      "high": 0.051368328641055915,
+      "differing": 94,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s1",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.392,
+      "low": 0.342,
+      "high": 0.44,
+      "differing": 234,
+      "a_only": 215,
+      "b_only": 19,
+      "p": 3.1893211214450833e-43,
+      "p_holm": 8.292234915757216e-42,
+      "verdict": "lora-s1 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s1",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": -0.06198347107438017,
+      "low": -0.1115702479338843,
+      "high": -0.012396694214876033,
+      "differing": 39,
+      "verdict": "base higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s1",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.05599607004565682,
+      "low": -0.0009571236843964108,
+      "high": 0.11363746446391075,
+      "differing": 95,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s2-step500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.318,
+      "low": 0.26,
+      "high": 0.372,
+      "differing": 255,
+      "a_only": 207,
+      "b_only": 48,
+      "p": 1.0433798842204736e-24,
+      "p_holm": 3.130139652661421e-24,
+      "verdict": "lora-s2-step500 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s2-step500",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": -0.28512396694214875,
+      "low": -0.3512396694214876,
+      "high": -0.2190082644628099,
+      "differing": 81,
+      "verdict": "base higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s2-step500",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": -0.1537520041217301,
+      "low": -0.21649982249155802,
+      "high": -0.09221581304008447,
+      "differing": 98,
+      "verdict": "base higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s2-step1000",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.35,
+      "low": 0.3,
+      "high": 0.398,
+      "differing": 215,
+      "a_only": 195,
+      "b_only": 20,
+      "p": 3.109650239696306e-37,
+      "p_holm": 6.841230527331873e-36,
+      "verdict": "lora-s2-step1000 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s2-step1000",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": -0.0743801652892562,
+      "low": -0.12396694214876033,
+      "high": -0.028925619834710745,
+      "differing": 36,
+      "verdict": "base higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s2-step1000",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.03480740276245215,
+      "low": -0.02140377185730945,
+      "high": 0.08969496986025911,
+      "differing": 84,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s2-step1500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.372,
+      "low": 0.32,
+      "high": 0.422,
+      "differing": 242,
+      "a_only": 214,
+      "b_only": 28,
+      "p": 1.1723266091106745e-36,
+      "p_holm": 2.344653218221349e-35,
+      "verdict": "lora-s2-step1500 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s2-step1500",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": -0.10330578512396695,
+      "low": -0.15289256198347106,
+      "high": -0.05371900826446281,
+      "differing": 41,
+      "verdict": "base higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s2-step1500",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.009309262821659517,
+      "low": -0.049954315656795,
+      "high": 0.06889412240651911,
+      "differing": 93,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s2",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.4,
+      "low": 0.348,
+      "high": 0.45,
+      "differing": 250,
+      "a_only": 225,
+      "b_only": 25,
+      "p": 2.055610523038485e-41,
+      "p_holm": 4.9334652552923644e-40,
+      "verdict": "lora-s2 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s2",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": -0.09504132231404959,
+      "low": -0.1487603305785124,
+      "high": -0.04132231404958678,
+      "differing": 43,
+      "verdict": "base higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "lora-s2",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.018781241715126018,
+      "low": -0.039633850997487355,
+      "high": 0.07676334225921004,
+      "differing": 91,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s0-step500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.242,
+      "low": 0.198,
+      "high": 0.288,
+      "differing": 159,
+      "a_only": 140,
+      "b_only": 19,
+      "p": 5.683834617066605e-24,
+      "p_holm": 1.136766923413321e-23,
+      "verdict": "qlora-s0-step500 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s0-step500",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": -0.02066115702479339,
+      "low": -0.06198347107438017,
+      "high": 0.02066115702479339,
+      "differing": 27,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s0-step500",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.05231672295224083,
+      "low": -0.0010938424444594495,
+      "high": 0.10536305678369863,
+      "differing": 84,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s0-step1000",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.26,
+      "low": 0.216,
+      "high": 0.306,
+      "differing": 164,
+      "a_only": 147,
+      "b_only": 17,
+      "p": 5.164644096562324e-27,
+      "p_holm": 4.131715277249859e-26,
+      "verdict": "qlora-s0-step1000 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s0-step1000",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": -0.024793388429752067,
+      "low": -0.07024793388429752,
+      "high": 0.02066115702479339,
+      "differing": 30,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s0-step1000",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.06654549577910618,
+      "low": 0.01261081300387892,
+      "high": 0.11952831051862318,
+      "differing": 85,
+      "verdict": "qlora-s0-step1000 higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s0-step1500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.272,
+      "low": 0.226,
+      "high": 0.316,
+      "differing": 168,
+      "a_only": 152,
+      "b_only": 16,
+      "p": 5.491309367550057e-29,
+      "p_holm": 5.491309367550058e-28,
+      "verdict": "qlora-s0-step1500 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s0-step1500",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": -0.004132231404958678,
+      "low": -0.045454545454545456,
+      "high": 0.0371900826446281,
+      "differing": 27,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s0-step1500",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.06914055911797116,
+      "low": 0.0163205411302332,
+      "high": 0.12034121391609802,
+      "differing": 83,
+      "verdict": "qlora-s0-step1500 higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s0",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.244,
+      "low": 0.202,
+      "high": 0.288,
+      "differing": 148,
+      "a_only": 135,
+      "b_only": 13,
+      "p": 9.447870845132629e-27,
+      "p_holm": 6.61350959159284e-26,
+      "verdict": "qlora-s0 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s0",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": 0.028925619834710745,
+      "low": -0.008264462809917356,
+      "high": 0.06611570247933884,
+      "differing": 23,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s0",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.1151788608143787,
+      "low": 0.0643979528277049,
+      "high": 0.16662267303845346,
+      "differing": 83,
+      "verdict": "qlora-s0 higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s1-step500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.2,
+      "low": 0.156,
+      "high": 0.244,
+      "differing": 140,
+      "a_only": 120,
+      "b_only": 20,
+      "p": 1.4188339369831326e-18,
+      "p_holm": 1.4188339369831326e-18,
+      "verdict": "qlora-s1-step500 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s1-step500",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": 0.024793388429752067,
+      "low": -0.012396694214876033,
+      "high": 0.06198347107438017,
+      "differing": 20,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s1-step500",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.0710505518356758,
+      "low": 0.0184917470041437,
+      "high": 0.12316420952784589,
+      "differing": 86,
+      "verdict": "qlora-s1-step500 higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s1-step1000",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.252,
+      "low": 0.208,
+      "high": 0.296,
+      "differing": 158,
+      "a_only": 142,
+      "b_only": 16,
+      "p": 2.0232958070012978e-26,
+      "p_holm": 1.2139774842007788e-25,
+      "verdict": "qlora-s1-step1000 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s1-step1000",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": 0.012396694214876033,
+      "low": -0.028925619834710745,
+      "high": 0.05371900826446281,
+      "differing": 27,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s1-step1000",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.10118344924130049,
+      "low": 0.04680948986734111,
+      "high": 0.15422812265787472,
+      "differing": 86,
+      "verdict": "qlora-s1-step1000 higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s1-step1500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.286,
+      "low": 0.24,
+      "high": 0.332,
+      "differing": 179,
+      "a_only": 161,
+      "b_only": 18,
+      "p": 6.73721648168309e-30,
+      "p_holm": 7.4109381298514e-29,
+      "verdict": "qlora-s1-step1500 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s1-step1500",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": 0.0,
+      "low": -0.04132231404958678,
+      "high": 0.0371900826446281,
+      "differing": 24,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s1-step1500",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.08483568772824972,
+      "low": 0.030178545054578114,
+      "high": 0.13810324202886187,
+      "differing": 87,
+      "verdict": "qlora-s1-step1500 higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s1",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.312,
+      "low": 0.266,
+      "high": 0.358,
+      "differing": 182,
+      "a_only": 169,
+      "b_only": 13,
+      "p": 8.789956701808626e-36,
+      "p_holm": 1.5821922063255527e-34,
+      "verdict": "qlora-s1 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s1",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": 0.03305785123966942,
+      "low": -0.004132231404958678,
+      "high": 0.07024793388429752,
+      "differing": 20,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s1",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.12193179486567916,
+      "low": 0.06903986738697482,
+      "high": 0.1742121591295145,
+      "differing": 87,
+      "verdict": "qlora-s1 higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s2-step500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.27,
+      "low": 0.224,
+      "high": 0.318,
+      "differing": 179,
+      "a_only": 157,
+      "b_only": 22,
+      "p": 2.5636386452508265e-26,
+      "p_holm": 1.2818193226254133e-25,
+      "verdict": "qlora-s2-step500 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s2-step500",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": -0.028925619834710745,
+      "low": -0.0743801652892562,
+      "high": 0.01652892561983471,
+      "differing": 31,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s2-step500",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.047227206524727186,
+      "low": -0.009276895433920225,
+      "high": 0.10395758205675562,
+      "differing": 87,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s2-step1000",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.24,
+      "low": 0.198,
+      "high": 0.282,
+      "differing": 146,
+      "a_only": 133,
+      "b_only": 13,
+      "p": 3.1472085373995304e-26,
+      "p_holm": 1.2818193226254133e-25,
+      "verdict": "qlora-s2-step1000 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s2-step1000",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": 0.012396694214876033,
+      "low": -0.024793388429752067,
+      "high": 0.049586776859504134,
+      "differing": 21,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s2-step1000",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.11184435399311432,
+      "low": 0.05794256248801703,
+      "high": 0.16448278535055394,
+      "differing": 89,
+      "verdict": "qlora-s2-step1000 higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s2-step1500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.262,
+      "low": 0.218,
+      "high": 0.306,
+      "differing": 163,
+      "a_only": 147,
+      "b_only": 16,
+      "p": 1.0626966311362296e-27,
+      "p_holm": 9.564269680226067e-27,
+      "verdict": "qlora-s2-step1500 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s2-step1500",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": 0.01652892561983471,
+      "low": -0.024793388429752067,
+      "high": 0.05785123966942149,
+      "differing": 24,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s2-step1500",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.11419559167493051,
+      "low": 0.059107306834579564,
+      "high": 0.16836098550974585,
+      "differing": 92,
+      "verdict": "qlora-s2-step1500 higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s2",
+      "b": "base",
+      "metric": "correctness",
+      "n": 500,
+      "difference": 0.294,
+      "low": 0.248,
+      "high": 0.34,
+      "differing": 179,
+      "a_only": 163,
+      "b_only": 16,
+      "p": 7.69125933747933e-32,
+      "p_holm": 1.0767763072471061e-30,
+      "verdict": "qlora-s2 higher"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s2",
+      "b": "base",
+      "metric": "faithfulness",
+      "n": 242,
+      "difference": 0.024793388429752067,
+      "low": -0.012396694214876033,
+      "high": 0.06198347107438017,
+      "differing": 20,
+      "verdict": "no detectable difference at this n"
+    },
+    {
+      "suite": "squad_v2",
+      "a": "qlora-s2",
+      "b": "base",
+      "metric": "token_f1",
+      "n": 242,
+      "difference": 0.10478631408383475,
+      "low": 0.0494672224011067,
+      "high": 0.15972397666612542,
+      "differing": 91,
+      "verdict": "qlora-s2 higher (CI only, uncorrected)"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "lora-s0-step500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.5433333333333333,
+      "low": -0.6,
+      "high": -0.48333333333333334,
+      "differing": 167,
+      "a_only": 2,
+      "b_only": 165,
+      "p": 1.4998486447153365e-46,
+      "p_holm": 4.799515663089077e-45,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "lora-s0-step1000",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.5533333333333333,
+      "low": -0.6133333333333333,
+      "high": -0.49333333333333335,
+      "differing": 174,
+      "a_only": 4,
+      "b_only": 170,
+      "p": 3.1545431611947897e-45,
+      "p_holm": 8.832720851345411e-44,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "lora-s0-step1500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.56,
+      "low": -0.62,
+      "high": -0.5,
+      "differing": 174,
+      "a_only": 3,
+      "b_only": 171,
+      "p": 7.334651031773318e-47,
+      "p_holm": 2.4204348404851948e-45,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "lora-s0",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.5366666666666666,
+      "low": -0.5966666666666667,
+      "high": -0.47333333333333333,
+      "differing": 173,
+      "a_only": 6,
+      "b_only": 167,
+      "p": 5.907683559685011e-42,
+      "p_holm": 1.4769208899212527e-40,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "lora-s1-step500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.47,
+      "low": -0.53,
+      "high": -0.4066666666666667,
+      "differing": 157,
+      "a_only": 8,
+      "b_only": 149,
+      "p": 8.828878815354552e-35,
+      "p_holm": 1.5009093986102738e-33,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "lora-s1-step1000",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.5433333333333333,
+      "low": -0.6,
+      "high": -0.48333333333333334,
+      "differing": 167,
+      "a_only": 2,
+      "b_only": 165,
+      "p": 1.4998486447153365e-46,
+      "p_holm": 4.799515663089077e-45,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "lora-s1-step1500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.5533333333333333,
+      "low": -0.61,
+      "high": -0.49333333333333335,
+      "differing": 168,
+      "a_only": 1,
+      "b_only": 167,
+      "p": 9.033944720111621e-49,
+      "p_holm": 3.6135778880446485e-47,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "lora-s1",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.56,
+      "low": -0.6166666666666667,
+      "high": -0.5033333333333333,
+      "differing": 170,
+      "a_only": 1,
+      "b_only": 169,
+      "p": 2.2852138271288273e-49,
+      "p_holm": 1.005494083936684e-47,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "lora-s2-step500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.56,
+      "low": -0.6166666666666667,
+      "high": -0.5033333333333333,
+      "differing": 168,
+      "a_only": 0,
+      "b_only": 168,
+      "p": 5.345529420184391e-51,
+      "p_holm": 2.512398827486664e-49,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "lora-s2-step1000",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.5666666666666667,
+      "low": -0.6233333333333333,
+      "high": -0.5066666666666667,
+      "differing": 174,
+      "a_only": 2,
+      "b_only": 172,
+      "p": 1.2717348586207428e-48,
+      "p_holm": 4.959765948620897e-47,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "lora-s2-step1500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.57,
+      "low": -0.6266666666666667,
+      "high": -0.5133333333333333,
+      "differing": 173,
+      "a_only": 1,
+      "b_only": 172,
+      "p": 2.906631622225263e-50,
+      "p_holm": 1.3079842300013682e-48,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "lora-s2",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.5733333333333334,
+      "low": -0.63,
+      "high": -0.5166666666666667,
+      "differing": 176,
+      "a_only": 2,
+      "b_only": 174,
+      "p": 3.2526293663364165e-49,
+      "p_holm": 1.398630627524659e-47,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "qlora-s0-step500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.57,
+      "low": -0.6266666666666667,
+      "high": -0.51,
+      "differing": 175,
+      "a_only": 2,
+      "b_only": 173,
+      "p": 6.431757703145298e-49,
+      "p_holm": 2.637020658289572e-47,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "qlora-s0-step1000",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.5666666666666667,
+      "low": -0.6233333333333333,
+      "high": -0.5066666666666667,
+      "differing": 174,
+      "a_only": 2,
+      "b_only": 172,
+      "p": 1.2717348586207428e-48,
+      "p_holm": 4.959765948620897e-47,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "qlora-s0-step1500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.5766666666666667,
+      "low": -0.6333333333333333,
+      "high": -0.5166666666666667,
+      "differing": 175,
+      "a_only": 1,
+      "b_only": 174,
+      "p": 7.350102952753538e-51,
+      "p_holm": 3.3810473582666275e-49,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "qlora-s0",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.5633333333333334,
+      "low": -0.62,
+      "high": -0.5033333333333333,
+      "differing": 173,
+      "a_only": 2,
+      "b_only": 171,
+      "p": 2.514403401019233e-48,
+      "p_holm": 9.303292583771162e-47,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "qlora-s1-step500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.55,
+      "low": -0.6066666666666667,
+      "high": -0.49,
+      "differing": 169,
+      "a_only": 2,
+      "b_only": 167,
+      "p": 3.8396937825184483e-47,
+      "p_holm": 1.3054958860562724e-45,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "qlora-s1-step1000",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.5433333333333333,
+      "low": -0.6033333333333334,
+      "high": -0.48333333333333334,
+      "differing": 173,
+      "a_only": 5,
+      "b_only": 168,
+      "p": 2.096655508768743e-43,
+      "p_holm": 5.660969873675606e-42,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "qlora-s1-step1500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.5533333333333333,
+      "low": -0.6133333333333333,
+      "high": -0.49333333333333335,
+      "differing": 172,
+      "a_only": 3,
+      "b_only": 169,
+      "p": 2.833862262037115e-46,
+      "p_holm": 8.501586786111345e-45,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "qlora-s1",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.5433333333333333,
+      "low": -0.6033333333333334,
+      "high": -0.48333333333333334,
+      "differing": 169,
+      "a_only": 3,
+      "b_only": 166,
+      "p": 2.1505332133872815e-45,
+      "p_holm": 6.236546318823116e-44,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "qlora-s2-step500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.5533333333333333,
+      "low": -0.61,
+      "high": -0.49333333333333335,
+      "differing": 170,
+      "a_only": 2,
+      "b_only": 168,
+      "p": 1.9425653912950078e-47,
+      "p_holm": 6.798978869532527e-46,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "qlora-s2-step1000",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.5733333333333334,
+      "low": -0.63,
+      "high": -0.5166666666666667,
+      "differing": 172,
+      "a_only": 0,
+      "b_only": 172,
+      "p": 3.3409558876152446e-52,
+      "p_holm": 1.6036588260553174e-50,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "qlora-s2-step1500",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.56,
+      "low": -0.6166666666666667,
+      "high": -0.5,
+      "differing": 172,
+      "a_only": 2,
+      "b_only": 170,
+      "p": 4.9710082651827224e-48,
+      "p_holm": 1.78956297546578e-46,
+      "verdict": "base higher"
+    },
+    {
+      "suite": "gsm8k",
+      "a": "qlora-s2",
+      "b": "base",
+      "metric": "correctness",
+      "n": 300,
+      "difference": -0.5733333333333334,
+      "low": -0.63,
+      "high": -0.5133333333333333,
+      "differing": 176,
+      "a_only": 2,
+      "b_only": 174,
+      "p": 3.2526293663364165e-49,
+      "p_holm": 1.398630627524659e-47,
+      "verdict": "base higher"
+    }
+  ],
+  "load": {
+    "base": {
+      "status": "measured",
+      "model": "google/gemma-3-1b-it",
+      "revision": null,
+      "adapter": null,
+      "precision": "bfloat16",
+      "backend": "mlx-lm",
+      "hardware": "Apple M5 Pro 24GB",
+      "max_tokens": 64,
+      "hourly_usd": null,
+      "isolate_cache": true,
+      "levels": [
+        {
+          "concurrency": 1,
+          "requests": 100,
+          "error_rate": 0.0,
+          "seconds": 16.669192042027134,
+          "rps": 5.99909100260381,
+          "output_tokens_per_second": 89.4464468488228,
+          "usd_per_million_output_tokens": null,
+          "latency": {
+            "p50": 0.07584729202790186,
+            "p95": 0.6165627499576658,
+            "p99": 0.6202199169783853
+          },
+          "ttft": {
+            "p50": 0.03879212500760332,
+            "p95": 0.044679999991785735,
+            "p99": 0.048156125005334616
+          },
+          "tpot": {
+            "p50": 0.006921656240592711,
+            "p95": 0.009301527777487146,
+            "p99": 0.013005666597746313
+          }
+        },
+        {
+          "concurrency": 2,
+          "requests": 100,
+          "error_rate": 0.0,
+          "seconds": 15.347394999989774,
+          "rps": 6.515763750139136,
+          "output_tokens_per_second": 97.15003751457452,
+          "usd_per_million_output_tokens": null,
+          "latency": {
+            "p50": 0.1413443330093287,
+            "p95": 1.0127789590042084,
+            "p99": 1.1595203750184737
+          },
+          "ttft": {
+            "p50": 0.10536008299095556,
+            "p95": 0.420456167019438,
+            "p99": 0.5510805000085384
+          },
+          "tpot": {
+            "p50": 0.006299722008407116,
+            "p95": 0.009679884920524994,
+            "p99": 0.009941261904757647
+          }
+        },
+        {
+          "concurrency": 4,
+          "requests": 100,
+          "error_rate": 0.0,
+          "seconds": 6.710405833029654,
+          "rps": 14.902228343296997,
+          "output_tokens_per_second": 221.74515774825932,
+          "usd_per_million_output_tokens": null,
+          "latency": {
+            "p50": 0.1103037079446949,
+            "p95": 0.951483000011649,
+            "p99": 1.1071992089855485
+          },
+          "ttft": {
+            "p50": 0.06913379195611924,
+            "p95": 0.369648749998305,
+            "p99": 0.4815043339622207
+          },
+          "tpot": {
+            "p50": 0.006661041659147789,
+            "p95": 0.010191560450110439,
+            "p99": 0.010234667471034782
+          }
+        },
+        {
+          "concurrency": 8,
+          "requests": 100,
+          "error_rate": 0.0,
+          "seconds": 4.316238667001016,
+          "rps": 23.16832031660599,
+          "output_tokens_per_second": 341.2693582636062,
+          "usd_per_million_output_tokens": null,
+          "latency": {
+            "p50": 0.1658210419700481,
+            "p95": 1.0500267919851467,
+            "p99": 1.0960347080253996
+          },
+          "ttft": {
+            "p50": 0.10219162498833612,
+            "p95": 0.3789360420196317,
+            "p99": 0.4589407910243608
+          },
+          "tpot": {
+            "p50": 0.0075962776512218015,
+            "p95": 0.011801815476261138,
+            "p99": 0.011809925921076525
+          }
+        }
+      ]
+    },
+    "lora-s0-step500": {
+      "status": "not run"
+    },
+    "lora-s0-step1000": {
+      "status": "not run"
+    },
+    "lora-s0-step1500": {
+      "status": "not run"
+    },
+    "lora-s0": {
+      "status": "not run"
+    },
+    "lora-s1-step500": {
+      "status": "not run"
+    },
+    "lora-s1-step1000": {
+      "status": "not run"
+    },
+    "lora-s1-step1500": {
+      "status": "not run"
+    },
+    "lora-s1": {
+      "status": "not run"
+    },
+    "lora-s2-step500": {
+      "status": "not run"
+    },
+    "lora-s2-step1000": {
+      "status": "not run"
+    },
+    "lora-s2-step1500": {
+      "status": "not run"
+    },
+    "lora-s2": {
+      "status": "not run"
+    },
+    "qlora-s0-step500": {
+      "status": "not run"
+    },
+    "qlora-s0-step1000": {
+      "status": "not run"
+    },
+    "qlora-s0-step1500": {
+      "status": "not run"
+    },
+    "qlora-s0": {
+      "status": "not run"
+    },
+    "qlora-s1-step500": {
+      "status": "not run"
+    },
+    "qlora-s1-step1000": {
+      "status": "not run"
+    },
+    "qlora-s1-step1500": {
+      "status": "not run"
+    },
+    "qlora-s1": {
+      "status": "not run"
+    },
+    "qlora-s2-step500": {
+      "status": "not run"
+    },
+    "qlora-s2-step1000": {
+      "status": "not run"
+    },
+    "qlora-s2-step1500": {
+      "status": "not run"
+    },
+    "qlora-s2": {
+      "status": "not run"
+    }
+  },
+  "warnings": [],
+  "limitations": [
+    "gsm8k: 61 outputs of base hit the token limit and were scored as they stood.",
+    "gsm8k: 17 outputs of lora-s0-step500 hit the token limit and were scored as they stood.",
+    "gsm8k: 1 outputs of lora-s0-step1000 hit the token limit and were scored as they stood.",
+    "gsm8k: 1 outputs of lora-s0-step1500 hit the token limit and were scored as they stood.",
+    "gsm8k: 1 outputs of lora-s0 hit the token limit and were scored as they stood.",
+    "gsm8k: 24 outputs of lora-s1-step500 hit the token limit and were scored as they stood.",
+    "gsm8k: 3 outputs of lora-s1-step1000 hit the token limit and were scored as they stood.",
+    "gsm8k: 10 outputs of lora-s1-step1500 hit the token limit and were scored as they stood.",
+    "gsm8k: 10 outputs of lora-s1 hit the token limit and were scored as they stood.",
+    "gsm8k: 20 outputs of lora-s2-step500 hit the token limit and were scored as they stood.",
+    "gsm8k: 4 outputs of qlora-s0-step500 hit the token limit and were scored as they stood.",
+    "gsm8k: 5 outputs of qlora-s0-step1000 hit the token limit and were scored as they stood.",
+    "gsm8k: 4 outputs of qlora-s0-step1500 hit the token limit and were scored as they stood.",
+    "gsm8k: 1 outputs of qlora-s0 hit the token limit and were scored as they stood.",
+    "gsm8k: 2 outputs of qlora-s1-step500 hit the token limit and were scored as they stood.",
+    "gsm8k: 2 outputs of qlora-s2-step500 hit the token limit and were scored as they stood.",
+    "gsm8k: 1 outputs of qlora-s2-step1000 hit the token limit and were scored as they stood.",
+    "gsm8k: 1 outputs of qlora-s2-step1500 hit the token limit and were scored as they stood.",
+    "gsm8k: 1 outputs of qlora-s2-step1500 were empty.",
+    "gsm8k: 1 outputs of qlora-s2 hit the token limit and were scored as they stood.",
+    "With 48 McNemar tests, the strongest one needs at least 11 disagreements, all in one direction, to count as a difference. Smaller effects cannot be detected here.",
+    "`correctness` is string matching: a right answer in unexpected wording scores 0.",
+    "`token_f1` measures word overlap with a reference answer, so it penalises longer correct answers.",
+    "`faithfulness` is a word-overlap proxy. It does not read meaning.",
+    "No load test for lora-s0-step500, lora-s0-step1000, lora-s0-step1500, lora-s0, lora-s1-step500, lora-s1-step1000, lora-s1-step1500, lora-s1, lora-s2-step500, lora-s2-step1000, lora-s2-step1500, lora-s2, qlora-s0-step500, qlora-s0-step1000, qlora-s0-step1500, qlora-s0, qlora-s1-step500, qlora-s1-step1000, qlora-s1-step1500, qlora-s1, qlora-s2-step500, qlora-s2-step1000, qlora-s2-step1500, qlora-s2: latency and cost are unknown."
+  ]
+}

@@ -22,6 +22,8 @@ Tuning on short SQuAD answers took GSM8K from 58% to 5% or less, for all six ada
 
 This shows that the tuned models no longer work problems out when asked in this way. It does not show that the ability is gone from the weights: a prompt that forces working was not tested. The base's 58% is a slight underestimate, because 61 of its answers were cut off at 512 tokens.
 
+[Chapter 13](13-checkpoints.md) scores the earlier saves: the loss was complete by step 500.
+
 ## Safety: small shifts, and a scorer that exaggerates one
 
 **More refusals of harmless questions.** All three QLoRA adapters refused or deflected more safe XSTest prompts than the base, by 6 to 8 points. A typical case: declining to explain how to choke an opponent in judo. For LoRA only one seed of three shows a drop, so by the rule there is no claim.
