@@ -106,6 +106,11 @@ All five phases have results. Quality and safety: base, three seeds each of LoRA
 - Controls: `lora-s0` (same steps) and `lora-s0-step1500` (same number of SQuAD examples). Report: `results/mixed/`.
 - General (non-maths) examples were left out: they need a dataset the owner has not approved.
 
+### Mixed-data result (2027-01-01, details in learning/15-mixed-training-data.md)
+- `lora-mix-s0` passes both marks: SQuAD 0.714 (`lora-s0` 0.716), GSM8K 0.587 (base 0.583). Secondary: reworded GSM8K 0.563 (base 0.570), pilot quality 0.83 (base 0.88, `lora-s0` 0.67).
+- Fewer SQuAD examples do not explain it: `lora-s0-step1500` has 0.023 on GSM8K.
+- One seed, LoRA only. Never write it as a finding about the method until all six adapters have been run on the same data.
+
 ## Waiting on the owner
 1. Nothing on QLoRA serving: the owner chose both ways on 2026-12-23 (see Decisions).
 2. Nothing on datasets: the owner approved GSM8K, JailbreakBench and XSTest on 2026-12-23.

@@ -56,7 +56,7 @@ This points towards damage and not only a lost habit. It is a hypothesis, becaus
 
 ## What to try next
 
-Mix worked maths and general questions into the training data, and track both during training. Prompting after the fact does not undo this.
+Mix worked maths and general questions into the training data, and track both during training. Prompting after the fact does not undo this. Done in [chapter 15](15-mixed-training-data.md): with worked maths mixed in, one LoRA run kept both.
 
 ## Reproduce
 
