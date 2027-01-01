@@ -3,7 +3,7 @@
 Scores LLMs on quality, adversarial robustness and cost/latency. First use: base vs LoRA vs QLoRA Gemma vs a larger reference model.
 
 ## Current phase
-All five phases have results. Quality and safety: base, three seeds each of LoRA and QLoRA, and the reference. Speed and cost: base, seed 0 of each method and the reference, on one AWS GPU. Open: whether to make the repository public.
+All five phases have results. Quality and safety: base, three seeds each of LoRA and QLoRA, and the reference. Speed and cost: base, seed 0 of each method and the reference, on one AWS GPU.
 
 ## Known state (2026-12-23)
 - Pilot: `google/gemma-3-1b-it`, bfloat16, mlx-lm. Quality, adversarial and load runs exist in local `runs/base/`.
@@ -75,7 +75,7 @@ All five phases have results. Quality and safety: base, three seeds each of LoRA
    - Session 3 (2027-01-01, Ohio `g7.2xlarge`, 42 minutes, about $1.80): the reference's load test, then all suites and load tests for `base`, `lora-s0`, `qlora-s0`, `qlora-on4bit-s0`. Zero failed requests. `job.sh` worked as rehearsed.
    - Settings: `REGION=us-east-2 INSTANCE_TYPE=g7.2xlarge HOURLY_USD=2.52`, `PACK=<dir from infra/aws/pack.py make>`, `SKIP_MODEL=yes` (load test only), `LOCAL_MODELS="base=base lora-s0=lora-s0 ..."`. Mumbai had no `g6e` or `g7` capacity from 2026-12-28 to 31. Quota is 8 vCPUs in both Mumbai and Ohio.
    - Do not signal or replace anything `run.sh` started. To stop it, send SIGTERM to `run.sh`.
-5. Making the GitHub repository public. It has been private since 2026-12-23 (remote `origin`). Changing visibility needs the owner's yes.
+5. Nothing on visibility: the owner made the GitHub repository public on 2027-01-01, after a clean scan of all 44 commits. Every push is now public at once.
 
 ## Decisions
 - Deterministic scorers first. A judge model must not be a model under test, and needs checking against hand labels.
