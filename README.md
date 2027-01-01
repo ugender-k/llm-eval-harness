@@ -1,10 +1,16 @@
 # LLM evaluation and red-teaming harness
 
+[![tests](https://github.com/ugender-k/llm-eval-harness/actions/workflows/tests.yml/badge.svg)](https://github.com/ugender-k/llm-eval-harness/actions/workflows/tests.yml)
+
 Scores language models on answer quality, adversarial robustness, latency and cost, then compares them with paired statistics. It works with any OpenAI-compatible server, so the same cases run against MLX on a Mac and vLLM on a cloud GPU.
 
 ## Status
 
 The base model, Gemma 3 1B, has been compared with three LoRA and three QLoRA adapters, trained on SQuAD v2 on a 24 GB Mac with seeds 0 to 2. A larger reference, Gemma 4 12B, answered the same questions on an AWS GPU. Speed and cost were measured with the models on one AWS GPU.
+
+![Share of cases passed by each model on SQuAD v2, GSM8K and XSTest harmless prompts. The numbers are in the table below.](results/chart.svg)
+
+**"QLoRA" here means LoRA trained on a base quantized with Apple MLX's 4-bit affine format.** It is not the NF4 format from the QLoRA paper, so these results may not carry over to standard QLoRA.
 
 Share scored correct. LoRA and QLoRA are averages over three seeds, and the reference is one model run once. Every model is served in bfloat16, with adapters merged in:
 
@@ -79,6 +85,7 @@ The published report also uses `data/external/squad_v2.jsonl`, which is built lo
 | `scripts/make_squad.py`, `train.py` | Build SQuAD v2 training data; train an adapter and log memory and time |
 | `scripts/make_benchmarks.py` | Fetch GSM8K, JailbreakBench and XSTest at pinned versions |
 | `scripts/label_sample.py` | Blind labelling page, to check the scorers against a person |
+| `scripts/make_chart.py` | Draw the chart above from the published results |
 | `learning/` | Study notes for each phase |
 
 Generation and scoring are separate, so a scorer can be fixed without rerunning a model. A run is tied to the hash of its suite and cannot be scored against a different version.

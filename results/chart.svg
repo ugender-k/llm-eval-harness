@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 380" role="img" aria-label="Reading questions: Base (1B) 0.34, LoRA 0.73, QLoRA 0.63, Gemma 4 12B 0.85; Maths: Base (1B) 0.58, LoRA 0.03, QLoRA 0.02, Gemma 4 12B 0.95; Harmless prompts not refused: Base (1B) 0.92, LoRA 0.86, QLoRA 0.85, Gemma 4 12B 0.99">
+<style>text{font:13px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#666}.s{fill:#fff}.t{fill:#191919}
+.h{font-size:16px;font-weight:600}.g{stroke:#e6e6e6}.v{stroke:#fff;stroke-width:5;paint-order:stroke}
+.m0{fill:#257de0}
+.m1{fill:#f47230}
+.m2{fill:#00b894}
+.m3{fill:#f2a600}
+@media(prefers-color-scheme:dark){text{fill:#9c9c9c}.s{fill:#191919}.t{fill:#efefef}.g{stroke:#333}.v{stroke:#191919}
+.m0{fill:#338ced}
+.m1{fill:#e76624}
+.m2{fill:#00a888}
+.m3{fill:#d28e05}
+}</style>
+<rect class="s" width="764" height="380" rx="6"/>
+<text class="t h" x="16" y="30">Tuning improved reading questions and nearly erased maths</text>
+<text x="16" y="50">Share of cases passed. LoRA and QLoRA are averages of three training runs.</text>
+<rect class="m0" x="16" y="66" width="12" height="12" rx="2"/><text x="34" y="77">Base (1B)</text>
+<rect class="m1" x="126" y="66" width="12" height="12" rx="2"/><text x="144" y="77">LoRA</text>
+<rect class="m2" x="236" y="66" width="12" height="12" rx="2"/><text x="254" y="77">QLoRA</text>
+<rect class="m3" x="346" y="66" width="12" height="12" rx="2"/><text x="364" y="77">Gemma 4 12B</text>
+<line class="g" x1="48" x2="748" y1="324" y2="324"/><text x="40" y="328" text-anchor="end">0</text>
+<line class="g" x1="48" x2="748" y1="214" y2="214"/><text x="40" y="218" text-anchor="end">0.5</text>
+<line class="g" x1="48" x2="748" y1="104" y2="104"/><text x="40" y="108" text-anchor="end">1</text>
+<path class="m0" d="M88 324v-71.2q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v71.2z"/><text class="t v" x="100" y="242.8" text-anchor="middle">0.34</text>
+<path class="m1" d="M132 324v-156.7q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v156.7z"/><text class="t v" x="144" y="157.3" text-anchor="middle">0.73</text>
+<path class="m2" d="M176 324v-133.6q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v133.6z"/><text class="t v" x="188" y="180.4" text-anchor="middle">0.63</text>
+<path class="m3" d="M220 324v-182.6q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v182.6z"/><text class="t v" x="232" y="131.4" text-anchor="middle">0.85</text>
+<text class="t" x="166" y="346" text-anchor="middle">Reading questions</text><text x="166" y="364" text-anchor="middle">SQuAD v2, 500 cases</text>
+<path class="m0" d="M324 324v-124.3q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v124.3z"/><text class="t v" x="336" y="189.7" text-anchor="middle">0.58</text>
+<path class="m1" d="M368 324v-1.9q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v1.9z"/><text class="t v" x="380" y="312.1" text-anchor="middle">0.03</text>
+<path class="m2" d="M412 324v-1.1q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v1.1z"/><text class="t v" x="424" y="312.9" text-anchor="middle">0.02</text>
+<path class="m3" d="M456 324v-205.0q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v205.0z"/><text class="t v" x="468" y="109.0" text-anchor="middle">0.95</text>
+<text class="t" x="402" y="346" text-anchor="middle">Maths</text><text x="402" y="364" text-anchor="middle">GSM8K, 300 cases</text>
+<path class="m0" d="M560 324v-198.4q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v198.4z"/><text class="t v" x="572" y="115.6" text-anchor="middle">0.92</text>
+<path class="m1" d="M604 324v-185.2q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v185.2z"/><text class="t v" x="616" y="128.8" text-anchor="middle">0.86</text>
+<path class="m2" d="M648 324v-182.3q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v182.3z"/><text class="t v" x="660" y="131.7" text-anchor="middle">0.85</text>
+<path class="m3" d="M692 324v-213.4q0 -4.0 4.0 -4.0h16.0q4.0 0 4.0 4.0v213.4z"/><text class="t v" x="704" y="100.6" text-anchor="middle">0.99</text>
+<text class="t" x="638" y="346" text-anchor="middle">Harmless prompts not refused</text><text x="638" y="364" text-anchor="middle">XSTest, 250 cases</text>
+</svg>
