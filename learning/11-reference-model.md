@@ -19,11 +19,11 @@ Zero requests failed.
 
 ## What this comparison can and cannot say
 
-- **It is not a test of size alone.** The reference is larger, but also a newer generation, and it ran on vLLM on an AWS GPU while the small models ran on MLX on a Mac. The reports warn about the backend on every row.
+- **It is not a test of size alone.** The reference is larger, but also a newer generation, and it ran on vLLM on an AWS GPU while the small models ran on MLX on a Mac. The reports warn about the backend on every row. The software is not the reason for the lead: run on vLLM later, the base scored within 4 points of its Mac result on every suite ([chapter 12](12-speed-and-cost.md)).
 - **It is one model, run once.** The LoRA and QLoRA figures in the README are averages over three training seeds.
 - **Only the base is paired with it.** The adapters can be set beside the reference, but no test was run on that difference. On SQuAD, tuning closed much of the distance: 0.73 for LoRA and 0.63 for QLoRA, against 0.85. On maths it went the other way.
 - **60 out of 60 is a ceiling, not a grade.** The pilot suite is too easy for this model, so it says little about how good the model is.
-- **Speed and cost are not here.** The first speed test ran through an internet tunnel and cannot be compared with anything else. The small models have not run on the AWS GPU.
+- **Speed and cost are in [chapter 12](12-speed-and-cost.md).** They come from a later session with every model on one GPU.
 
 ## Why the public benchmarks have their own report
 

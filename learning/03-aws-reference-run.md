@@ -4,7 +4,7 @@ Code: `infra/aws/main.tf`, `infra/aws/bootstrap.sh`, `infra/aws/run.sh`, `infra/
 
 The reference model is too large to serve comfortably on the Mac, so it gets a GPU instance that exists for one run. The hard parts are getting a GPU at all, fitting the model on it, and being sure it is gone afterwards.
 
-Two sessions have run. The first finished the reference model's quality and safety runs ([chapter 11](11-reference-model.md)). The second produced nothing usable (see "What two sessions taught"). The memory arithmetic below is worked from published model configs, not from measurements.
+Three sessions have run. The first finished the reference model's quality and safety runs ([chapter 11](11-reference-model.md)). The second produced nothing usable (see "What two sessions taught"). The third, in Ohio, ran the other models and every speed test ([chapter 12](12-speed-and-cost.md)). The memory arithmetic below is worked from published model configs, not from measurements.
 
 ## Four different ways to be told no
 
@@ -19,7 +19,7 @@ Passing one says nothing about the next.
 
 - **Offering.** Terraform reads `aws_ec2_instance_type_offerings` and only considers subnets in zones that list the type. Picking the first default subnet works for a small CPU instance and fails unpredictably for a GPU.
 - **Quota.** GPU families have their own quota, "Running On-Demand G and VT instances", with a documented default of 0. It is counted in vCPUs, not instances: a quota of 4 allows one 4-vCPU instance and refuses an 8-vCPU one with the same GPU. An increase is a request that someone reviews, so ask days ahead.
-- **Capacity.** Quota is permission, not a reservation. If a zone is full, set `AVAILABILITY_ZONE` to another one that offers the type, or wait. On 2026-12-28 both Mumbai zones that offer `g6e.xlarge` were full. AWS reports this as a server error (500), which Terraform's AWS provider silently retries 25 times by default: the first attempt looked like a slow start for 30 minutes. `max_retries = 4` in `main.tf` makes it fail within a minute.
+- **Capacity.** Quota is permission, not a reservation. If a zone is full, set `AVAILABILITY_ZONE` to another one that offers the type, or wait. From 2026-12-28 to 31 every attempt in Mumbai was refused, for `g6e.xlarge`, `g6e.2xlarge` and `g7.2xlarge`. Ohio had a `g7.2xlarge` on the first try. `get-spot-placement-scores` had hinted at it: 1 out of 10 for Mumbai, 9 for Ohio. The score is meant for Spot, so treat it as a hint. Each region has its own quota, so ask for a second region early. AWS reports this as a server error (500), which Terraform's AWS provider silently retries 25 times by default: the first attempt looked like a slow start for 30 minutes. `max_retries = 4` in `main.tf` makes it fail within a minute.
 - **Credits.** Credits pay for usage after it happens. They do not raise a quota, and they do not stop spending when they run out. Check the programme's terms for excluded services.
 
 Read-only checks to run yourself before the first attempt (use a different `--region` if you change `REGION`):

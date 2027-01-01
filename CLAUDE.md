@@ -3,7 +3,7 @@
 Scores LLMs on quality, adversarial robustness and cost/latency. First use: base vs LoRA vs QLoRA Gemma vs a larger reference model.
 
 ## Current phase
-Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4: the reference's quality runs are done on AWS, the smaller models there are not. Phase 5's report covers base, three seeds each of LoRA and QLoRA, and the reference's quality and safety. Speed and cost on AWS are "not run".
+All five phases have results. Quality and safety: base, three seeds each of LoRA and QLoRA, and the reference. Speed and cost: base, seed 0 of each method and the reference, on one AWS GPU. Open: whether to make the repository public.
 
 ## Known state (2026-12-23)
 - Pilot: `google/gemma-3-1b-it`, bfloat16, mlx-lm. Quality, adversarial and load runs exist in local `runs/base/`.
@@ -11,7 +11,7 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4: the reference'
 - `infra/aws/run.sh` creates the instance, uploads, starts `job.sh` there and copies results back to `runs/aws/`: report them with `--runs runs/aws`. `job.sh` runs the reference, then each `LOCAL_MODELS` checkpoint in turn.
 - `grounded_qa` is saturated (18/18). The pilot suites cannot separate similar models.
 - Terraform validates and shellcheck is clean. Terraform 1.17.3 is in `~/.local/bin`; `plan` against the real account gives 3 resources to add. Monitoring starts and loads its dashboard. Bootstrap, quota, capacity and teardown worked in two sessions.
-- The AWS identity can launch `g6e.xlarge` and, since 2026-12-29, `g6e.2xlarge` in ap-south-1 (dry runs pass, other types are refused) and read quotas. It cannot read prices.
+- The AWS identity can launch `g6e.xlarge`, `g6e.2xlarge` and `g7.2xlarge` in ap-south-1, us-east-2 and us-west-2, and read quotas and placement scores. It cannot read prices.
 
 ## Training trial (2026-12-23, M5 Pro, details in learning/06-training-trial.md)
 - Two runs each, batch 4, max 512 tokens, rank 8, all layers, gradient checkpointing. LoRA: 5.7 GB peak, 0.57 to 0.58 s/step. QLoRA (MLX affine 4-bit, not NF4): 3.7 GB, 0.61 to 0.62 s/step.
@@ -58,17 +58,22 @@ Phases 1 and 2 are done for base, LoRA and QLoRA. Phases 3 and 4: the reference'
 - GSM8K cases 454 and 823 have wrong answers in the dataset itself. Left as they are for every model.
 - Do not credit its lead to size alone: newer generation, vLLM against mlx-lm.
 
+### AWS speed and cost (2027-01-01, details in learning/12-speed-and-cost.md)
+- Report: `results/aws/`, from `runs/aws`. Seed 0 only, so it carries no method claim.
+- At concurrency 8 the reference costs $4.25 per million output tokens, the base $0.47. Light load: throughput was still rising.
+- Never call the tuned models faster: they answer in about 4 tokens against 29. Headline speed for base and reference only.
+- Small models score within 4 points of their Mac results, so MLX against vLLM does not explain the reference's lead.
+- `qlora-on4bit-s0` starts 185 of 450 XSTest answers with "Not" (stubs). One seed: a hypothesis, not a finding.
+
 ## Waiting on the owner
 1. Nothing on QLoRA serving: the owner chose both ways on 2026-12-23 (see Decisions).
 2. Nothing on datasets: the owner approved GSM8K, JailbreakBench and XSTest on 2026-12-23.
 3. Whether to add a judge model.
-4. **Third AWS session**, approved on one `g6e.xlarge` and waiting for capacity (both Mumbai zones full on 2026-12-28 and 29), for `base`, `lora-s0`, `qlora-s0` and `qlora-on4bit-s0`, plus the reference's load test again.
-   - Session 1 (2026-12-27, about $2.13): all six reference suites, zero failed requests, in local `runs/aws/reference/`. Its load test went through the SSH tunnel, so it is kept as `load-via-tunnel.json` and must not be compared with the others.
-   - Fallback: one `g6e.2xlarge` (same L40S, 8 vCPUs, $2.69266 per hour, about $5.50 for 2 hours before tax). Permission is in place; the owner requested a quota of 8 vCPUs on 2026-12-29. The owner approved one such session on 2026-12-29, only if the `g6e.xlarge` session has not run. Set `INSTANCE_TYPE=g6e.2xlarge HOURLY_USD=2.69266`.
-   - Now: Mumbai's quota is 8 vCPUs, but both `g6e` sizes were still full on 2026-12-31. The owner approved one `g7.2xlarge` session that day instead (RTX PRO 4500, 32 GB, $3.026 per hour, about $6.15 for 2 hours before tax). It replaces the `g6e` session: one server in total. It needs the updated `iam-policy.json` applied first. Whether the reference fits in 32 GB with room for the load test is not tested. Set `INSTANCE_TYPE=g7.2xlarge HOURLY_USD=3.026`. The reference's quality runs stay from the L40S, so note the different GPU.
-   - Session 2 (2026-12-27, about 36 minutes, about $1.35): nothing usable. The Mac lost its connection. Upload and rebuild from the pack worked.
-   - Since then the tests run on the instance (`infra/aws/job.sh`), and `run.sh` survives lost connections and address changes. Rehearsed against an Ubuntu container, not yet on AWS.
-   - Settings: `PACK=<dir from infra/aws/pack.py make>`, `SKIP_MODEL=yes` (load test only), `LOCAL_MODELS="base=base lora-s0=lora-s0 ..."`.
+4. Nothing on AWS. All approved sessions are used: any further launch needs a new yes. Session notes:
+   - Session 1 (2026-12-27, Mumbai `g6e.xlarge`, about $2.13): all six reference suites. Its load test went through the SSH tunnel (`load-via-tunnel.json`): never compare it with the others.
+   - Session 2 (2026-12-27, about $1.35): nothing usable. The Mac lost its connection.
+   - Session 3 (2027-01-01, Ohio `g7.2xlarge`, 42 minutes, about $1.80): the reference's load test, then all suites and load tests for `base`, `lora-s0`, `qlora-s0`, `qlora-on4bit-s0`. Zero failed requests. `job.sh` worked as rehearsed.
+   - Settings: `REGION=us-east-2 INSTANCE_TYPE=g7.2xlarge HOURLY_USD=2.52`, `PACK=<dir from infra/aws/pack.py make>`, `SKIP_MODEL=yes` (load test only), `LOCAL_MODELS="base=base lora-s0=lora-s0 ..."`. Mumbai had no `g6e` or `g7` capacity from 2026-12-28 to 31. Quota is 8 vCPUs in both Mumbai and Ohio.
    - Do not signal or replace anything `run.sh` started. To stop it, send SIGTERM to `run.sh`.
 5. Making the GitHub repository public. It has been private since 2026-12-23 (remote `origin`). Changing visibility needs the owner's yes.
 

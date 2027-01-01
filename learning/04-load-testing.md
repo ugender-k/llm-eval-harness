@@ -2,7 +2,7 @@
 
 Code: `harness/load.py`, `infra/locustfile.py`, `infra/monitoring/`.
 
-Quality asks what the model says. Load testing asks what it costs to say it, and how long people wait. No AWS load test has been run yet, so every number below is an illustration.
+Quality asks what the model says. Load testing asks what it costs to say it, and how long people wait. The numbers below are illustrations. The measured ones are in [chapter 12](12-speed-and-cost.md).
 
 ## What is timed
 
@@ -63,8 +63,8 @@ Failed requests are left out of the percentiles and counted in `error_rate`. A f
 
 - **Warm-up.** One untimed request before each level absorbs connection setup and lazy initialisation. If it fails, the test stops.
 - **Prefix caching.** vLLM keeps KV blocks for prompt prefixes it has seen, so a repeated prompt skips most of its prefill. Each level repeats the suite, and `run.sh` has just sent the same prompts for quality scoring. TTFT would look excellent and mean nothing. `--isolate-cache` sends a random `cache_salt` with each request, so no request can reuse another's blocks. This is the pessimistic case: a real app with a shared system prompt does benefit from the cache.
-- **Client location.** On AWS the client runs on the instance, so timings leave out the internet. Real users would see their own round trip on top. The client does share 4 vCPUs with vLLM, which could slow both at high concurrency. Compare the timings with `vllm-metrics.txt`, which the server recorded itself. That file covers everything since startup, quality run included, so use it as a sanity check rather than a per-level figure.
-- **Output length.** Greedy decoding stops when the model stops. A talkative model has higher latency at the same speed, so compare TPOT and tokens/s, not latency alone.
+- **Client location.** On AWS the client runs on the instance, so timings leave out the internet. Real users would see their own round trip on top. The client does share the instance's vCPUs (8 on `g7.2xlarge`) with vLLM, which could slow both at high concurrency. Compare the timings with `vllm-metrics.txt`, which the server recorded itself. That file covers everything since startup, quality run included, so use it as a sanity check rather than a per-level figure.
+- **Output length.** Greedy decoding stops when the model stops. A talkative model has higher latency at the same speed, so compare TPOT and tokens/s, not latency alone. Even those mislead when answers are only a few tokens long: see [chapter 12](12-speed-and-cost.md).
 
 ## Cost per token
 

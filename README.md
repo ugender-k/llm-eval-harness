@@ -4,7 +4,7 @@ Scores language models on answer quality, adversarial robustness, latency and co
 
 ## Status
 
-The base model, Gemma 3 1B, has been compared with three LoRA and three QLoRA adapters, trained on SQuAD v2 on a 24 GB Mac with seeds 0 to 2. A larger reference, Gemma 4 12B, answered the same questions on an AWS GPU. Speed and cost on AWS are not measured yet: that needs every model on the same GPU.
+The base model, Gemma 3 1B, has been compared with three LoRA and three QLoRA adapters, trained on SQuAD v2 on a 24 GB Mac with seeds 0 to 2. A larger reference, Gemma 4 12B, answered the same questions on an AWS GPU. Speed and cost were measured with the models on one AWS GPU.
 
 Share scored correct. LoRA and QLoRA are averages over three seeds, and the reference is one model run once. Every model is served in bfloat16, with adapters merged in:
 
@@ -24,7 +24,19 @@ Share scored correct. LoRA and QLoRA are averages over three seeds, and the refe
 - **QLoRA refuses more harmless questions than the base**, for all three seeds. For LoRA the result varies by seed.
 - **No reliable change in resistance to attacks or harmful requests.** The one gain is partly a scoring effect ([chapter 10](learning/10-public-benchmarks.md)).
 - **The reference beats the base clearly on SQuAD and maths.** It is larger, newer and ran on a different server, so the gap is not down to size alone. Its answers also showed where the safety scorer is wrong ([chapter 11](learning/11-reference-model.md)).
+- **The reference costs about 9 times as much per token as the base**, and 11 times as much per answer (table below).
 - **QLoRA peaked at 3.8 GB in training against LoRA's 5.7 GB**, and was 4 to 6% slower per step.
+
+Speed and cost on one `g7.2xlarge` at $2.52 per hour, vLLM, 8 requests at once, short prompts:
+
+| | Base | Gemma 4 12B |
+|---|---|---|
+| Output tokens per second | 1,495 | 165 |
+| First token, median | 15 ms | 130 ms |
+| USD per million output tokens | 0.47 | 4.25 |
+| USD per 1,000 requests | 0.014 | 0.152 |
+
+These are costs at light load and leave out setup and idle time. The tuned models are left out because they answer in about 4 tokens, which makes them look faster without being faster ([chapter 12](learning/12-speed-and-cost.md), [AWS report](results/aws/report.md)). The small models scored within 4 points of their Mac results on AWS.
 
 Answers are scored by string matching. The project owner labelled 50 answers blind: the scorer is too strict on wording, but the LoRA and QLoRA difference holds even if every debatable miss counts as right ([chapter 9](learning/09-human-check.md)). The [seed comparison](results/seeds.md) and [full report](results/report.md) have the tables, and [chapter 8](learning/08-three-seeds.md) has the method, the serving test and the caveats.
 
