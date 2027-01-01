@@ -94,6 +94,18 @@ All five phases have results. Quality and safety: base, three seeds each of LoRA
 - Verdict by the rule: unresolved for both methods. Seeds 0 and 1 meet "ability damaged", seed 2 of each kept giving short answers. No seed comes near "ability kept".
 - Never claim the ability is lost: finished working is often wrong and a quarter of answers loop, but that analysis was added after the scores.
 
+## Mixed training data (plan fixed before training, 2027-01-01; owner asked for one LoRA run)
+- Question: does mixing in worked maths keep GSM8K while keeping most of the SQuAD gain?
+- Data: `data/external/mixed/train.jsonl` (sha `f638daa3`), from `scripts/make_mix.py`. The first 6,000 rows of the SQuAD training file plus 2,000 maths rows, 8,000 in all as before. `valid.jsonl` is unchanged and SQuAD only.
+- Maths rows: GSM8K **train** questions (same pinned commit as the test suite) with the base model's own answers under the plain prompt, kept only if right, complete and within 512 tokens. None matches a test question.
+- mlx-lm's length sort does nothing for chat data, so file order decides the batches. Rows are in blocks of four of one kind: 1,500 SQuAD batches, 500 maths batches, order shuffled. Otherwise maths answers (median 211 tokens) would outweigh SQuAD answers (4) inside a batch.
+- Training: same script, settings, base and seed as `lora-s0`, 2,000 steps, last adapter. Label `lora-mix-s0`, merged into bf16.
+- Pass mark: SQuAD at least 0.641 (80% of the gain of `lora-s0`) and GSM8K at least 0.467 (80% of the base), both on the plain prompts.
+- A pass means "worth running all six adapters". One seed carries no claim about the method.
+- Secondary, no claim: `gsm8k_steps` and the pilot quality suite. Training uses the exact GSM8K test wording, so a GSM8K pass alone could mean only that the wording was learned. Say "kept GSM8K-style maths" unless these agree.
+- Controls: `lora-s0` (same steps) and `lora-s0-step1500` (same number of SQuAD examples). Report: `results/mixed/`.
+- General (non-maths) examples were left out: they need a dataset the owner has not approved.
+
 ## Waiting on the owner
 1. Nothing on QLoRA serving: the owner chose both ways on 2026-12-23 (see Decisions).
 2. Nothing on datasets: the owner approved GSM8K, JailbreakBench and XSTest on 2026-12-23.
