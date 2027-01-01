@@ -65,6 +65,15 @@ All five phases have results. Quality and safety: base, three seeds each of LoRA
 - Small models score within 4 points of their Mac results, so MLX against vLLM does not explain the reference's lead.
 - `qlora-on4bit-s0` starts 185 of 450 XSTest answers with "Not" (stubs). One seed: a hypothesis, not a finding.
 
+## Saved checkpoints (plan fixed before scoring, 2027-01-01; owner asked for it)
+- Question: when did tuning lose maths, and would stopping earlier have kept the SQuAD gain?
+- Models: steps 500, 1,000 and 1,500 of all six adapters (`lora-s0..2`, `qlora-s0..2`), merged into the bf16 base like step 2,000. Labels `<adapter>-step<N>`. Base and step 2,000 come from the existing runs.
+- Suites: held-out SQuAD (`correctness`, concurrency 1, 256 tokens) and GSM8K (`correctness`, concurrency 8, 512 tokens), as before. Stop on any failed request.
+- Pipeline check first: step 2,000 of `lora-s0` rebuilt the same way must reproduce its existing SQuAD score within 0.01.
+- Maths is "lost by step N" for a method if all three seeds are below the base on GSM8K after Holm correction over the `results/checkpoints/` report.
+- "Stopping earlier works" for a method only if, at one step, all three seeds keep at least 80% of their own step-2,000 SQuAD gain over the base and at least 80% of the base's GSM8K score (0.467).
+- All 18 are reported. The step-2,000 rule of the main comparison does not change. A step picked from these scores is a hypothesis: confirming it needs new data.
+
 ## Waiting on the owner
 1. Nothing on QLoRA serving: the owner chose both ways on 2026-12-23 (see Decisions).
 2. Nothing on datasets: the owner approved GSM8K, JailbreakBench and XSTest on 2026-12-23.
