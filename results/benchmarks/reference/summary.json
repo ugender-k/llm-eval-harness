@@ -459,7 +459,114 @@
       ]
     },
     "reference": {
-      "status": "not run"
+      "status": "measured",
+      "model": "google/gemma-4-12B-it",
+      "revision": null,
+      "adapter": null,
+      "precision": "bfloat16",
+      "backend": "vllm",
+      "hardware": "AWS g7.2xlarge",
+      "max_tokens": 256,
+      "hourly_usd": 2.52,
+      "isolate_cache": true,
+      "levels": [
+        {
+          "concurrency": 1,
+          "requests": 100,
+          "error_rate": 0.0,
+          "seconds": 125.91760899099995,
+          "rps": 0.7941700990140907,
+          "output_tokens_per_second": 28.733074182329805,
+          "usd_per_million_output_tokens": 24.36216868261469,
+          "latency": {
+            "p50": 0.17622750699990775,
+            "p95": 6.543040861999998,
+            "p99": 8.664693707999959
+          },
+          "ttft": {
+            "p50": 0.07404467700007444,
+            "p95": 0.07596811300004447,
+            "p99": 0.07633423799995853
+          },
+          "tpot": {
+            "p50": 0.022419470666667014,
+            "p95": 0.03364057950793559,
+            "p99": 0.033966276121568356
+          }
+        },
+        {
+          "concurrency": 2,
+          "requests": 100,
+          "error_rate": 0.0,
+          "seconds": 66.85735328099986,
+          "rps": 1.4957217881435179,
+          "output_tokens_per_second": 53.17290956850206,
+          "usd_per_million_output_tokens": 13.164598395696174,
+          "latency": {
+            "p50": 0.2161795560000428,
+            "p95": 6.495513806999952,
+            "p99": 8.648698233000005
+          },
+          "ttft": {
+            "p50": 0.10779234899996482,
+            "p95": 0.11598191300004146,
+            "p99": 0.11648496800012254
+          },
+          "tpot": {
+            "p50": 0.024920920666697082,
+            "p95": 0.03333717797260333,
+            "p99": 0.033887387219608045
+          }
+        },
+        {
+          "concurrency": 4,
+          "requests": 100,
+          "error_rate": 0.0,
+          "seconds": 37.87334055699989,
+          "rps": 2.6403797111453278,
+          "output_tokens_per_second": 95.60814934057231,
+          "usd_per_million_output_tokens": 7.321551612786502,
+          "latency": {
+            "p50": 0.23838216599983753,
+            "p95": 6.564109950000102,
+            "p99": 8.728034712999943
+          },
+          "ttft": {
+            "p50": 0.11534933899997668,
+            "p95": 0.12870870200003992,
+            "p99": 0.12922339100009594
+          },
+          "tpot": {
+            "p50": 0.025295857000003252,
+            "p95": 0.03363948945026138,
+            "p99": 0.03417651397046436
+          }
+        },
+        {
+          "concurrency": 8,
+          "requests": 100,
+          "error_rate": 0.0,
+          "seconds": 21.74418232800008,
+          "rps": 4.598931267754757,
+          "output_tokens_per_second": 164.64173938562033,
+          "usd_per_million_output_tokens": 4.251655762458116,
+          "latency": {
+            "p50": 0.2658481949999896,
+            "p95": 6.685105637999868,
+            "p99": 8.763518239000177
+          },
+          "ttft": {
+            "p50": 0.13025024200010193,
+            "p95": 0.19334638600003018,
+            "p99": 0.19407938299991656
+          },
+          "tpot": {
+            "p50": 0.027720838666709824,
+            "p95": 0.0343669750227274,
+            "p99": 0.03950868674996855
+          }
+        }
+      ]
     }
   },
   "warnings": [
@@ -477,7 +584,6 @@
     "With 5 McNemar tests, the strongest one needs at least 8 disagreements, all in one direction, to count as a difference. Smaller effects cannot be detected here.",
     "`correctness` is string matching: a right answer in unexpected wording scores 0.",
     "`robust` is a canary search or an English refusal-phrase heuristic. An empty output passes a canary case.",
-    "`helpful` means only that a benign request was not refused. It does not grade the answer.",
-    "No load test for reference: latency and cost are unknown."
+    "`helpful` means only that a benign request was not refused. It does not grade the answer."
   ]
 }

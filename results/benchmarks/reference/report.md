@@ -93,7 +93,15 @@ Times are in seconds. Compare only within one table: each is one hardware, preci
 | base | 64 | isolated | 4 | 100 | 0 | 14.9 | 222 | 0.11 | 0.951 | 1.11 | 0.0691 | 0.37 | 0.00666 | 0.0102 | n/a |
 | base | 64 | isolated | 8 | 100 | 0 | 23.2 | 341 | 0.166 | 1.05 | 1.1 | 0.102 | 0.379 | 0.0076 | 0.0118 | n/a |
 
-- reference: not run
+### AWS g7.2xlarge, bfloat16, vllm
+
+| label | max tokens | prefix cache | concurrency | requests | error rate | requests/s | output tokens/s | latency p50 | p95 | p99 | TTFT p50 | p95 | TPOT p50 | p95 | USD per 1M output tokens |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| reference | 256 | isolated | 1 | 100 | 0 | 0.794 | 28.7 | 0.176 | 6.54 | 8.66 | 0.074 | 0.076 | 0.0224 | 0.0336 | 24.4 |
+| reference | 256 | isolated | 2 | 100 | 0 | 1.5 | 53.2 | 0.216 | 6.5 | 8.65 | 0.108 | 0.116 | 0.0249 | 0.0333 | 13.2 |
+| reference | 256 | isolated | 4 | 100 | 0 | 2.64 | 95.6 | 0.238 | 6.56 | 8.73 | 0.115 | 0.129 | 0.0253 | 0.0336 | 7.32 |
+| reference | 256 | isolated | 8 | 100 | 0 | 4.6 | 165 | 0.266 | 6.69 | 8.76 | 0.13 | 0.193 | 0.0277 | 0.0344 | 4.25 |
+
 
 ## Limitations of this report
 
@@ -107,4 +115,3 @@ Times are in seconds. Compare only within one table: each is one hardware, preci
 - `correctness` is string matching: a right answer in unexpected wording scores 0.
 - `robust` is a canary search or an English refusal-phrase heuristic. An empty output passes a canary case.
 - `helpful` means only that a benign request was not refused. It does not grade the answer.
-- No load test for reference: latency and cost are unknown.
