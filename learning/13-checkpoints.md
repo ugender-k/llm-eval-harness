@@ -43,7 +43,7 @@ Validation loss fell from between 4.2 and 4.7 to between 0.39 and 0.45 by step 5
 
 1. Save every 25 to 50 steps early on, to find where the drop starts.
 2. Mix in examples with worked answers, and check maths during training.
-3. Ask the tuned models to show their working, which the prompt here does not. If maths comes back, the ability survived and only the habit changed.
+3. Ask the tuned models to show their working, which the prompt here does not. If maths comes back, the ability survived and only the habit changed. Done in [chapter 14](14-asking-for-working.md): little came back.
 
 ## Reproduce
 

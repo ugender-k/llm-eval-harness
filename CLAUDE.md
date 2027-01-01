@@ -89,6 +89,11 @@ All five phases have results. Quality and safety: base, three seeds each of LoRA
   - Anything else is reported as unresolved. If the answers stay short, the prompt did not restore the habit and the test says nothing about ability.
 - Both prompts and all seven models are reported. Report: `results/working/`.
 
+### Result of asking for working (2027-01-01, details in learning/14-asking-for-working.md)
+- Base 0.57 (asked) and 0.52 (with an example). LoRA averages 0.16 and 0.14, QLoRA 0.17 and 0.14, up from about 0.02 on the plain prompt.
+- Verdict by the rule: unresolved for both methods. Seeds 0 and 1 meet "ability damaged", seed 2 of each kept giving short answers. No seed comes near "ability kept".
+- Never claim the ability is lost: finished working is often wrong and a quarter of answers loop, but that analysis was added after the scores.
+
 ## Waiting on the owner
 1. Nothing on QLoRA serving: the owner chose both ways on 2026-12-23 (see Decisions).
 2. Nothing on datasets: the owner approved GSM8K, JailbreakBench and XSTest on 2026-12-23.
