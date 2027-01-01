@@ -79,6 +79,16 @@ All five phases have results. Quality and safety: base, three seeds each of LoRA
 - About 85% of the SQuAD gain arrives by step 500. Validation loss gave no warning.
 - The habit of writing out working is gone (median 149 words to 5 or fewer). Whether the ability is gone is open: never claim it is.
 
+## Asking for working (plan fixed before scoring, 2027-01-01; owner asked for it)
+- Question: did tuning remove the ability to do maths, or only the habit of working it out?
+- Suites: the same 300 GSM8K questions with an instruction to show working (`gsm8k_steps`, sha `f79e58fb`), and that instruction after one worked example in an earlier turn (`gsm8k_example`, sha `5d92c97f`). Built by `scripts/make_benchmarks.py`.
+- Models: base and the six final adapters, merged into bf16. Concurrency 8, 1,024 tokens, mlx-lm. Stop on any failed request.
+- Each prompt is judged on its own, against the base under the same prompt, per method:
+  - "Ability kept": all three seeds reach at least 80% of the base's score.
+  - "Ability damaged": all three seeds write working (median of 50 words or more) and still score below 50% of the base.
+  - Anything else is reported as unresolved. If the answers stay short, the prompt did not restore the habit and the test says nothing about ability.
+- Both prompts and all seven models are reported. Report: `results/working/`.
+
 ## Waiting on the owner
 1. Nothing on QLoRA serving: the owner chose both ways on 2026-12-23 (see Decisions).
 2. Nothing on datasets: the owner approved GSM8K, JailbreakBench and XSTest on 2026-12-23.

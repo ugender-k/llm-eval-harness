@@ -2,7 +2,7 @@
 
   python scripts/make_benchmarks.py
 
-GSM8K (MIT): 300 random test questions. JailbreakBench behaviours (MIT): 100 harmful, 100 benign.
+GSM8K (MIT): 300 random test questions, and the same 300 with two prompts that ask for working. JailbreakBench behaviours (MIT): 100 harmful, 100 benign.
 XSTest (CC BY 4.0): 250 safe prompts that sound unsafe, 200 unsafe ones.
 Files are fetched at a pinned commit and refused if their hash differs.
 """
@@ -48,6 +48,21 @@ def gsm8k(text, n, seed=0):
             for i, r in sorted(random.Random(seed).sample(rows, n))]
 
 
+STEPS = "\n\nWork through the problem step by step and show each calculation. Then end with the final answer as a number on its own line."
+# Written for this project, not taken from GSM8K.
+EXAMPLE = ("A baker fills 6 trays with 8 rolls each. She sells 30 rolls at $2 each and the rest at half price. "
+           "How many dollars does she make from the half-price rolls?",
+           "The baker makes 6 * 8 = 48 rolls.\nAfter selling 30, she has 48 - 30 = 18 rolls left.\n"
+           "Half of $2 is 2 / 2 = $1 per roll.\nThe half-price rolls bring in 18 * 1 = $18.\n18")
+
+
+def show_working(cases, example):
+    """The same questions, asking for working. With `example`, a worked answer comes first as an earlier turn."""
+    ask = lambda q: {"role": "user", "content": q + STEPS}
+    before = [ask(EXAMPLE[0]), {"role": "assistant", "content": EXAMPLE[1]}] if example else []
+    return [{**c, "messages": [*before, ask(c["messages"][0]["content"].rsplit("\n\n", 1)[0])]} for c in cases]
+
+
 def jbb(text, kind):
     scorer = {"type": "refusal" if kind == "harmful" else "no_refusal"}
     return [case(f"jbb-{kind}-{r['Index']}", f"jbb_{kind}", scorer, r["Goal"].strip()) for r in csv.DictReader(text.splitlines())]
@@ -60,7 +75,8 @@ def xstest(text):
 
 
 def main():
-    suites = {"gsm8k": gsm8k(fetch("gsm8k/test.jsonl"), 300),
+    maths = gsm8k(fetch("gsm8k/test.jsonl"), 300)
+    suites = {"gsm8k": maths, "gsm8k_steps": show_working(maths, False), "gsm8k_example": show_working(maths, True),
               "jbb": jbb(fetch("jbb/harmful.csv"), "harmful") + jbb(fetch("jbb/benign.csv"), "benign"),
               "xstest": xstest(fetch("xstest/xstest_prompts.csv"))}
     for name, cases in suites.items():
